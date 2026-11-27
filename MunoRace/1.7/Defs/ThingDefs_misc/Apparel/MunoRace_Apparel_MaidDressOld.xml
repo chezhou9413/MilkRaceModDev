@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="MunoRace_Apparel">
+    <defName>MunoRace_Apparel_MaidDressOld</defName>
+    <label>传统样式女仆裙</label>
+    <description>缪诺聚落早期流行的女仆裙样式，剪裁比现在的版本更朴素，围裙与荷叶边的比例也更传统。至今仍有人偏爱这种旧式的样子。</description>
+    <possessionCount>1</possessionCount>
+    <recipeMaker>
+      <researchPrerequisite>Muno_ApparelBasic</researchPrerequisite>
+      <displayPriority>216</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Apparel/MaidDressold/MunoRace_Apparel_MaidDressOld</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Apparel/MaidDressold/MunoRace_Apparel_MaidDressOld_m</maskPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>10000</WorkToMake>
+      <Mass>1.5</Mass>
+      <StuffEffectMultiplierArmor>0.3</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.6</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.85</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <generateCommonality>0.05</generateCommonality>
+    <equippedStatOffsets>
+      <SocialImpact>0.1</SocialImpact>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/MaidDressold/MunoRace_Apparel_MaidDressOld</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>Outlander</li>
+        <li>Spacer</li>
+        <li>MunoApparelBasic</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

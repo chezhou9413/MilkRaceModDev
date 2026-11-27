@@ -18,7 +18,7 @@
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/SmokepopPack/SmokepopPack</texPath>
+      <texPath>Apparel/GalactogenTank/MunoRace_Apparel_GalactogenTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.75</drawSize>
     </graphicData>
@@ -33,27 +33,27 @@
       <li>ApparelUtility</li>
     </thingCategories>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/SmokepopPack/SmokepopPack</wornGraphicPath>
+      <wornGraphicPath>Apparel/GalactogenTank/MunoRace_Apparel_GalactogenTank</wornGraphicPath>
       <wornGraphicData>
         <renderUtilityAsPack>true</renderUtilityAsPack>
         <north><offset>(0,-0.15)</offset></north>
         <east>
-          <offset>(-0.35,-0.05)</offset>
+          <offset>(-0.25,0.05)</offset>
           <thin><offset>(0.05,0)</offset></thin>
           <hulk><offset>(-0.1,0)</offset></hulk>
           <fat><offset>(-0.15,0)</offset></fat>
         </east>
         <west>
-          <offset>(0.35,-0.05)</offset>
+          <offset>(0.25,0.05)</offset>
           <thin><offset>(-0.05,0)</offset></thin>
           <hulk><offset>(0.1,0)</offset></hulk>
           <fat><offset>(0.15,0)</offset></fat>
         </west>
-        <male><scale>(0.75,0.75)</scale></male>
-        <female><scale>(0.75,0.75)</scale></female>
-        <thin><scale>(0.7,0.7)</scale></thin>
-        <hulk><scale>(0.9,0.9)</scale></hulk>
-        <fat><scale>(0.9,0.9)</scale></fat>
+        <male><scale>(0.4,0.4)</scale></male>
+        <female><scale>(0.4,0.4)</scale></female>
+        <thin><scale>(0.5,0.5)</scale></thin>
+        <hulk><scale>(0.5,0.5)</scale></hulk>
+        <fat><scale>(0.5,0.5)</scale></fat>
       </wornGraphicData>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <careIfWornByCorpse>false</careIfWornByCorpse>
