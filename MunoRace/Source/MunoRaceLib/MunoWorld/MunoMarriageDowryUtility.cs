@@ -18,7 +18,17 @@ namespace MunoRaceLib.MunoWorld
             "Gun_MunoMGL", "Gun_MunoHMG", "Gun_MunoAC", "Gun_MunoRGL", "Gun_MunoLR", "Gun_MunoLSR",
             "Gun_MunoLPO", "Gun_MunoLC"
         };
-        private static readonly string[] FallbackArmors = { "MunoRace_Apparel_Tentaclearmor" };
+        private static readonly string[] FallbackArmors =
+        {
+            "MunoRace_Apparel_Heavyarmor",
+            "MunoRace_Apparel_Tentaclearmor",
+            "MunoRace_Apparel_MaidArmours"
+        };
+        private static readonly string[] FallbackHelmets =
+        {
+            "MunoRace_Apparel_LightHelmet",
+            "MunoRace_Apparel_Maidhelmet"
+        };
         private static readonly string[] FallbackArchotechParts = { "ArchotechArm", "ArchotechLeg", "ArchotechEye" };
         private static readonly string[] FallbackBionicParts = { "BionicArm", "BionicLeg", "BionicEye", "BionicHeart", "BionicSpine" };
 
@@ -35,7 +45,7 @@ namespace MunoRaceLib.MunoWorld
                     GenerateThings(result, WeaponPool(), CountRange(Def()?.weaponCount, new IntRange(1, 2)).RandomInRange, true);
                     break;
                 case DowryKind.Armor:
-                    GenerateThings(result, ArmorPool(), CountRange(Def()?.armorCount, new IntRange(1, 1)).RandomInRange, true);
+                    GenerateArmorSets(result, CountRange(Def()?.armorCount, new IntRange(1, 1)).RandomInRange);
                     break;
                 case DowryKind.BodyPart:
                     GenerateThings(result, BodyPartPool(), CountRange(Def()?.bodyPartCount, new IntRange(1, 3)).RandomInRange, false);
@@ -53,9 +63,50 @@ namespace MunoRaceLib.MunoWorld
             return result;
         }
 
-        /// <summary>
-        /// 根据指定 Def 池创建物品，并按需要设置品质。
-        /// </summary>
+        //生成成套缪诺动力装甲（护甲本体与配套头盔），并统一赋予极佳至大师品质。
+        private static void GenerateArmorSets(List<Thing> outThings, int setCount)
+        {
+            List<ThingDef> armors = ArmorPool();
+            if (armors.Count == 0)
+            {
+                return;
+            }
+
+            List<ThingDef> helmets = ConfiguredOrFallback(Def()?.helmetPool, FallbackHelmets).ToList();
+            for (int i = 0; i < setCount; i++)
+            {
+                ThingDef armorDef = armors.RandomElement();
+                Thing armor = ThingMaker.MakeThing(armorDef, GenStuff.DefaultStuffFor(armorDef));
+                SetConfiguredQuality(armor);
+                outThings.Add(armor);
+
+                ThingDef helmetDef = ResolveMatchingHelmet(armorDef, helmets);
+                if (helmetDef != null)
+                {
+                    Thing helmet = ThingMaker.MakeThing(helmetDef, GenStuff.DefaultStuffFor(helmetDef));
+                    SetConfiguredQuality(helmet);
+                    outThings.Add(helmet);
+                }
+            }
+        }
+
+        //为抽取到的护甲匹配对应头盔，无专属配对时从头盔池中随机补齐。
+        private static ThingDef ResolveMatchingHelmet(ThingDef armorDef, List<ThingDef> helmets)
+        {
+            if (armorDef.defName == "MunoRace_Apparel_MaidArmours")
+            {
+                ThingDef maidHelmet = DefDatabase<ThingDef>.GetNamedSilentFail("MunoRace_Apparel_Maidhelmet");
+                if (maidHelmet != null) return maidHelmet;
+            }
+            if (armorDef.defName == "MunoRace_Apparel_Heavyarmor")
+            {
+                ThingDef lightHelmet = DefDatabase<ThingDef>.GetNamedSilentFail("MunoRace_Apparel_LightHelmet");
+                if (lightHelmet != null) return lightHelmet;
+            }
+            return helmets.Count > 0 ? helmets.RandomElement() : null;
+        }
+
+        //根据指定 Def 池创建物品，并按需要设置品质。
         private static void GenerateThings(List<Thing> outThings, List<ThingDef> pool, int count, bool assignQuality)
         {
             if (pool == null || pool.Count == 0)

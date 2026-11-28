@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef Name="MunoWeaponModuleBase" ParentName="ResourceBase" Abstract="True">
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>0.4</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>安装到当前主武器</useLabel>
+        <useDuration>60</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>MunoRaceLib.MunoComp.CompUseEffect_InstallWeaponModule</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 电磁线圈：提高电磁武器单发伤害，延长射击间隔 -->
+  <ThingDef ParentName="MunoWeaponModuleBase">
+    <defName>MunoRace_Module_Coil</defName>
+    <label>电磁线圈模块</label>
+    <description>用于强化缪诺电磁枪械的高压加速线圈。安装后可提高电磁武器的单发伤害（×125%），但充能负载增加会延长射击间隔（×125%）。每把武器同时只能安装一个加强模块。</description>
+    <graphicData>
+      <texPath>Item/Resource/MunoRace_Coil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <WorkToMake>5000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Muno_Advancedfirearms</researchPrerequisite>
+      <recipeUsers>
+        <li>MunoRace_MachineTool</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="MunoRaceLib.MunoComp.MunoWeaponModuleExtension">
+        <requiredCategory>Electromagnetic</requiredCategory>
+        <shortTag>电磁线圈</shortTag>
+        <damageFactor>1.25</damageFactor>
+        <cooldownFactor>1.25</cooldownFactor>
+        <burstTickFactor>1.25</burstTickFactor>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 复进簧：提高射速、降低射击间隔，降低精准度 -->
+  <ThingDef ParentName="MunoWeaponModuleBase">
+    <defName>MunoRace_Module_ReturnSpring</defName>
+    <label>强化复进簧模块</label>
+    <description>高张力枪机复进簧组件，适配缪诺实弹与电磁枪械。安装后可显著提高射速、缩短射击与连发间隔（×75%），但更高的后坐节奏会降低射击精准度（×85%）。每把武器同时只能安装一个加强模块。</description>
+    <graphicData>
+      <texPath>Item/Resource/MunoRace_ReturnSpring</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>180</MarketValue>
+      <WorkToMake>3500</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Muno_Militaryfirearms</researchPrerequisite>
+      <recipeUsers>
+        <li>MunoRace_MachineTool</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="MunoRaceLib.MunoComp.MunoWeaponModuleExtension">
+        <requiredCategory>Ballistic</requiredCategory>
+        <shortTag>复进簧</shortTag>
+        <cooldownFactor>0.75</cooldownFactor>
+        <burstTickFactor>0.75</burstTickFactor>
+        <accuracyFactor>0.85</accuracyFactor>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 高输出电池：提高激光武器的伤害与穿甲 -->
+  <ThingDef ParentName="MunoWeaponModuleBase">
+    <defName>MunoRace_Module_Battery</defName>
+    <label>高输出电池模块</label>
+    <description>专为缪诺激光武器设计的高倍率放电电池组。安装后可同步提高激光武器的单发伤害（×125%）与护甲穿透（×125%）。每把武器同时只能安装一个加强模块。</description>
+    <graphicData>
+      <texPath>Item/Resource/MunoRace_Battery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <WorkToMake>7000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Muno_Laserweapon</researchPrerequisite>
+      <recipeUsers>
+        <li>MunoRace_MachineTool</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="MunoRaceLib.MunoComp.MunoWeaponModuleExtension">
+        <requiredCategory>Laser</requiredCategory>
+        <shortTag>高输出电池</shortTag>
+        <damageFactor>1.25</damageFactor>
+        <armorPenetrationFactor>1.25</armorPenetrationFactor>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

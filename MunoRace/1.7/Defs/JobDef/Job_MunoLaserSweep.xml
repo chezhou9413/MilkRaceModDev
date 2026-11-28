@@ -4,6 +4,7 @@
         <defName>JobDef_MunoLaserSweep</defName>
         <driverClass>MunoRaceLib.MunoJobDriver.JobDriver_MunoLaserSweep</driverClass>
         <reportString>进行激光增幅横扫。</reportString>
+        <abilityCasting>true</abilityCasting>
         <casualInterruptible>false</casualInterruptible>
     </JobDef>
 </Defs>

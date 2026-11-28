@@ -13,12 +13,8 @@ namespace MunoRaceLib.MunoComp
         private static readonly int PointAId = Shader.PropertyToID("_PointA");
         private static readonly int PointBId = Shader.PropertyToID("_PointB");
         private static readonly int PointCId = Shader.PropertyToID("_PointC");
-#if RW_1_7
-        private static readonly int EffectAgeId = Shader.PropertyToID("_EffectAge");
-#else
         private static readonly int EmissionId = Shader.PropertyToID("_EmissionStrength");
         private static readonly int CoreBlendId = Shader.PropertyToID("_CoreBlend");
-#endif
         private static readonly MaterialPropertyBlock PropertyBlock = new MaterialPropertyBlock();
 
         private Vector4 pointA;
@@ -26,10 +22,8 @@ namespace MunoRaceLib.MunoComp
         private Vector4 pointC;
         private Vector3 effectCenter;
         private Vector2 effectSize;
-#if !RW_1_7
         private float baseEmission;
         private float baseCoreBlend;
-#endif
 
         //返回辐射锥包围面片的实际尺寸，供原版动态绘制系统计算可见区域。
         public override Vector2 DrawSize
@@ -56,10 +50,8 @@ namespace MunoRaceLib.MunoComp
             pointB = NormalizePoint(geometry.LeftEnd, minX, minZ, width, height);
             pointC = NormalizePoint(geometry.RightEnd, minX, minZ, width, height);
             exactPosition = effectCenter;
-#if !RW_1_7
             baseEmission = Graphic.MatSingle.GetFloat(EmissionId);
             baseCoreBlend = Graphic.MatSingle.GetFloat(CoreBlendId);
-#endif
         }
 
         //创建辐射锥 Mote，并将其登记到施法者所在地图的实时绘制系统。
@@ -71,29 +63,6 @@ namespace MunoRaceLib.MunoComp
             GenSpawn.Spawn(effect, geometry.Origin.ToIntVec3(), map);
         }
 
-#if RW_1_7
-        //特效存在期间登记本模组的 Bloom 层。
-        public override void SpawnSetup(Map map, bool respawningAfterLoad)
-        {
-            base.SpawnSetup(map, respawningAfterLoad);
-            MunoRadiationBloom.Register(this);
-        }
-
-        //特效消散后归还 Bloom 层，不影响同时播放的其他辐射。
-        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
-        {
-            base.DeSpawn(mode);
-            MunoRadiationBloom.Unregister(this);
-        }
-
-        //地图移除时释放尚未播放完的辐射。
-        public override void Notify_MyMapRemoved()
-        {
-            base.Notify_MyMapRemoved();
-            MunoRadiationBloom.Unregister(this);
-        }
-#endif
-
         //按每次发射的独立时间播放能流，保留旧版资源的几何展开方式。
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
@@ -104,14 +73,6 @@ namespace MunoRaceLib.MunoComp
 
             float age = AgeSecs;
             float progress = Mathf.Clamp01(age / def.mote.Lifespan);
-#if RW_1_7
-            PropertyBlock.Clear();
-            PropertyBlock.SetFloat(ProgressId, progress);
-            PropertyBlock.SetFloat(EffectAgeId, age);
-            PropertyBlock.SetVector(PointAId, pointA);
-            PropertyBlock.SetVector(PointBId, pointB);
-            PropertyBlock.SetVector(PointCId, pointC);
-#else
             float spread = Mathf.SmoothStep(0.12f, 1f, Mathf.Clamp01(age / 0.4f));
             float pulse = Mathf.Sin(age * 11f);
             Vector4 endCenter = (pointB + pointC) * 0.5f;
@@ -131,18 +92,11 @@ namespace MunoRaceLib.MunoComp
             PropertyBlock.SetVector(PointAId, pointA);
             PropertyBlock.SetVector(PointBId, animatedB);
             PropertyBlock.SetVector(PointCId, animatedC);
-#endif
-
             Matrix4x4 matrix = Matrix4x4.TRS(
                 effectCenter,
                 Quaternion.identity,
                 new Vector3(effectSize.x, 1f, effectSize.y));
-#if RW_1_7
-            const int drawLayer = MunoRadiationBloom.Layer;
-#else
-            const int drawLayer = 0;
-#endif
-            Graphics.DrawMesh(MeshPool.plane10, matrix, Graphic.MatSingle, drawLayer, null, 0, PropertyBlock);
+            Graphics.DrawMesh(MeshPool.plane10, matrix, Graphic.MatSingle, 0, null, 0, PropertyBlock);
         }
 
         //把世界平面上的坐标换算为包围面片中的零到一 UV 坐标。

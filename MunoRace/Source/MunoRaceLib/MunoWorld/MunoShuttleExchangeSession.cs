@@ -250,6 +250,10 @@ namespace MunoRaceLib.MunoWorld
                 && MunoScenarios.MunoStoryUtility.IsEndingMember(t.pawn)));
             foreach (MunoExchangeTargetRecord target in targets)
             {
+                if (MunoMarriageDiplomacyService.IsTrackedPrincess(target.pawn))
+                {
+                    MunoMarriageDiplomacyService.TryApplyAbusePenalty(target.pawn, "被作为人口交易移交");
+                }
                 target.pawn.guest?.SetGuestStatus(null);
                 target.pawn.SetFaction(faction);
             }

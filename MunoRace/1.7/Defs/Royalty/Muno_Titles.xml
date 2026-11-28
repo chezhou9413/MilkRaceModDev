@@ -40,6 +40,8 @@
     <seniority>50</seniority>
     <favorCost>10</favorCost>
     <changeHeirQuestPoints>1000</changeHeirQuestPoints>
+    <allowDignifiedMeditationFocus>False</allowDignifiedMeditationFocus>
+    <awardWorkerClass>RoyalTitleAwardWorker_Instant</awardWorkerClass>
     <permitPointsAwarded>1</permitPointsAwarded>
     <commonality>1</commonality>
   </RoyalTitleDef>
@@ -74,6 +76,8 @@
     <seniority>200</seniority>
     <favorCost>20</favorCost>
     <changeHeirQuestPoints>1000</changeHeirQuestPoints>
+    <allowDignifiedMeditationFocus>False</allowDignifiedMeditationFocus>
+    <awardWorkerClass>RoyalTitleAwardWorker_Instant</awardWorkerClass>
     <permitPointsAwarded>1</permitPointsAwarded>
     <commonality>1</commonality>
   </RoyalTitleDef>

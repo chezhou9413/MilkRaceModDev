@@ -13,6 +13,7 @@ namespace MunoRaceLib.MunoComp
         public readonly Vector3 Direction;
         public readonly float Range;
         public readonly float HalfAngleDegrees;
+        private readonly float minimumDirectionDot;
 
         //根据已校验的数据建立一份不可变的辐射锥几何信息。
         private MunoRadiationConeGeometry(
@@ -30,6 +31,7 @@ namespace MunoRaceLib.MunoComp
             Direction = direction;
             Range = range;
             HalfAngleDegrees = halfAngleDegrees;
+            minimumDirectionDot = Mathf.Cos(halfAngleDegrees * Mathf.Deg2Rad);
         }
 
         //根据施法者、瞄准点和能力参数计算辐射锥的起点及左右端点。
@@ -79,8 +81,7 @@ namespace MunoRaceLib.MunoComp
             }
 
             float directionDot = Vector3.Dot(Direction, offset / Mathf.Sqrt(squareDistance));
-            float minimumDot = Mathf.Cos(HalfAngleDegrees * Mathf.Deg2Rad);
-            return directionDot >= minimumDot;
+            return directionDot >= minimumDirectionDot;
         }
     }
 }

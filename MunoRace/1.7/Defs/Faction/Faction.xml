@@ -16,6 +16,11 @@
 		<leaderTitle>prime councilor</leaderTitle>
 		<factionIconPath>UI/MunoLogo</factionIconPath>
 		<techLevel>Industrial</techLevel>
+		<xenotypeSet MayRequire="Ludeon.RimWorld.Biotech">
+			<xenotypeChances>
+				<Muno_Xenotype>999</Muno_Xenotype>
+			</xenotypeChances>
+		</xenotypeSet>
 		<factionNameMaker>NamerFactionOutlander</factionNameMaker>
 		<settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
 		<allowedCultures>

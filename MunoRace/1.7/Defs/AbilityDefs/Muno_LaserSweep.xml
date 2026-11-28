@@ -19,7 +19,7 @@
         <canTargetPawns>true</canTargetPawns>
         <canTargetBuildings>true</canTargetBuildings>
       </targetParams>
-      <range>26</range>
+      <range>30</range>
       <minRange>3</minRange>
       <warmupTime>1.4</warmupTime>
       <requireLineOfSight>true</requireLineOfSight>

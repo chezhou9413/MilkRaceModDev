@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- 电磁武器：同时支持电磁线圈与复进簧 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[(defName="Gun_MunoAR" or defName="Gun_MunoPO" or defName="Gun_MunoMP" or defName="Gun_MunoRAMR") and comps]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Gun_MunoAR" or defName="Gun_MunoPO" or defName="Gun_MunoMP" or defName="Gun_MunoRAMR") and comps]/comps</xpath>
+      <value>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+          <supportedCategories>
+            <li>Electromagnetic</li>
+            <li>Ballistic</li>
+          </supportedCategories>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[(defName="Gun_MunoAR" or defName="Gun_MunoPO" or defName="Gun_MunoMP" or defName="Gun_MunoRAMR") and not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Gun_MunoAR" or defName="Gun_MunoPO" or defName="Gun_MunoMP" or defName="Gun_MunoRAMR") and not(comps)]</xpath>
+      <value>
+        <comps>
+          <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+              <li>Electromagnetic</li>
+              <li>Ballistic</li>
+            </supportedCategories>
+          </li>
+        </comps>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 常规弹道武器：支持复进簧 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[(defName="Gun_MunoCR" or defName="Gun_MunoLMG" or defName="Gun_Muno_PR" or defName="Gun_SSR" or defName="Gun_SR" or defName="Gun_MunoSR" or defName="Gun_MunoHPP" or defName="Gun_MunoMGL" or defName="Gun_MunoHMG" or defName="Gun_MunoAC" or defName="Gun_MunoRGL") and comps]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Gun_MunoCR" or defName="Gun_MunoLMG" or defName="Gun_Muno_PR" or defName="Gun_SSR" or defName="Gun_SR" or defName="Gun_MunoSR" or defName="Gun_MunoHPP" or defName="Gun_MunoMGL" or defName="Gun_MunoHMG" or defName="Gun_MunoAC" or defName="Gun_MunoRGL") and comps]/comps</xpath>
+      <value>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+          <supportedCategories>
+            <li>Ballistic</li>
+          </supportedCategories>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[(defName="Gun_MunoCR" or defName="Gun_MunoLMG" or defName="Gun_Muno_PR" or defName="Gun_SSR" or defName="Gun_SR" or defName="Gun_MunoSR" or defName="Gun_MunoHPP" or defName="Gun_MunoMGL" or defName="Gun_MunoHMG" or defName="Gun_MunoAC" or defName="Gun_MunoRGL") and not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Gun_MunoCR" or defName="Gun_MunoLMG" or defName="Gun_Muno_PR" or defName="Gun_SSR" or defName="Gun_SR" or defName="Gun_MunoSR" or defName="Gun_MunoHPP" or defName="Gun_MunoMGL" or defName="Gun_MunoHMG" or defName="Gun_MunoAC" or defName="Gun_MunoRGL") and not(comps)]</xpath>
+      <value>
+        <comps>
+          <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+              <li>Ballistic</li>
+            </supportedCategories>
+          </li>
+        </comps>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 激光武器：支持高输出电池 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[(defName="Gun_MunoLR" or defName="Gun_MunoLSR" or defName="Gun_MunoLPO" or defName="Gun_MunoLC") and comps]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Gun_MunoLR" or defName="Gun_MunoLSR" or defName="Gun_MunoLPO" or defName="Gun_MunoLC") and comps]/comps</xpath>
+      <value>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+          <supportedCategories>
+            <li>Laser</li>
+          </supportedCategories>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[(defName="Gun_MunoLR" or defName="Gun_MunoLSR" or defName="Gun_MunoLPO" or defName="Gun_MunoLC") and not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Gun_MunoLR" or defName="Gun_MunoLSR" or defName="Gun_MunoLPO" or defName="Gun_MunoLC") and not(comps)]</xpath>
+      <value>
+        <comps>
+          <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+              <li>Laser</li>
+            </supportedCategories>
+          </li>
+        </comps>
+      </value>
+    </match>
+  </Operation>
+</Patch>

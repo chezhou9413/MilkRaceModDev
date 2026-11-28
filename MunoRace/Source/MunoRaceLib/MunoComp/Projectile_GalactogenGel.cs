@@ -230,9 +230,7 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        /// <summary>
-        /// 给爆炸半径内的所有 Pawn 添加或刷新化合粘胶减速状态。
-        /// </summary>
+        //给爆炸半径内的敌对目标添加或刷新化合粘胶减速状态。
         private void SlowPawnsInRadius(IntVec3 center, Map map, float radius)
         {
             if (map == null)
@@ -245,6 +243,11 @@ namespace MunoRaceLib.MunoComp
             {
                 Pawn pawn = pawns[i];
                 if (pawn == null || pawn.Dead || !pawn.Position.InHorDistOf(center, radius))
+                {
+                    continue;
+                }
+
+                if (launcher != null && !pawn.HostileTo(launcher))
                 {
                     continue;
                 }

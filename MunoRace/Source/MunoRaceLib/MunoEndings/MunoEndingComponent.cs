@@ -39,7 +39,17 @@ namespace MunoRaceLib.MunoEndings
             }
             if (accepted == 0) return;
             readyTick = MunoStoryUtility.EndingMembers().Count == 0 ? Find.TickManager.TicksGame : -1;
-            if (requestEnding && Ready) Complete();
+            if (!Ready) return;
+            if (requestEnding)
+            {
+                Complete();
+            }
+            else
+            {
+                Find.WindowStack.Add(Dialog_MunoCommNodeTree.CreateConfirmation(
+                    "已将全部非缪诺成员交付给缪诺聚落。是否立即融入聚落并达成结局？（结局后可继续游戏）",
+                    Complete));
+            }
         }
 
         //在出现新的非缪诺正式成员后撤销上一次交付产生的资格。
@@ -48,12 +58,21 @@ namespace MunoRaceLib.MunoEndings
             if (!completed && readyTick >= 0 && MunoStoryUtility.EndingMembers().Count > 0) readyTick = -1;
         }
 
-        //显示结局文字、停止追击，并允许玩家继续当前殖民地或返回主菜单。
+        //显示结局文字、停止追击、恢复和平，并允许玩家继续当前殖民地或返回主菜单。
         public void Complete()
         {
             if (!Ready) return;
             completed = true;
             Current.Game.GetComponent<MunoPursuitComponent>().Stop("聚落接受了你们的融入申请，追击令已撤销。");
+            Faction munoFaction = MunoStoryUtility.Faction;
+            if (munoFaction != null && !munoFaction.defeated && munoFaction.HostileTo(Faction.OfPlayer))
+            {
+                int delta = -munoFaction.GoodwillWith(Faction.OfPlayer);
+                if (delta > 0)
+                {
+                    munoFaction.TryAffectGoodwillWith(Faction.OfPlayer, delta, canSendMessage: false, canSendHostilityLetter: false);
+                }
+            }
             int elapsed = readyTick - Current.Game.GetComponent<MunoStoryComponent>().startTick;
             bool early = elapsed < MunoStoryUtility.DaysToTicks(MunoStoryConfigDef.Current.earlyEndingDays);
             string days = MunoStoryConfigDef.Current.earlyEndingDays.ToString("0.##");

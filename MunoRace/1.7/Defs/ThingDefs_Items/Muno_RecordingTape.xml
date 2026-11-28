@@ -14,4 +14,19 @@
     <statBases><MaxHitPoints>100</MaxHitPoints><Mass>0.05</Mass><MarketValue>0</MarketValue><Flammability>0.6</Flammability></statBases>
     <thingCategories><li>Items</li></thingCategories>
   </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>Muno_TopRecordingTape</defName>
+    <label>顶级录像带</label>
+    <description>记录了大量精彩场面的高收视率生存素材带。可通过录像上传站向非敌对的缪诺聚落上传，每份顶级录像都能向缪诺电视台™换取一份高价值随机物资。</description>
+    <graphicData>
+      <texPath>Item/Resource/MunoRace_TopVideoTape</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases><MaxHitPoints>100</MaxHitPoints><Mass>0.05</Mass><MarketValue>0</MarketValue><Flammability>0.6</Flammability></statBases>
+    <thingCategories><li>Items</li></thingCategories>
+  </ThingDef>
 </Defs>

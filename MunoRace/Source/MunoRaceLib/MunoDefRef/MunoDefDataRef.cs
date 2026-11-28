@@ -50,6 +50,7 @@ namespace MunoRaceLib.MunoDefRef
         public static HediffDef Muno_TentacleWithdrawal;
         public static HediffDef Muno_TentacleMinionLifetime;
         public static HediffDef Muno_GelSlowdown;
+        public static HediffDef Muno_ElectricParalysis;
         public static HediffDef Muno_MolecularCuisineConsciousnessUp;
         public static HediffDef Muno_MolecularCuisineConsciousnessDown;
         public static HediffDef Muno_MolecularCuisineConsciousnessPermanent;

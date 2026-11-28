@@ -5,7 +5,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>MunoRace_Disabler</defName>
     <label>限制解除器</label>
-    <description>一块小小的芯片，能够插入缪诺通用接口，释放特殊电信号，使生物质材料细胞内部的安全机关失控，并进一步引导材料变异为某种形态的生物。据信是边缘世界的黑客制作的。穿着触手动力甲时使用，可将其转化为狂乱触手甲。</description>
+    <description>一块小小的芯片，能够插入缪诺通用接口，能够放出特殊的电信号，让生物质材料细胞内部的安全机关失控，并进一步引导生物质材料变异，能够使生物质材料变成某种形态的生物，据信是边缘世界的黑客制作的。</description>
     <possessionCount>1</possessionCount>
     <graphicData>
       <texPath>Item/Resource/MunoRace_Disabler</texPath>
@@ -16,11 +16,26 @@
     <healthAffectsPrice>false</healthAffectsPrice>
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
-      <MarketValue>6</MarketValue>
+      <MarketValue>450</MarketValue>
+      <WorkToMake>8000</WorkToMake>
       <Mass>0.02</Mass>
       <Flammability>0.7</Flammability>
       <DeteriorationRate>1.0</DeteriorationRate>
     </statBases>
+    <costList>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Plasteel>15</Plasteel>
+      <MunoRace_BiologicalMaterials>10</MunoRace_BiologicalMaterials>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Muno_TentacleBiotech</researchPrerequisite>
+      <recipeUsers>
+        <li>MunoRace_MachineTool</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>

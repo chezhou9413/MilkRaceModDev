@@ -4,15 +4,13 @@
   <RecipeDef ParentName="SurgeryInstallImplantBase">
     <defName>InstallMunoLactationChip</defName>
     <label>植入缪诺泌乳芯片</label>
-    <description>在躯干内植入缪诺泌乳芯片。</description>
+    <description>在拥有乳源质储腺的躯干内植入缪诺泌乳芯片。</description>
+    <workerClass>MunoRaceLib.MunoGenes.Recipe_InstallMunoLactationChip</workerClass>
     <descriptionHyperlinks>
       <ThingDef>MunoRace_LactationChip</ThingDef>
       <HediffDef>Muno_LactationChipImplant</HediffDef>
     </descriptionHyperlinks>
     <jobString>正在植入缪诺泌乳芯片。</jobString>
-    <recipeUsers Inherit="False">
-      <li>MunoRace</li>
-    </recipeUsers>
     <ingredients>
       <li>
         <filter>
@@ -43,9 +41,6 @@
       <HediffDef>Muno_LactationChipImplant</HediffDef>
     </descriptionHyperlinks>
     <jobString>正在移除缪诺泌乳芯片。</jobString>
-    <recipeUsers Inherit="False">
-      <li>MunoRace</li>
-    </recipeUsers>
     <appliedOnFixedBodyParts>
       <li>Torso</li>
     </appliedOnFixedBodyParts>

@@ -54,11 +54,16 @@ namespace MunoRaceLib.MunoQuests
             else if (Find.QuestManager.QuestsListForReading.Any(q => q.root == def && !q.Historical)) reason = "已有同类邀请或进行中的任务。";
             else if (!slate.Get<bool>("munoDebug"))
             {
-                RoyalTitleDef title = DefDatabase<RoyalTitleDef>.GetNamed(def.GetModExtension<MunoQuestConfig>().requiredTitle);
+                MunoQuestConfig config = def.GetModExtension<MunoQuestConfig>();
                 if (!Find.Storyteller.difficulty.allowViolentQuests) reason = "当前难度不允许战斗任务。";
-                else if (!PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Any(p =>
-                    p.royalty?.GetCurrentTitle(Giver()) is RoyalTitleDef current && current.seniority >= title.seniority))
-                    reason = "没有自由殖民者持有所需的缪诺头衔。";
+                else if (Giver().GoodwillWith(Faction.OfPlayer) <= 50) reason = "需要与缪诺聚落关系高于 +50。";
+                else if (!config.requiredTitle.NullOrEmpty())
+                {
+                    RoyalTitleDef title = DefDatabase<RoyalTitleDef>.GetNamed(config.requiredTitle);
+                    if (!PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Any(p =>
+                        p.royalty?.GetCurrentTitle(Giver()) is RoyalTitleDef current && current.seniority >= title.seniority))
+                        reason = "没有自由殖民者持有所需的缪诺头衔。";
+                }
             }
             return reason == null;
         }

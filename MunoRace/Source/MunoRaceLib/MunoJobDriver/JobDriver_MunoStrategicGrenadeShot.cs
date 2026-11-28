@@ -89,7 +89,7 @@ namespace MunoRaceLib.MunoJobDriver
 
             for (int i = 0; i < 8; i++)
             {
-                IntVec3 cell = targetCell + GenRadial.RadialPattern[Rand.Range(1, maxExclusive)];
+                IntVec3 cell = targetCell + GenRadial.RadialPattern[Rand.Range(0, maxExclusive)];
                 if (cell.IsValid)
                 {
                     return cell;

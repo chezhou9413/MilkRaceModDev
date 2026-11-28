@@ -11,8 +11,7 @@
     <tickerType>Normal</tickerType>
     <graphicData>
       <texPath>Item/Resource/MunoRace_ConcentratedMulacte</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-			<graphicClass>Graphic_StackCount</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
       <drawSize>0.9</drawSize>
     </graphicData>
     <stackLimit>150</stackLimit>
@@ -38,6 +37,11 @@
       <preferability>RawTasty</preferability>
       <foodType>AnimalProduct, Fluid</foodType>
       <babiesCanIngest>true</babiesCanIngest>
+      <outcomeDoers>
+        <li Class="MunoRaceLib.MunoComp.IngestionOutcomeDoer_RestoreGalactogen">
+          <amount>75</amount>
+        </li>
+      </outcomeDoers>
     </ingestible>
     <allowedArchonexusCount>100</allowedArchonexusCount>
   </ThingDef>

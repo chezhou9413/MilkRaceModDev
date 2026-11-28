@@ -18,5 +18,14 @@
       <li>Muno_TapeRewardComponents</li>
       <li>Muno_TapeRewardSilver</li>
     </recordingRewards>
+    <topRecordingRewards>
+      <li>Muno_TopTapeRewardMedicine</li>
+      <li>Muno_TopTapeRewardSpacerComponents</li>
+      <li>Muno_TopTapeRewardPlasteel</li>
+      <li>Muno_TopTapeRewardGold</li>
+      <li>Muno_TopTapeRewardSilver</li>
+      <li>Muno_TopTapeRewardConcentratedMulacte</li>
+      <li>Muno_TopTapeRewardPotion</li>
+    </topRecordingRewards>
   </MunoRaceLib.MunoScenarios.MunoStoryConfigDef>
 </Defs>

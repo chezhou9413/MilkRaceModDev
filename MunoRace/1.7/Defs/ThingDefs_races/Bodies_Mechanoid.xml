@@ -2,7 +2,7 @@
 <Defs>
 	<BodyDef>
 		<defName>MechanoidTentacles</defName>
-		<label>mechanoid turtle</label>
+		<label>机械触手体</label>
 		<corePart>
 			<def>MechanoidTentaclesBodies</def>
 			<height>Middle</height>

@@ -36,23 +36,19 @@ namespace MunoRaceLib.MunoRecording
         //在不打断玩家命令、战斗、搬运和紧急需求的情况下自动发起拍摄。
         public static bool TryAutomatic(Pawn wearer, Comp_MunoCamera camera)
         {
-            if (!CanOperate(wearer) || wearer.CurJob == null || wearer.CurJob.playerForced
-                || !wearer.CurJob.def.casualInterruptible || wearer.CurJob.def == DefDatabase<JobDef>.GetNamed("Muno_RecordColonist")
+            if (!camera.CanStart || !CanOperate(wearer) || (camera.parent as Apparel)?.Wearer != wearer
+                || wearer.CurJob == null || wearer.CurJob.playerForced || !wearer.CurJob.def.casualInterruptible
                 || wearer.stances.FullBodyBusy || wearer.carryTracker.CarriedThing != null
                 || wearer.needs.food?.CurLevelPercentage < 0.3f || wearer.needs.rest?.CurLevelPercentage < 0.25f) return false;
-            Pawn subject = wearer.Map.mapPawns.FreeColonistsSpawned
-                .Where(p => CanFrame(wearer, p, wearer.Position)).InRandomOrder().FirstOrDefault();
-            if (subject == null) return false;
-            return TryStart(wearer, subject, camera);
-        }
+            JobDef recordJob = DefDatabase<JobDef>.GetNamed("Muno_RecordColonist");
+            if (wearer.CurJob.def == recordJob) return false;
 
-        //在当前位置启动自动拍摄任务，成功接单后设置摄像机冷却。
-        private static bool TryStart(Pawn wearer, Pawn subject, Comp_MunoCamera camera)
-        {
-            if (!CanOperate(wearer) || !camera.CanStart || (camera.parent as Apparel)?.Wearer != wearer
-                || !CanFrame(wearer, subject, wearer.Position)) return false;
             IntVec3 cell = wearer.Position;
-            Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("Muno_RecordColonist"), subject, camera.parent, cell);
+            Pawn subject = wearer.Map.mapPawns.FreeColonistsSpawned
+                .Where(p => CanFrame(wearer, p, cell)).InRandomOrder().FirstOrDefault();
+            if (subject == null) return false;
+
+            Job job = JobMaker.MakeJob(recordJob, subject, camera.parent, cell);
             wearer.jobs.StartJob(job, JobCondition.InterruptOptional, resumeCurJobAfterwards: true,
                 cancelBusyStances: false, preToilReservationsCanFail: true);
             if (wearer.CurJob != job) return false;

@@ -110,9 +110,6 @@
     </apparel>
 
     <comps>
-     <li>
-        <compClass>CompQuality</compClass>
-      </li>
       <li Class="CompProperties_Forbiddable" />
       <li>      
           <compClass>CompColorable</compClass>

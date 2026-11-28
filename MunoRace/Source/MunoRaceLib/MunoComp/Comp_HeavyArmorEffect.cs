@@ -99,6 +99,12 @@ namespace MunoRaceLib.MunoComp
                 return;
             }
 
+            ThingComp_Galactogen galComp = pawn.GetComp<ThingComp_Galactogen>();
+            if (galComp == null || galComp.CurrentGalactogen <= galComp.MinGalactogen)
+            {
+                return;
+            }
+
             Hediff hediff = pawn.health.AddHediff(Props.motionBoostHediff, pawn.health.hediffSet.GetNotMissingParts().FirstOrFallback(r => r.def == BodyPartDefOf.Torso));
             HediffComp_RemoveIfApparelDropped removeComp = hediff?.TryGetComp<HediffComp_RemoveIfApparelDropped>();
             if (removeComp != null)

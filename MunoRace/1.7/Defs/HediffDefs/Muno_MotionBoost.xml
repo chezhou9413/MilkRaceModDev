@@ -10,9 +10,11 @@
     <stages>
       <li>
         <label>激活</label>
+        <statFactors>
+          <MoveSpeed>1.1</MoveSpeed>
+        </statFactors>
         <statOffsets>
-          <MoveSpeed>0.1</MoveSpeed>
-          <MeleeDodgeChance>0.1</MeleeDodgeChance>
+          <MeleeDodgeChance>20</MeleeDodgeChance>
         </statOffsets>
       </li>
     </stages>

@@ -22,6 +22,11 @@ namespace MunoRaceLib.Patch
                 yield return gizmo;
             }
 
+            if (!__instance.IsColonistPlayerControlled)
+            {
+                yield break;
+            }
+
             Comp_GalactogenStorageWeapon weaponStorageComp = primary?.GetComp<Comp_GalactogenStorageWeapon>();
             if (weaponStorageComp != null)
             {
@@ -35,6 +40,15 @@ namespace MunoRaceLib.Patch
             if (strategicGrenadeComp != null)
             {
                 foreach (Gizmo gizmo in strategicGrenadeComp.GetStorageGizmos(__instance))
+                {
+                    yield return gizmo;
+                }
+            }
+
+            Comp_MunoWeaponModule weaponModuleComp = primary?.GetComp<Comp_MunoWeaponModule>();
+            if (weaponModuleComp != null)
+            {
+                foreach (Gizmo gizmo in weaponModuleComp.GetModuleGizmos(__instance))
                 {
                     yield return gizmo;
                 }

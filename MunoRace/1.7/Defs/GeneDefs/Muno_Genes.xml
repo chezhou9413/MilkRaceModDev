@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GeneCategoryDef>
+    <defName>Muno_GeneCategory</defName>
+    <label>缪诺</label>
+    <displayPriorityInXenotype>515</displayPriorityInXenotype>
+  </GeneCategoryDef>
+
+  <GeneDef>
+    <defName>MunoGene_GalactogenGland</defName>
+    <label>乳源质腺体</label>
+    <description>该基因赋予携带者合成与储存乳源质的特殊腺体结构，能够自然积累乳源质、在饥饿时以乳源质代偿饱食度，并允许接受乳源质强化药水、泌乳芯片植入以及相关汲取装备联动。</description>
+    <geneClass>MunoRaceLib.MunoGenes.Gene_MunoGalactogenGland</geneClass>
+    <iconPath>UI/Gene/MunoGene_Mulacte</iconPath>
+    <displayCategory>Muno_GeneCategory</displayCategory>
+    <displayOrderInCategory>10</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>1</biostatMet>
+    <customEffectDescriptions>
+      <li>赋予跨种族通用的乳源质储腺能力（基础容量 50，基础恢复 2/时）。</li>
+      <li>允许使用乳源质强化药水、植入缪诺泌乳芯片以及产奶/浓浆提取。</li>
+    </customEffectDescriptions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MunoGene_MunoFeatures</defName>
+    <label>缪诺特征</label>
+    <description>携带该基因的个体会长出标志性的缪诺牛角与牛耳外观特征。</description>
+    <iconPath>UI/Gene/MunoGene_Horns</iconPath>
+    <displayCategory>Muno_GeneCategory</displayCategory>
+    <displayOrderInCategory>20</displayOrderInCategory>
+    <endogeneCategory>Headbone</endogeneCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <renderNodeProperties>
+      <li>
+        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
+        <workerClass>MunoRaceLib.MunoGenes.PawnRenderNodeWorker_MunoGeneHorns</workerClass>
+        <texPath>AlienRace/MunoRace/horn/Horn</texPath>
+        <color>(255, 255, 255)</color>
+        <parentTagDef>Head</parentTagDef>
+        <drawData>
+          <defaultData>
+            <layer>80</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+    <customEffectDescriptions>
+      <li>长出缪诺风格的牛角与牛耳特征，可随内源基因跨族遗传。</li>
+    </customEffectDescriptions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MunoGene_MunoPhysique</defName>
+    <label>缪诺体质</label>
+    <description>携带该基因的个体拥有缪诺一族特有的丰腴体格与高韧性生理构造：外貌贴近缪诺体型与面容，承受伤害降低，近战力量与毒素抗性提升，裸体时显得极具魅力。</description>
+    <iconPath>UI/Gene/MunoGene_Munobody</iconPath>
+    <displayCategory>Muno_GeneCategory</displayCategory>
+    <displayOrderInCategory>30</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <statFactors>
+      <IncomingDamageFactor>0.9</IncomingDamageFactor>
+      <MeleeDamageFactor>1.2</MeleeDamageFactor>
+    </statFactors>
+    <statOffsets>
+      <ToxicResistance>0.2</ToxicResistance>
+    </statOffsets>
+    <conditionalStatAffecters>
+      <li Class="MunoRaceLib.MunoGenes.ConditionalStatAffecter_MunoNaked">
+        <statOffsets>
+          <PawnBeauty>2.0</PawnBeauty>
+        </statOffsets>
+      </li>
+    </conditionalStatAffecters>
+    <customEffectDescriptions>
+      <li>裸体时额外获得 +2.0 魅力。</li>
+      <li>跨族携带者会呈现缪诺特征体型与面容外观。</li>
+    </customEffectDescriptions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MunoGene_PlantNutrition</defName>
+    <label>植物营养适应</label>
+    <description>特殊的消化系统使携带者可以直接啃食干草，并从植物与素食料理中高效榨取营养，但对肉类食物的吸收效率略微下降。</description>
+    <iconPath>UI/Gene/MunoGene_Stomach</iconPath>
+    <displayCategory>Muno_GeneCategory</displayCategory>
+    <displayOrderInCategory>40</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <customEffectDescriptions>
+      <li>可以直接食用干草充饥。</li>
+      <li>植物与素食食物提供的营养 ×180%。</li>
+      <li>肉类与尸体食物提供的营养 ×90%。</li>
+    </customEffectDescriptions>
+  </GeneDef>
+
+  <XenotypeIconDef>
+    <defName>Muno_XenotypeIcon</defName>
+    <texPath>UI/MunoLogo</texPath>
+  </XenotypeIconDef>
+
+  <XenotypeDef>
+    <defName>Muno_Xenotype</defName>
+    <label>缪诺</label>
+    <description>缪诺一族的天生可遗传基因谱系，包含乳源质腺体、缪诺特征、缪诺体质、植物营养适应、性欲旺盛与驯兽才疏。该谱系属于内源基因，可在与其他种族繁衍时向后代传递。</description>
+    <descriptionShort>拥有乳源质腺体、强韧体质与植物营养适应的可遗传缪诺基因型。</descriptionShort>
+    <iconPath>UI/MunoLogo</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>MunoGene_GalactogenGland</li>
+      <li>MunoGene_MunoFeatures</li>
+      <li>MunoGene_MunoPhysique</li>
+      <li>MunoGene_PlantNutrition</li>
+      <li>Libido_High</li>
+      <li>AptitudePoor_Animals</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>

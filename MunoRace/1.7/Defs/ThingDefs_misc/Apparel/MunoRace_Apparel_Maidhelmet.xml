@@ -34,11 +34,6 @@
 	<ArmorRating_Heat>2.00</ArmorRating_Heat> <!--写死热能防护-->
 	<Insulation_Heat>10</Insulation_Heat> <!--写死抗热防护-->
     <Insulation_Cold>68</Insulation_Cold> <!--写死抗寒防护-->
-	<ToxicResistance>1.00</ToxicResistance> <!--毒气防护-->
-    <EMPResistance>0.60</EMPResistance> <!--EMP抗性系数，例如0.60表示将EMP伤害影响变为60%-->
-	<MeleeHitChance>2</MeleeHitChance> <!--近战命中系数-->
-    <MeleeDodgeChance>0.85</MeleeDodgeChance> <!--近战躲避系数-->
-    <IncomingDamageFactor>0.75</IncomingDamageFactor> <!--承伤系数-->
 	<EquipDelay>3</EquipDelay> <!--穿戴时间--> 
 	</statBases>
 	<generateCommonality>0.05</generateCommonality> <!--生成概率-->

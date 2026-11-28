@@ -1,15 +1,44 @@
+using MunoRaceLib.MunoGenes;
 using RimWorld;
 using System.Collections.Generic;
+using UnityEngine;
 using Verse;
 
 namespace MunoRaceLib.MunoComp
 {
-    //统一处理武器、装甲自身浓浆槽与腰带共享备用槽之间的查询、填充和消耗顺序。
+    //统一处理武器、装甲自身浓浆槽、共享备用槽与重武器自动汲取之间的查询、填充和消耗顺序。
     public static class GalactogenStorageUtility
     {
-        //返回武器自身槽与所有共享备用槽合计是否足够支付指定消耗。
+        //返回武器技能不可用时的明确提示（区分未穿供能服装与充能不足）。
+        public static string GetWeaponUnavailableReason(Pawn pawn, Comp_GalactogenStorageWeapon primary, string insufficientMessage)
+        {
+            if (primary != null && primary.AutoDrawFromWearer && !GalactogenWeaponLinkUtility.HasLinkApparel(pawn))
+            {
+                return GalactogenWeaponLinkUtility.MissingLinkApparelReason;
+            }
+
+            return insufficientMessage;
+        }
+
+        //返回武器自身槽、共享备用槽及自动汲取模式下角色体内乳源质合计是否足够。
         public static bool HasEnough(Pawn pawn, Comp_GalactogenStorageWeapon primary, int amount)
         {
+            if (primary != null && primary.AutoDrawFromWearer)
+            {
+                if (!GalactogenWeaponLinkUtility.HasLinkApparel(pawn))
+                {
+                    return false;
+                }
+
+                int total = CountAvailable(pawn, primary.SlotCount, null);
+                ThingComp_Galactogen galComp = GalactogenCapabilityUtility.HasGalactogen(pawn)
+                    ? pawn?.GetComp<ThingComp_Galactogen>()
+                    : null;
+                float directPool = primary.DrawnGalactogen + (galComp != null ? Mathf.Max(0f, galComp.CurrentGalactogen - galComp.MinGalactogen) : 0f);
+                total += Mathf.FloorToInt(directPool / primary.GalactogenPerCharge);
+                return total >= amount;
+            }
+
             return CountAvailable(pawn, primary?.SlotCount ?? 0, null) >= amount;
         }
 
@@ -19,9 +48,15 @@ namespace MunoRaceLib.MunoComp
             return CountAvailable(pawn, primary?.SlotCount ?? 0, primary) >= amount;
         }
 
-        //优先消耗武器自身槽，不足部分再从共享备用槽扣除。
+        //优先消耗武器自身槽，再扣共享备用槽；自动汲取武器不足时直接从使用者体内汲取乳源质。
         public static bool TryConsume(Pawn pawn, Comp_GalactogenStorageWeapon primary, int amount, string failureMessage)
         {
+            if (primary != null && primary.AutoDrawFromWearer && !GalactogenWeaponLinkUtility.HasLinkApparel(pawn))
+            {
+                Reject(pawn, GalactogenWeaponLinkUtility.MissingLinkApparelReason);
+                return false;
+            }
+
             if (!HasEnough(pawn, primary, amount))
             {
                 Reject(pawn, failureMessage);
@@ -29,7 +64,21 @@ namespace MunoRaceLib.MunoComp
             }
 
             int remaining = amount - (primary?.RemoveSlots(amount) ?? 0);
-            ConsumeSharedReserve(pawn, null, remaining);
+            if (remaining > 0)
+            {
+                remaining -= ConsumeSharedReserve(pawn, null, remaining);
+            }
+
+            if (remaining > 0 && primary != null && primary.AutoDrawFromWearer)
+            {
+                float neededGalactogen = remaining * primary.GalactogenPerCharge;
+                neededGalactogen -= primary.ConsumeDrawnGalactogen(neededGalactogen);
+                if (neededGalactogen > 0f && GalactogenCapabilityUtility.HasGalactogen(pawn))
+                {
+                    pawn?.GetComp<ThingComp_Galactogen>()?.ReMoveAutoGalactogen(neededGalactogen);
+                }
+            }
+
             return true;
         }
 
@@ -133,7 +182,7 @@ namespace MunoRaceLib.MunoComp
             return amount - remaining;
         }
 
-        //枚举小人身上所有标记为共享备用槽的储存罐组件。
+        //枚举当前穿戴的所有共享备用储存罐组件。
         private static IEnumerable<Comp_GalactogenStorageArmor> SharedReserves(Pawn pawn)
         {
             if (pawn?.apparel == null)
@@ -151,12 +200,12 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        //向玩家显示共享槽不足等拒绝原因。
+        //当资源不足时向玩家输出统一的拒绝提示。
         private static void Reject(Pawn pawn, string message)
         {
             if (!message.NullOrEmpty())
             {
-                Messages.Message(message, pawn, MessageTypeDefOf.RejectInput);
+                Messages.Message(message, pawn, MessageTypeDefOf.RejectInput, false);
             }
         }
     }

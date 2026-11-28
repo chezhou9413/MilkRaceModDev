@@ -43,7 +43,8 @@ namespace MunoRaceLib.MunoComp
             {
                 if (throwMessages)
                 {
-                    Messages.Message("激光炮浓浆槽与储存罐均不足。", pawn, MessageTypeDefOf.RejectInput);
+                    string reason = GalactogenStorageUtility.GetWeaponUnavailableReason(pawn, storage, "激光炮乳源质充能不足。");
+                    Messages.Message(reason, pawn, MessageTypeDefOf.RejectInput);
                 }
 
                 return false;
@@ -56,8 +57,7 @@ namespace MunoRaceLib.MunoComp
         public override void DrawEffectPreview(LocalTargetInfo target)
         {
             base.DrawEffectPreview(target);
-            MunoRadiationConeGeometry previewGeometry;
-            GenDraw.DrawFieldEdges(CalculateAffectedCells(target, out previewGeometry));
+            GenDraw.DrawFieldEdges(CalculateAffectedCells(target, out _));
         }
 
         //暖机完成后扣除一次浓浆，再对锥形内所有有效 Pawn 与建筑进行去重伤害。
@@ -148,35 +148,26 @@ namespace MunoRaceLib.MunoComp
                 return affectedCells;
             }
 
+            IntVec3 origin = pawn.Position;
+            Map map = pawn.Map;
+            Verb verb = parent.verb;
             int cellCount = GenRadial.NumCellsInRadius(geometry.Range);
             for (int i = 0; i < cellCount; i++)
             {
-                IntVec3 cell = pawn.Position + GenRadial.RadialPattern[i];
-                if (!CanUseCell(cell, geometry.Range))
+                IntVec3 cell = origin + GenRadial.RadialPattern[i];
+                //锥形判定同时排除起点和超出射程的格子，只对剩余格子检查原版射线。
+                if (!cell.InBounds(map) || !geometry.Contains(cell.ToVector3Shifted()))
                 {
                     continue;
                 }
 
-                if (geometry.Contains(cell.ToVector3Shifted().Yto0()))
+                if (verb.TryFindShootLineFromTo(origin, cell, out _))
                 {
                     affectedCells.Add(cell);
                 }
             }
 
             return affectedCells;
-        }
-
-        //判断格子是否在地图、射程和当前武器视线范围内，并排除射手所在格。
-        private bool CanUseCell(IntVec3 cell, float range)
-        {
-            Pawn pawn = parent.pawn;
-            if (!cell.InBounds(pawn.Map) || cell == pawn.Position || !cell.InHorDistOf(pawn.Position, range))
-            {
-                return false;
-            }
-
-            ShootLine shootLine;
-            return parent.verb.TryFindShootLineFromTo(pawn.Position, cell, out shootLine);
         }
     }
 }

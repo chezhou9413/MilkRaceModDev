@@ -1,4 +1,5 @@
 using MunoRaceLib.MunoDefRef;
+using MunoRaceLib.MunoGenes;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -40,7 +41,8 @@ namespace MunoRaceLib.MunoComp
         //判断人物和装备是否允许自动汲取，用于启动及执行期间的状态检查。
         public static bool CanOperate(Pawn pawn, ThingComp_Galactogen comp)
         {
-            return comp != null && comp.autoCollectEnabled && pawn.Spawned && pawn.IsColonistPlayerControlled
+            return comp != null && comp.autoCollectEnabled && GalactogenCapabilityUtility.HasGalactogen(pawn) && pawn.Spawned
+                && pawn.Faction == Faction.OfPlayer && !pawn.IsPrisoner
                 && !pawn.Dead && !pawn.Downed && !pawn.Drafted && !pawn.InMentalState && pawn.Awake()
                 && pawn.GetPosture() == PawnPosture.Standing
                 && !pawn.health.hediffSet.HasHediff(HediffDefOf.Malnutrition)
@@ -50,7 +52,13 @@ namespace MunoRaceLib.MunoComp
         //达到触发阈值且至少可产一份时，锁定本次产物模式与数量。
         public static Job TryCreateJob(Pawn pawn, ThingComp_Galactogen comp)
         {
-            if (!CanOperate(pawn, comp) || ThingComp_Galactogen.IsCollectionJob(pawn.CurJobDef)
+            return CanOperate(pawn, comp) ? CreateJobAtThreshold(pawn, comp) : null;
+        }
+
+        //为已通过人物和装备检查的角色按阈值及可用资源生成汲取任务。
+        private static Job CreateJobAtThreshold(Pawn pawn, ThingComp_Galactogen comp)
+        {
+            if (ThingComp_Galactogen.IsCollectionJob(pawn.CurJobDef)
                 || comp.CurrentGalactogen < comp.MaxGalactogen * comp.AutoGather
                 || pawn.needs.food?.CurLevelPercentage < 0.3f || pawn.needs.rest?.CurLevelPercentage < 0.25f)
                 return null;
@@ -73,7 +81,7 @@ namespace MunoRaceLib.MunoComp
                 || pawn.stances.FullBodyBusy || pawn.carryTracker.CarriedThing != null
                 || pawn.mindState.enemyTarget != null) return;
 
-            Job job = TryCreateJob(pawn, comp);
+            Job job = CreateJobAtThreshold(pawn, comp);
             if (job == null) return;
             pawn.jobs.StartJob(job, JobCondition.InterruptOptional, resumeCurJobAfterwards: true,
                 cancelBusyStances: false, preToilReservationsCanFail: true);

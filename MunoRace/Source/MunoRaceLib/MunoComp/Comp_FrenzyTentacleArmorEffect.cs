@@ -1,18 +1,15 @@
 using MunoRaceLib.MunoDefRef;
 using RimWorld;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using Verse;
 
 namespace MunoRaceLib.MunoComp
 {
-    /// <summary>
-    /// 负责定义狂乱触手甲的被动强化、主动内衬、依赖与次级个体参数。
-    /// </summary>
+    //定义狂乱触手甲的被动强化、主动内衬、依赖与次级个体参数。
     public class CompProperties_FrenzyTentacleArmorEffect : CompProperties
     {
-        public const int ActiveBioLiningDurationTicks = 60000;
+        public const int ActiveBioLiningDurationTicks = 10000;
 
         public HediffDef passiveNerveHediff;
         public HediffDef activeBioLiningHediff;
@@ -22,18 +19,14 @@ namespace MunoRaceLib.MunoComp
         public int dependencyTicks = 180000;
         public int passiveRepairPerHour = 8;
 
-        /// <summary>
-        /// 初始化狂乱触手甲效果组件的绑定类型。
-        /// </summary>
+        //初始化狂乱触手甲效果组件的绑定类型。
         public CompProperties_FrenzyTentacleArmorEffect()
         {
             compClass = typeof(Comp_FrenzyTentacleArmorEffect);
         }
     }
 
-    /// <summary>
-    /// 负责维护狂乱触手甲的强化、依赖、修复与主动技能按钮。
-    /// </summary>
+    //维护狂乱触手甲的强化、依赖、解锁、自修复与主动技能按钮。
     public class Comp_FrenzyTentacleArmorEffect : ThingComp, IArmorGizmoProvider
     {
         private CompProperties_FrenzyTentacleArmorEffect Props
@@ -46,70 +39,84 @@ namespace MunoRaceLib.MunoComp
             get { return parent.TryGetComp<Comp_TentacleArmorData>(); }
         }
 
-        /// <summary>
-        /// 在装备穿上时补上狂乱触手甲的被动强化并清除戒断。
-        /// </summary>
+        //在装备穿上时绑定穿戴者、补上被动强化并清除戒断。
         public override void Notify_Equipped(Pawn pawn)
         {
             base.Notify_Equipped(pawn);
-            EnsureBoundHediff(pawn, Props.passiveNerveHediff, true);
+            if (Data != null && Data.boundWearer != pawn)
+            {
+                Data.boundWearer = pawn;
+                Data.wornTicks = 0;
+                Data.dependencyTriggered = false;
+            }
+
+            if (HasGalactogenForPassive(pawn))
+            {
+                EnsureBoundHediff(pawn, Props.passiveNerveHediff, true);
+            }
             RemoveWithdrawal(pawn);
         }
 
-        /// <summary>
-        /// 在装备脱下时移除装备效果，并在已形成依赖时施加戒断。
-        /// </summary>
+        //在装备脱下时移除装备效果，并在已形成依赖时施加戒断。
         public override void Notify_Unequipped(Pawn pawn)
         {
             base.Notify_Unequipped(pawn);
             RemoveBoundHediff(pawn, Props.passiveNerveHediff);
             RemoveBoundHediff(pawn, Props.activeBioLiningHediff);
 
-            if (Data != null && Data.dependencyTriggered)
+            if (Data != null && Data.boundWearer == pawn && Data.dependencyTriggered)
             {
                 EnsureBoundHediff(pawn, Props.withdrawalHediff, false);
             }
         }
 
-        /// <summary>
-        /// 在穿戴期间持续维护 Hediff、依赖进度与装备自修复。
-        /// </summary>
+        //在穿戴期间独立维护被动强化、依赖计时与每小时耐久修复。
         public override void CompTick()
         {
             base.CompTick();
-            if (!parent.IsHashIntervalTick(60))
-            {
-                return;
-            }
-
             Pawn wearer = (parent as Apparel)?.Wearer;
             if (wearer == null)
             {
                 return;
             }
 
-            EnsureBoundHediff(wearer, Props.passiveNerveHediff, true);
-            NormalizeActiveBioLining(wearer);
-            HandleDependency(wearer);
-
             if (parent.IsHashIntervalTick(2500))
             {
                 RepairDurability();
             }
+
+            if (!parent.IsHashIntervalTick(60))
+            {
+                return;
+            }
+
+            if (HasGalactogenForPassive(wearer))
+            {
+                EnsureBoundHediff(wearer, Props.passiveNerveHediff, true);
+            }
+            NormalizeActiveBioLining(wearer);
+            HandleDependency(wearer);
         }
 
-        /// <summary>
-        /// 为狂乱触手甲生成分化与内衬激活按钮，并在内衬生效时显示剩余时间。
-        /// </summary>
+        //校验穿戴者是否拥有大于下限的乳源质。
+        private static bool HasGalactogenForPassive(Pawn pawn)
+        {
+            ThingComp_Galactogen galComp = pawn?.GetComp<ThingComp_Galactogen>();
+            return galComp != null && galComp.CurrentGalactogen > galComp.MinGalactogen;
+        }
+
+        //生成分化次级个体、激活生物内衬与解除触手锁定按钮。
         public IEnumerable<Gizmo> GetArmorGizmos(Pawn pawn, Comp_GalactogenStorageArmor storageComp)
         {
+            bool canSpawn = pawn.Spawned && pawn.Map != null && !pawn.Dead && !pawn.Downed;
+            bool hasEnough = storageComp != null && GalactogenStorageUtility.HasEnough(pawn, storageComp, 1);
             yield return new Command_Action
             {
                 defaultLabel = "分化次级个体",
                 defaultDesc = "消耗槽内 1 个乳源质浓浆，生成 " + Props.minionSpawnCount + " 个触手个体协助作战。",
                 icon = ContentFinder<Texture2D>.Get("UI/Commands/Attack", true),
-                Disabled = storageComp == null || !GalactogenStorageUtility.HasEnough(pawn, storageComp, 1) || pawn.Downed,
-                disabledReason = pawn.Downed ? "小人已倒下" : (storageComp != null && GalactogenStorageUtility.HasEnough(pawn, storageComp, 1) ? string.Empty : "装甲浓浆槽与储存罐均不足"),
+                Disabled = !canSpawn || !hasEnough,
+                disabledReason = !canSpawn ? "当前状态无法分化" : "装甲浓浆槽与储存罐均不足",
                 action = delegate
                 {
                     if (storageComp != null && storageComp.TryConsumeForAbility(pawn, 1))
@@ -119,6 +126,7 @@ namespace MunoRaceLib.MunoComp
                 }
             };
 
+            bool bioActive = Props.activeBioLiningHediff != null && pawn.health.hediffSet.GetFirstHediffOfDef(Props.activeBioLiningHediff) != null;
             string label = TentacleArmorGizmoUtility.BuildTimedLabel(pawn, Props.activeBioLiningHediff, "激活生物内衬(狂乱)");
             string desc = "主动技能：消耗槽内 1 个乳源质浓浆，4 小时内提升利器/钝器防护各 40%，心情 +18，意识 +15%。";
             string remainingTime = TentacleArmorGizmoUtility.GetRemainingTimeText(pawn, Props.activeBioLiningHediff);
@@ -132,8 +140,8 @@ namespace MunoRaceLib.MunoComp
                 defaultLabel = label,
                 defaultDesc = desc,
                 icon = ContentFinder<Texture2D>.Get("UI/Commands/DesirePower", true),
-                Disabled = storageComp == null || !GalactogenStorageUtility.HasEnough(pawn, storageComp, 1) || pawn.Downed,
-                disabledReason = pawn.Downed ? "小人已倒下" : (storageComp != null && GalactogenStorageUtility.HasEnough(pawn, storageComp, 1) ? string.Empty : "装甲浓浆槽与储存罐均不足"),
+                Disabled = bioActive || !hasEnough || pawn.Downed,
+                disabledReason = pawn.Downed ? "小人已倒下" : (bioActive ? "生物内衬生效中" : "装甲浓浆槽与储存罐均不足"),
                 action = delegate
                 {
                     if (storageComp != null && storageComp.TryConsumeForAbility(pawn, 1))
@@ -143,16 +151,84 @@ namespace MunoRaceLib.MunoComp
                 }
             };
 
+            if (IsAnyFrenzyPieceLocked(pawn))
+            {
+                bool hasDependency = Data != null && Data.boundWearer == pawn && Data.dependencyTriggered;
+                yield return new Command_Action
+                {
+                    defaultLabel = "解除触手锁定",
+                    defaultDesc = hasDependency
+                        ? "解除狂乱触手甲与头部的穿戴锁定以允许脱下。警告：已形成强制依赖，脱下将触发剧烈戒断！"
+                        : "解除狂乱触手甲与头部的穿戴锁定，允许正常脱下装备。",
+                    icon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel", true),
+                    action = delegate { UnlockFrenzySet(pawn); }
+                };
+            }
         }
 
-        /// <summary>
-        /// 记录穿戴时长，并在超过阈值后触发强制依赖提示。
-        /// </summary>
+        //检查穿戴者身上的狂乱触手甲或头部是否仍处于锁定状态。
+        private bool IsAnyFrenzyPieceLocked(Pawn pawn)
+        {
+            if (pawn?.apparel == null)
+            {
+                return false;
+            }
+
+            Apparel armor = parent as Apparel;
+            if (armor != null && pawn.apparel.IsLocked(armor))
+            {
+                return true;
+            }
+
+            foreach (Apparel item in pawn.apparel.WornApparel)
+            {
+                if (item.def == MunoDefDataRef.MunoRace_Apparel_TentaclefrenzyarmorHead && pawn.apparel.IsLocked(item))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        //解除狂乱触手甲本体及配套头部的锁定状态。
+        private void UnlockFrenzySet(Pawn pawn)
+        {
+            if (pawn?.apparel == null)
+            {
+                return;
+            }
+
+            Apparel armor = parent as Apparel;
+            if (armor != null && pawn.apparel.IsLocked(armor))
+            {
+                pawn.apparel.Unlock(armor);
+            }
+
+            foreach (Apparel item in pawn.apparel.WornApparel)
+            {
+                if (item.def == MunoDefDataRef.MunoRace_Apparel_TentaclefrenzyarmorHead && pawn.apparel.IsLocked(item))
+                {
+                    pawn.apparel.Unlock(item);
+                }
+            }
+
+            Messages.Message(pawn.LabelShort + " 的狂乱触手甲已解除穿戴锁定。", pawn, MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        //记录当前穿戴者的累计穿着时长，达到阈值后标记强制依赖。
         private void HandleDependency(Pawn wearer)
         {
             if (Data == null)
             {
                 return;
+            }
+
+            if (Data.boundWearer != wearer)
+            {
+                Data.boundWearer = wearer;
+                Data.wornTicks = 0;
+                Data.dependencyTriggered = false;
             }
 
             Data.wornTicks += 60;
@@ -163,12 +239,10 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        /// <summary>
-        /// 为指定 Hediff 创建或续期限时生效的狂乱内衬效果。
-        /// </summary>
+        //创建限时生效的狂乱生物内衬效果。
         private void ActivateTimedHediff(Pawn pawn, HediffDef hediffDef, int durationTicks)
         {
-            Hediff hediff = EnsureBoundHediff(pawn, hediffDef, false);
+            Hediff hediff = EnsureBoundHediff(pawn, hediffDef, true);
             if (hediff == null)
             {
                 return;
@@ -181,9 +255,7 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        /// <summary>
-        /// 修正狂乱内衬的持续时间，防止异常叠加出超时长效果。
-        /// </summary>
+        //修正狂乱内衬的持续时间，防止异常叠加出超时长效果。
         private void NormalizeActiveBioLining(Pawn pawn)
         {
             if (Props.activeBioLiningHediff == null)
@@ -210,11 +282,14 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        /// <summary>
-        /// 生成受控的触手次级个体，并为其附加限定寿命。
-        /// </summary>
+        //在穿戴者附近生成受控的触手次级个体，并为其附加限定寿命。
         private void SpawnMinions(Pawn pawn)
         {
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || pawn.Dead)
+            {
+                return;
+            }
+
             for (int i = 0; i < Props.minionSpawnCount; i++)
             {
                 PawnKindDef kindDef = Props.minionPawnKind ?? MunoDefDataRef.Muno_Mech_Tentacles;
@@ -224,8 +299,11 @@ namespace MunoRaceLib.MunoComp
                     generated.SetFaction(Faction.OfPlayer);
                 }
 
-                FleshbeastUtility.SpawnPawnAsFlyer(generated, pawn.Map, pawn.Position, 7, false);
-                FleckMaker.ThrowDustPuff(pawn.DrawPos, pawn.Map, 1.2f);
+                IntVec3 spawnCell = pawn.Position;
+                CellFinder.TryFindRandomCellNear(pawn.Position, pawn.Map, 3,
+                    c => c.InBounds(pawn.Map) && c.Standable(pawn.Map) && !c.Fogged(pawn.Map), out spawnCell);
+                GenSpawn.Spawn(generated, spawnCell, pawn.Map);
+                FleckMaker.ThrowDustPuff(spawnCell.ToVector3Shifted(), pawn.Map, 1.2f);
 
                 if (MunoDefDataRef.Muno_TentacleMinionLifetime != null)
                 {
@@ -233,15 +311,13 @@ namespace MunoRaceLib.MunoComp
                     HediffComp_Disappears disappears = lifetime?.TryGetComp<HediffComp_Disappears>();
                     if (disappears != null)
                     {
-                        disappears.ticksToDisappear = 90000;
+                        disappears.ticksToDisappear = 15000;
                     }
                 }
             }
         }
 
-        /// <summary>
-        /// 按配置为狂乱触手甲执行被动自我修复。
-        /// </summary>
+        //每小时按配置为狂乱触手甲执行被动自我修复。
         private void RepairDurability()
         {
             if (parent.HitPoints < parent.MaxHitPoints)
@@ -250,9 +326,7 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        /// <summary>
-        /// 清除目标小人身上的狂乱触手甲戒断效果。
-        /// </summary>
+        //清除目标小人身上的狂乱触手甲戒断效果。
         private void RemoveWithdrawal(Pawn pawn)
         {
             if (Props.withdrawalHediff == null)
@@ -267,9 +341,7 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        /// <summary>
-        /// 确保目标小人拥有指定 Hediff，并在需要时绑定当前装备以支持随脱卸移除。
-        /// </summary>
+        //确保目标小人拥有指定 Hediff，并在需要时绑定当前装备以支持随脱卸移除。
         private Hediff EnsureBoundHediff(Pawn pawn, HediffDef hediffDef, bool bindToApparel)
         {
             if (hediffDef == null)
@@ -295,9 +367,7 @@ namespace MunoRaceLib.MunoComp
             return hediff;
         }
 
-        /// <summary>
-        /// 从目标小人身上移除指定 Hediff。
-        /// </summary>
+        //从目标小人身上移除指定 Hediff。
         private void RemoveBoundHediff(Pawn pawn, HediffDef hediffDef)
         {
             if (hediffDef == null)

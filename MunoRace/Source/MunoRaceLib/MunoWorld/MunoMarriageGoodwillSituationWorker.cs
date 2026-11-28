@@ -4,14 +4,10 @@ using Verse;
 
 namespace MunoRaceLib.MunoWorld
 {
-    /// <summary>
-    /// 负责根据和亲接受奖励与虐待惩罚，为缪诺派系提供自然好感倾向偏移。
-    /// </summary>
+    //根据和亲公主遭受虐待记录，为缪诺派系提供负向自然好感倾向偏移。
     public class MunoMarriageGoodwillSituationWorker : GoodwillSituationWorker
     {
-        /// <summary>
-        /// 根据和亲外交存档状态返回缪诺派系对玩家的自然好感偏移。
-        /// </summary>
+        //仅在存在和亲公主虐待惩罚时返回 -30 自然好感偏移。
         public override int GetNaturalGoodwillOffset(Faction other)
         {
             if (other?.def != MunoDefDataRef.MunoColony_Faction || Current.Game == null)
@@ -20,18 +16,12 @@ namespace MunoRaceLib.MunoWorld
             }
 
             MunoMarriageDiplomacyComponent component = Current.Game.GetComponent<MunoMarriageDiplomacyComponent>();
-            if (component == null)
+            if (component == null || !component.NaturalGoodwillPenaltyActive)
             {
                 return 0;
             }
 
-            int offset = component.NaturalGoodwillRewardActive ? 20 : 0;
-            if (component.NaturalGoodwillPenaltyActive)
-            {
-                offset -= 30;
-            }
-
-            return offset;
+            return -30;
         }
     }
 }

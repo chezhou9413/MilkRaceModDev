@@ -1,64 +1,71 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<ThingDef ParentName="AnimalThingBase">
+	<ThingDef ParentName="LightMechanoid">
 		<defName>Muno_Mech_Tentacles</defName>
 		<label>触手个体</label>
-		<description>由狂乱触手甲活性材料孕育的触手个体，尽管个体的战斗力不强，但依旧可以给敌人进行缠人的骚扰，同时这些个体内部的供能物质有限而又没有摄入口，几小时后便会饿死.</description>
+		<description>由狂乱触手甲活性材料孕育的临时机械触手个体，可直接征召投入作战或自动纠缠附近敌人。其内部供能物质有限，脱离载体约 6 小时后便会自行崩解。</description>
 		<statBases>
 			<ArmorRating_Blunt>1.0</ArmorRating_Blunt>
 			<ArmorRating_Sharp>1.2</ArmorRating_Sharp>
 			<MoveSpeed>2.1</MoveSpeed>
 			<MarketValue>0</MarketValue>
-			<Wildness>0</Wildness>
+			<Flammability>0</Flammability>
+			<BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">0</BandwidthCost>
 		</statBases>
 		<race>
 			<body>MechanoidTentacles</body>
 			<baseBodySize>0.28</baseBodySize>
-			<baseHungerRate>0.4</baseHungerRate>
 			<baseHealthScale>0.45</baseHealthScale>
-			<trainability>Intermediate</trainability>
+			<fleshType>Mechanoid</fleshType>
+			<intelligence>ToolUser</intelligence>
+			<needsRest>false</needsRest>
+			<hasGenders>false</hasGenders>
+			<foodType>None</foodType>
 			<lifeExpectancy>2</lifeExpectancy>
-			<fleshType>Insectoid</fleshType>
-			<thinkTreeMain>Animal</thinkTreeMain>
+			<thinkTreeMain>Mechanoid</thinkTreeMain>
+			<thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
+			<mechWeightClass>Light</mechWeightClass>
 			<lifeStageAges>
 				<li>
-					<def>EusocialInsectAdult</def>
+					<def>MechanoidFullyFormed</def>
 					<minAge>0</minAge>
-					<soundWounded>Pawn_Megascarab_Wounded</soundWounded>
-					<soundDeath>Pawn_Megascarab_Death</soundDeath>
-					<soundCall>Pawn_Megascarab_Call</soundCall>
-					<soundAngry>Pawn_Megascarab_Angry</soundAngry>
+					<soundWounded>Pawn_Mech_WarUrchin_Wounded</soundWounded>
+					<soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+					<soundCall>Pawn_Mech_WarUrchin_Call</soundCall>
 				</li>
 			</lifeStageAges>
-			<soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
-			<soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
-			<soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+			<soundMeleeHitPawn>Pawn_Melee_MechanoidSlash_HitPawn</soundMeleeHitPawn>
+			<soundMeleeHitBuilding>Pawn_Melee_MechanoidSlash_HitBuilding</soundMeleeHitBuilding>
+			<soundMeleeMiss>Pawn_Melee_MechanoidSlash_Miss</soundMeleeMiss>
 		</race>
 		<tools>
 			<li>
-				<label>TentacleBlade</label>
+				<label>触手镰刃</label>
 				<capacities>
 					<li>Cut</li>
 				</capacities>
 				<power>8</power>
 				<cooldownTime>2.6</cooldownTime>
-				<!-- <linkedBodyPartsGroup>TentacleBladeAttackTool</linkedBodyPartsGroup> -->
 			</li>
 		</tools>
-		<comps>
+		<comps Inherit="False">
 			<li Class="MunoRaceLib.MunoComp.CompProperties_TentacleMinionController">
-				<lifetimeTicks>90000</lifetimeTicks>
+				<lifetimeTicks>15000</lifetimeTicks>
 				<enemySearchRadius>40</enemySearchRadius>
 			</li>
 		</comps>
 	</ThingDef>
 
-	<PawnKindDef ParentName="AnimalKindBase">
+	<PawnKindDef ParentName="LightMechanoidKind">
 		<defName>Muno_Mech_Tentacles</defName>
 		<label>触手个体</label>
 		<race>Muno_Mech_Tentacles</race>
 		<combatPower>45</combatPower>
-		<ecoSystemWeight>0</ecoSystemWeight>
+		<allowInMechClusters>false</allowInMechClusters>
+		<canStrip>false</canStrip>
+		<forceNoDeathNotification>true</forceNoDeathNotification>
+		<weaponMoney>0~0</weaponMoney>
+		<weaponTags />
 		<lifeStages>
 			<li>
 				<bodyGraphicData>

@@ -5,32 +5,32 @@ using Verse.AI;
 
 namespace MunoRaceLib.MunoComp
 {
+    //配置狂乱触手甲生成触手个体的存续时间与索敌半径。
     public class CompProperties_TentacleMinionController : CompProperties
     {
-        public int lifetimeTicks = 90000;
+        public int lifetimeTicks = 15000;
         public float enemySearchRadius = 40f;
 
+        //绑定触手个体控制组件类型。
         public CompProperties_TentacleMinionController()
         {
             compClass = typeof(Comp_TentacleMinionController);
         }
     }
 
+    //控制触手个体的限时崩解与未征召时的自动近战索敌，征召状态下完全服从玩家指令。
     public class Comp_TentacleMinionController : ThingComp
     {
         private int spawnedTick = -1;
         private int nextTargetScanTick;
 
-        private CompProperties_TentacleMinionController Props
-        {
-            get { return (CompProperties_TentacleMinionController)props; }
-        }
+        //返回触手个体控制属性。
+        private CompProperties_TentacleMinionController Props => (CompProperties_TentacleMinionController)props;
 
-        private Pawn Pawn
-        {
-            get { return parent as Pawn; }
-        }
+        //返回所属的触手个体单位。
+        private Pawn Pawn => parent as Pawn;
 
+        //生成后归属玩家派系并确保征召控制器就绪。
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
@@ -45,8 +45,14 @@ namespace MunoRaceLib.MunoComp
             {
                 pawn.SetFaction(Faction.OfPlayer);
             }
+
+            if (pawn != null && pawn.drafter == null)
+            {
+                PawnComponentsUtility.AddAndRemoveDynamicComponents(pawn, actAsIfSpawned: true);
+            }
         }
 
+        //持续检查存续上限，并在未征召时定期寻找附近敌对目标。
         public override void CompTick()
         {
             base.CompTick();
@@ -74,9 +80,10 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
+        //在未被征召时向最近的敌对单位发起近战追击，避免覆盖玩家手操指令。
         private void TryAttackNearestEnemy(Pawn pawn)
         {
-            if (pawn.Downed || pawn.stances == null || pawn.jobs == null || pawn.mindState == null)
+            if (pawn.Drafted || pawn.Downed || pawn.stances == null || pawn.jobs == null || pawn.mindState == null)
             {
                 return;
             }
@@ -97,22 +104,24 @@ namespace MunoRaceLib.MunoComp
             attackJob.checkOverrideOnExpire = true;
             attackJob.canBashDoors = true;
             attackJob.canBashFences = true;
-            attackJob.playerForced = true;
             attackJob.locomotionUrgency = LocomotionUrgency.Sprint;
             attackJob.killIncappedTarget = true;
             pawn.mindState.enemyTarget = enemy;
             pawn.jobs.StartJob(attackJob, JobCondition.InterruptForced);
         }
 
+        //在地图内查找索敌半径中最近的可达敌对单位。
         private Pawn FindNearestHostilePawn(Pawn pawn)
         {
-            float bestDist = float.MaxValue;
+            float maxDistSq = Props.enemySearchRadius * Props.enemySearchRadius;
             Pawn bestTarget = null;
-            IReadOnlyList<Pawn> pawns = pawn.Map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
+            float bestDistSq = float.MaxValue;
+            IReadOnlyList<Pawn> allPawns = pawn.Map.mapPawns.AllPawnsSpawned;
+
+            for (int i = 0; i < allPawns.Count; i++)
             {
-                Pawn candidate = pawns[i];
-                if (candidate == pawn || candidate.Dead || candidate.Downed || candidate.Faction == null)
+                Pawn candidate = allPawns[i];
+                if (candidate == null || candidate == pawn || candidate.Dead || candidate.Destroyed || candidate.Downed)
                 {
                     continue;
                 }
@@ -122,22 +131,42 @@ namespace MunoRaceLib.MunoComp
                     continue;
                 }
 
-                float dist = pawn.Position.DistanceToSquared(candidate.Position);
-                if (dist > Props.enemySearchRadius * Props.enemySearchRadius)
+                float distSq = (candidate.Position - pawn.Position).LengthHorizontalSquared;
+                if (distSq > maxDistSq || distSq >= bestDistSq)
                 {
                     continue;
                 }
 
-                if (dist < bestDist)
+                if (!pawn.CanReach(candidate, PathEndMode.Touch, Danger.Deadly))
                 {
-                    bestDist = dist;
-                    bestTarget = candidate;
+                    continue;
                 }
+
+                bestDistSq = distSq;
+                bestTarget = candidate;
             }
 
             return bestTarget;
         }
 
+        //在检视面板中显示触手个体剩余存续时间。
+        public override string CompInspectStringExtra()
+        {
+            if (spawnedTick < 0)
+            {
+                return null;
+            }
+
+            int remaining = Props.lifetimeTicks - (Find.TickManager.TicksGame - spawnedTick);
+            if (remaining < 0)
+            {
+                remaining = 0;
+            }
+
+            return "剩余存续时间：" + remaining.ToStringTicksToPeriod();
+        }
+
+        //保存触手个体生成时刻与下次索敌时间。
         public override void PostExposeData()
         {
             base.PostExposeData();

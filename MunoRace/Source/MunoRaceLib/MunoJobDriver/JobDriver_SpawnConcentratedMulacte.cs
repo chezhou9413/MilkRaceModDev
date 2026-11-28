@@ -47,23 +47,22 @@ namespace MunoRaceLib.MunoJobDriver
             {
                 ThingComp_Galactogen galactogen = pawn.GetComp<ThingComp_Galactogen>();
 
-                // 检查组件还在，且当前位置有效
+                //检查组件还在，且当前位置有效
                 if (galactogen != null && pawn.Map != null)
                 {
-                    ThingDef itemDef = MunoDefDataRef.MunoRace_ConcentratedMulacte;
-                    Thing item = ThingMaker.MakeThing(itemDef);
-                    item.stackCount = this.job.count;
-                    int removedAmount = (int)galactogen.ReMoveAutoGalactogen(100);
-                    if (removedAmount >= 100)
+                    int targetCount = this.job.count > 0 ? this.job.count : 1;
+                    float required = 100f * targetCount;
+                    if (galactogen.CurrentGalactogen - galactogen.MinGalactogen >= required)
                     {
+                        galactogen.ReMoveAutoGalactogen(required);
+                        Thing item = ThingMaker.MakeThing(MunoDefDataRef.MunoRace_ConcentratedMulacte);
+                        item.stackCount = targetCount;
                         GenSpawn.Spawn(item, pawn.Position, pawn.Map);
                         Messages.Message(pawn.LabelShort + "产生了" + MunoDefDataRef.MunoRace_ConcentratedMulacte.label, pawn, MessageTypeDefOf.PositiveEvent);
                     }
                     else
                     {
-                        item.Destroy();
-                        galactogen.updateGalactogen(removedAmount);
-                        Messages.Message(pawn.LabelShort + "的乳源制不足，无法产生" + MunoDefDataRef.MunoRace_ConcentratedMulacte.label, pawn, MessageTypeDefOf.NegativeEvent);
+                        Messages.Message(pawn.LabelShort + "的乳源质不足，无法产生" + MunoDefDataRef.MunoRace_ConcentratedMulacte.label, pawn, MessageTypeDefOf.NegativeEvent);
                     }
                 }
             });

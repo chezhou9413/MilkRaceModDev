@@ -33,6 +33,11 @@
 		<initialResistanceRange>2~40</initialResistanceRange>
 		<maxGenerationAge>30</maxGenerationAge>
 		<useFactionXenotypes>false</useFactionXenotypes>
+		<xenotypeSet MayRequire="Ludeon.RimWorld.Biotech">
+			<xenotypeChances>
+				<Muno_Xenotype>999</Muno_Xenotype>
+			</xenotypeChances>
+		</xenotypeSet>
 	</PawnKindDef>
 
 	<!-- ============ 玩家殖民者 ============ -->

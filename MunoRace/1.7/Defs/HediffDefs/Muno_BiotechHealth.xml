@@ -8,7 +8,7 @@
     <maxSeverity>1</maxSeverity>
     <comps>
       <li Class="HediffCompProperties_Disappears">
-        <disappearsAfterTicks>7500</disappearsAfterTicks>
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
@@ -17,7 +17,7 @@
   <HediffDef ParentName="MunoCoatingBase">
     <defName>Muno_StrongGelCoating</defName>
     <label>强力黏胶附着</label>
-    <description>被具有强力粘性的黏胶附着，难以挣脱，视觉也受到影响。移动能力乘以 50%，操作能力乘以 60%，视觉能力最高 50%。持续 3 小时，可通过医疗护理清除。</description>
+    <description>被具有强力粘性的黏胶附着，难以挣脱，视觉也受到影响。移动能力乘以 50%，操作能力乘以 60%，视觉能力最高 50%。持续 1 小时，可通过医疗护理清除。</description>
     <defaultLabelColor>(0.55,0.85,1)</defaultLabelColor>
     <stages>
       <li>
@@ -33,7 +33,7 @@
   <HediffDef ParentName="MunoCoatingBase">
     <defName>Muno_AcidGelCoating</defName>
     <label>酸液黏胶附着</label>
-    <description>被强酸性黏胶附着，移动能力乘以 80%，操作能力乘以 90%。每隔一小段时间腐蚀随机外部部位，部位酸蚀损伤上限在 1 小时内逐渐增至最大生命值的 90%。酸液不会继续腐蚀生命值不足一成的部位。持续 3 小时；医疗护理可以清除黏胶，但已形成的酸蚀伤口仍需治疗。</description>
+    <description>被强酸性黏胶附着，移动能力乘以 80%，操作能力乘以 90%。会对最多 3 个随机非骨骼外部部位缓慢产生酸蚀伤害，1 小时后达到部位最大生命值的 90%。医疗护理可以清除黏胶，但已形成的酸蚀伤口仍需治疗。</description>
     <hediffClass>MunoRaceLib.MunoBiotech.Health.Hediff_MunoAcidGel</hediffClass>
     <defaultLabelColor>(0.65,1,0.3)</defaultLabelColor>
     <stages>
@@ -49,14 +49,13 @@
   <HediffDef ParentName="MunoCoatingBase">
     <defName>Muno_MedicalFoamCoating</defName>
     <label>医疗泡沫附着</label>
-    <description>被具有止血镇痛效果的泡沫覆盖，流血降至原来的 25%，疼痛乘以 60%，移动能力乘以 95%。持续 3 小时；泡沫不替代正式包扎，也不会直接修复伤口。</description>
+    <description>被具有止血镇痛效果的泡沫覆盖，单个伤口流血速度降低两级，疼痛乘以 60%，移动能力乘以 95%。持续 1 小时；泡沫不替代正式包扎，也不会直接修复伤口。</description>
     <isBad>false</isBad>
     <tendable>false</tendable>
     <defaultLabelColor>(0.5,1,0.8)</defaultLabelColor>
     <stages>
       <li>
         <painFactor>0.6</painFactor>
-        <totalBleedFactor>0.25</totalBleedFactor>
         <capMods><li><capacity>Moving</capacity><postFactor>0.95</postFactor></li></capMods>
       </li>
     </stages>

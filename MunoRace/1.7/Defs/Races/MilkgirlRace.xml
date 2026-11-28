@@ -13,7 +13,7 @@
             <raceRestriction>
                 <onlyUseRaceRestrictedApparel>true</onlyUseRaceRestrictedApparel>
                 <whiteXenotypeList MayRequire="Ludeon.RimWorld.Biotech">
-                    <li>Baseliner</li>
+                    <li>Muno_Xenotype</li>
                 </whiteXenotypeList>
                 <blackGeneTags MayRequire="Ludeon.RimWorld.Biotech">
                     <li>BeardStyle</li>
@@ -22,11 +22,8 @@
                     <li>SkinColorOverride</li>
                     <li>EyeColor</li>
                     <li>Tail</li>
-                    <li>BodyType</li>
-                    <li>Ears</li>
                     <li>Nose</li>
                     <li>Jaw</li>
-                    <li>Headbone</li>
                 </blackGeneTags>
                 <blackEndoCategories>
                     <li>HairColor</li>
@@ -381,11 +378,11 @@
         </statBases>
         <comps>
             <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
-                <maxGalactogen>120</maxGalactogen>
+                <maxGalactogen>50</maxGalactogen>
                 <minGalactogen>0</minGalactogen>
                 <houseGalactogen>2</houseGalactogen>
                 <GalactogenUIName>乳源质</GalactogenUIName>
-                <GalactogenUIDes>用于显示乳源值的数量</GalactogenUIDes>
+                <GalactogenUIDes>用于显示乳源质的数量</GalactogenUIDes>
             </li>
         </comps>
         <race>
@@ -400,7 +397,7 @@
             <nameCategory>HumanStandard</nameCategory>
             <hasGenders>True</hasGenders>
             <body>MunoGirlBody</body>
-            <baseHungerRate>0.75</baseHungerRate>
+            <baseHungerRate>0.8333</baseHungerRate>
             <baseBodySize>1.4</baseBodySize>
             <baseHealthScale>1.1</baseHealthScale>
             <foodType>OmnivoreHuman</foodType>

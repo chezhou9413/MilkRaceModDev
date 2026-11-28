@@ -57,17 +57,25 @@ namespace MunoRaceLib.MunoWorld
         private static DiaNode BuildMenu(Pawn negotiator, Faction faction, bool military, Action openCuisine)
         {
             var root = new DiaNode(military ? "请选择需要办理的军事事务。" : "请选择需要办理的后勤事务。");
+            string requiredTitleDefName = military ? "Muno_Assistant" : "Muno_JuniorCollaborator";
+            string gateReason = GetServiceDisabledReason(faction, requiredTitleDefName);
             var service = new DiaOption(military ? "收集当地人口" : "分子料理试吃")
             {
                 resolveTree = true,
                 action = () =>
                 {
                     if (!CanUsePeacefulServices()) return;
+                    string reason = GetServiceDisabledReason(faction, requiredTitleDefName);
+                    if (reason != null)
+                    {
+                        Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
                     if (military) Find.WindowStack.Add(new Dialog_MunoHostageExchange(negotiator, true));
                     else openCuisine();
                 }
             };
-            if (faction.HostileTo(Faction.OfPlayer)) service.Disable("敌对期间暂停");
+            if (gateReason != null) service.Disable(gateReason);
             root.options.Add(service);
 
             Map map = negotiator.Map;
@@ -89,6 +97,25 @@ namespace MunoRaceLib.MunoWorld
             root.options.Add(request);
             root.options.Add(new DiaOption("返回通讯终端") { resolveTree = true });
             return root;
+        }
+
+        //校验常规合作服务所需的好感与头衔门槛，返回禁用说明或空。
+        private static string GetServiceDisabledReason(Faction faction, string requiredTitleDefName)
+        {
+            if (faction.HostileTo(Faction.OfPlayer)) return "敌对期间暂停";
+            if (faction.GoodwillWith(Faction.OfPlayer) <= 50) return "需要与缪诺关系高于 +50";
+            RoyalTitleDef requiredTitle = DefDatabase<RoyalTitleDef>.GetNamedSilentFail(requiredTitleDefName);
+            if (requiredTitle == null) return null;
+            List<Pawn> colonists = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists;
+            for (int i = 0; i < colonists.Count; i++)
+            {
+                RoyalTitleDef current = colonists[i]?.royalty?.GetCurrentTitle(faction);
+                if (current != null && current.seniority >= requiredTitle.seniority)
+                {
+                    return null;
+                }
+            }
+            return "需要至少一位殖民者持有" + requiredTitle.label + "或更高头衔";
         }
 
         //原版请求的确认、取消和完成分支统一返回所属管理员。

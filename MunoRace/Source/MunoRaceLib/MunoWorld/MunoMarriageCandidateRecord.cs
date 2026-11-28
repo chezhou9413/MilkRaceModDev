@@ -12,10 +12,9 @@ namespace MunoRaceLib.MunoWorld
         public bool delivered;
         public bool marriageRewardGiven;
         public bool abusePenaltyGiven;
+        public int lastOrganHarvestTick = -1;
 
-        /// <summary>
-        /// 保存或读取和亲公主记录中的 Pawn 引用与后续事件状态。
-        /// </summary>
+        //保存或读取和亲公主记录中的 Pawn 引用与后续事件状态。
         public void ExposeData()
         {
             Scribe_References.Look(ref pawn, "pawn");
@@ -23,6 +22,7 @@ namespace MunoRaceLib.MunoWorld
             Scribe_Values.Look(ref delivered, "delivered", defaultValue: false);
             Scribe_Values.Look(ref marriageRewardGiven, "marriageRewardGiven", defaultValue: false);
             Scribe_Values.Look(ref abusePenaltyGiven, "abusePenaltyGiven", defaultValue: false);
+            Scribe_Values.Look(ref lastOrganHarvestTick, "lastOrganHarvestTick", defaultValue: -1);
         }
     }
 }

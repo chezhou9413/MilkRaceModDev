@@ -44,7 +44,7 @@ namespace MunoRaceLib.MunoComp
 
                 if (!GalactogenStorageUtility.HasEnough(pawn, comp, SweepCost))
                 {
-                    return "激光增幅浓浆槽与储存罐均不足。";
+                    return GalactogenStorageUtility.GetWeaponUnavailableReason(pawn, comp, "激光增幅乳源质充能不足。");
                 }
 
                 return true;

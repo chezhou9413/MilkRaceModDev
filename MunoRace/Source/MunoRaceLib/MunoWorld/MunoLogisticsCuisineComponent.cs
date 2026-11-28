@@ -72,7 +72,7 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
-            DropCuisine(map, near, MunoLogisticsCuisineText.DeliveryLetterLabel, MunoLogisticsCuisineText.DeliveryLetterText);
+            DropCuisine(map, near, MunoLogisticsCuisineText.DeliveryLetterLabel, MunoLogisticsCuisineText.DeliveryLetterText, includeBonusReward: true);
             replyText = MunoLogisticsCuisineText.AcceptReplyText;
             return true;
         }
@@ -117,7 +117,7 @@ namespace MunoRaceLib.MunoWorld
             {
                 replacementUsed = true;
                 nextCuisineBoosted = lostCuisineBoosted;
-                DropCuisine(map, near, MunoLogisticsCuisineText.ReplacementLetterLabel, MunoLogisticsCuisineText.ReplacementLetterText);
+                DropCuisine(map, near, MunoLogisticsCuisineText.ReplacementLetterLabel, MunoLogisticsCuisineText.ReplacementLetterText, includeBonusReward: false);
                 return;
             }
 
@@ -167,13 +167,32 @@ namespace MunoRaceLib.MunoWorld
                 && !trackedCuisineId.NullOrEmpty()
                 && trackedCuisineId == cuisine.ThingID;
         }
-        //空投一份分子料理并发送蓝色信件。
-        private void DropCuisine(Map map, IntVec3 near, string letterLabel, string letterText)
+        //空投一份分子料理，首次试吃请求时一并附带答谢物资。
+        private void DropCuisine(Map map, IntVec3 near, string letterLabel, string letterText, bool includeBonusReward)
         {
             Thing cuisine = ThingMaker.MakeThing(MunoDefDataRef.MunoRace_MolecularCuisine);
             cuisine.stackCount = 1;
             TrackCuisine(cuisine);
-            DropThing(map, near, cuisine, letterLabel, letterText);
+            List<Thing> things = new List<Thing> { cuisine };
+            if (includeBonusReward)
+            {
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = 250;
+                things.Add(silver);
+
+                Thing medicine = ThingMaker.MakeThing(ThingDefOf.MedicineIndustrial);
+                medicine.stackCount = 3;
+                things.Add(medicine);
+
+                if (MunoDefDataRef.MunoRace_ConcentratedMulacte != null)
+                {
+                    Thing slurry = ThingMaker.MakeThing(MunoDefDataRef.MunoRace_ConcentratedMulacte);
+                    slurry.stackCount = 2;
+                    things.Add(slurry);
+                }
+            }
+
+            DropThings(map, near, things, letterLabel, letterText);
         }
         //向玩家空投难吃反馈补偿。
         private void DropLavishMeals(Pawn negotiator)
@@ -186,12 +205,11 @@ namespace MunoRaceLib.MunoWorld
             ThingDef mealDef = DefDatabase<ThingDef>.GetNamed("MealLavish");
             Thing meals = ThingMaker.MakeThing(mealDef);
             meals.stackCount = 10;
-            DropThing(map, near, meals, MunoLogisticsCuisineText.CompensationLetterLabel, MunoLogisticsCuisineText.CompensationLetterText);
+            DropThings(map, near, new List<Thing> { meals }, MunoLogisticsCuisineText.CompensationLetterLabel, MunoLogisticsCuisineText.CompensationLetterText);
         }
-        //把物品通过空投舱送到指定地图并发送蓝色信件。
-        private static void DropThing(Map map, IntVec3 near, Thing thing, string letterLabel, string letterText)
+        //把多件物品通过空投舱送到指定地图并发送蓝色信件。
+        private static void DropThings(Map map, IntVec3 near, List<Thing> things, string letterLabel, string letterText)
         {
-            List<Thing> things = new List<Thing> { thing };
             DropPodUtility.DropThingsNear(near, map, things, 110, canInstaDropDuringInit: false, leaveSlag: false, canRoofPunch: false, forbid: false, allowFogged: true, Faction.OfPlayer);
             Find.LetterStack.ReceiveLetter(letterLabel, letterText, LetterDefOf.PositiveEvent, new TargetInfo(near, map));
         }

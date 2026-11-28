@@ -4,6 +4,7 @@
         <defName>JobDef_MunoStrategicGrenadeShot</defName>
         <driverClass>MunoRaceLib.MunoJobDriver.JobDriver_MunoStrategicGrenadeShot</driverClass>
         <reportString>发射战略榴弹。</reportString>
+        <abilityCasting>true</abilityCasting>
         <casualInterruptible>false</casualInterruptible>
     </JobDef>
 </Defs>

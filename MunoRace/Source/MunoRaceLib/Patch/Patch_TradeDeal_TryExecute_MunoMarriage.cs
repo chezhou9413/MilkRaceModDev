@@ -1,21 +1,20 @@
 using HarmonyLib;
 using MunoRaceLib.MunoWorld;
 using RimWorld;
+using RimWorld.Planet;
 using System.Collections.Generic;
 using Verse;
 
 namespace MunoRaceLib.Patch
 {
-    /// <summary>
-    /// 负责监听玩家卖出和亲公主，并触发缪诺外交惩罚。
-    /// </summary>
-    [HarmonyPatch(typeof(TradeDeal), nameof(TradeDeal.TryExecute))]
+    //监听玩家贩卖或赠礼移交和亲公主，并触发缪诺外交惩罚。
+    [HarmonyPatch]
     public static class Patch_TradeDeal_TryExecute_MunoMarriage
     {
-        /// <summary>
-        /// 在交易执行前记录将被玩家卖出的和亲公主。
-        /// </summary>
-        public static void Prefix(TradeDeal __instance, ref List<Pawn> __state)
+        //在交易或赠礼执行前记录将被玩家移交的和亲公主。
+        [HarmonyPatch(typeof(TradeDeal), nameof(TradeDeal.TryExecute))]
+        [HarmonyPrefix]
+        public static void PrefixTrade(TradeDeal __instance, ref List<Pawn> __state)
         {
             __state = new List<Pawn>();
             List<Tradeable> tradeables = __instance.AllTradeables;
@@ -38,19 +37,57 @@ namespace MunoRaceLib.Patch
             }
         }
 
-        /// <summary>
-        /// 在交易成功后对被卖出的和亲公主应用后续惩罚。
-        /// </summary>
-        public static void Postfix(bool __result, bool actuallyTraded, List<Pawn> __state)
+        //在交易或满好感赠礼成功后对离开玩家派系的和亲公主应用惩罚。
+        [HarmonyPatch(typeof(TradeDeal), nameof(TradeDeal.TryExecute))]
+        [HarmonyPostfix]
+        public static void PostfixTrade(bool __result, bool actuallyTraded, List<Pawn> __state)
         {
-            if (!__result || !actuallyTraded || __state == null)
+            if (!__result || __state == null || __state.Count == 0)
             {
                 return;
             }
 
             for (int i = 0; i < __state.Count; i++)
             {
-                MunoMarriageDiplomacyService.TryApplyAbusePenalty(__state[i], "被贩卖给商人");
+                Pawn princess = __state[i];
+                if (princess == null)
+                {
+                    continue;
+                }
+
+                if (actuallyTraded || princess.Faction != Faction.OfPlayer || princess.Destroyed)
+                {
+                    MunoMarriageDiplomacyService.TryApplyAbusePenalty(princess, "被贩卖给商人");
+                }
+            }
+        }
+
+        //在运输舱空投赠礼执行前检查是否包含和亲公主。
+        [HarmonyPatch(typeof(FactionGiftUtility), nameof(FactionGiftUtility.GiveGift), new[] { typeof(List<ActiveTransporterInfo>), typeof(Settlement) })]
+        [HarmonyPrefix]
+        public static void PrefixPodGift(List<ActiveTransporterInfo> pods)
+        {
+            if (pods == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < pods.Count; i++)
+            {
+                ThingOwner container = pods[i]?.innerContainer;
+                if (container == null)
+                {
+                    continue;
+                }
+
+                for (int j = 0; j < container.Count; j++)
+                {
+                    Pawn pawn = container[j] as Pawn;
+                    if (MunoMarriageDiplomacyService.IsTrackedPrincess(pawn))
+                    {
+                        MunoMarriageDiplomacyService.TryApplyAbusePenalty(pawn, "被通过运输舱赠与他方势力");
+                    }
+                }
             }
         }
     }

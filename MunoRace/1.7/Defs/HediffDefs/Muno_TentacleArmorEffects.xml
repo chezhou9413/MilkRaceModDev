@@ -39,10 +39,10 @@
     <defaultLabelColor>(0.95, 0.55, 0.75)</defaultLabelColor>
     <stages>
       <li>
-        <statFactors>
-          <ArmorRating_Sharp>1.3</ArmorRating_Sharp>
-          <ArmorRating_Blunt>1.3</ArmorRating_Blunt>
-        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+        </statOffsets>
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
@@ -52,8 +52,9 @@
       </li>
     </stages>
     <comps>
+      <li Class="Verse.HediffCompProperties_RemoveIfApparelDropped" />
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <disappearsAfterTicks>10000</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>
       </li>
       <li Class="MunoRaceLib.MunoComp.HediffCompProperties_TentacleArmorMemory">
@@ -100,10 +101,10 @@
     <defaultLabelColor>(1.0, 0.3, 0.5)</defaultLabelColor>
     <stages>
       <li>
-        <statFactors>
-          <ArmorRating_Sharp>1.4</ArmorRating_Sharp>
-          <ArmorRating_Blunt>1.4</ArmorRating_Blunt>
-        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+        </statOffsets>
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
@@ -113,8 +114,9 @@
       </li>
     </stages>
     <comps>
+      <li Class="Verse.HediffCompProperties_RemoveIfApparelDropped" />
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <disappearsAfterTicks>10000</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>
       </li>
       <li Class="MunoRaceLib.MunoComp.HediffCompProperties_TentacleArmorMemory">
@@ -126,12 +128,13 @@
   <HediffDef>
     <defName>Muno_TentacleMinionLifetime</defName>
     <label>次级个体维持</label>
-    <description>该次级个体由触手甲短暂维持，时间结束后会自行崩解。</description>
+    <description>该次级个体由触手甲短暂维持，持续 6 小时后会自行崩解。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>90000</disappearsAfterTicks>
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
       <li Class="MunoRaceLib.MunoComp.HediffCompProperties_TentacleMinionLifetime" />
     </comps>
@@ -140,7 +143,7 @@
   <HediffDef>
     <defName>Muno_TentacleWithdrawal</defName>
     <label>失控触手甲戒断</label>
-    <description>在产生依赖后强行脱下失控触手甲，导致精神与意识遭到剧烈反噬。</description>
+    <description>在产生依赖后脱下失控触手甲，导致精神与意识遭到剧烈反噬，意识上限被压制在 50%，并强制诱发超巨量增幅。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <defaultLabelColor>(0.9, 0.2, 0.2)</defaultLabelColor>
@@ -149,7 +152,7 @@
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
-            <postFactor>0.5</postFactor>
+            <setMax>0.5</setMax>
           </li>
         </capMods>
       </li>

@@ -43,7 +43,7 @@ namespace MunoRaceLib.MunoComp
 
                 if (!GalactogenStorageUtility.HasEnough(pawn, storage, props.storageCost))
                 {
-                    return "激光炮浓浆槽与储存罐均不足。";
+                    return GalactogenStorageUtility.GetWeaponUnavailableReason(pawn, storage, "激光炮乳源质充能不足。");
                 }
 
                 return true;

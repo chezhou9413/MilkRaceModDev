@@ -89,7 +89,7 @@ namespace MunoRaceLib.MunoRecording
         {
             if (committed || filmingTicks < duration || !MunoCameraJobUtility.CanFrame(pawn, Subject, pawn.Position)) return;
             committed = true;
-            Camera.RecordClip(pawn);
+            Camera.RecordClip(pawn, Subject);
             MunoCameraEffects.Finished(Subject);
         }
 

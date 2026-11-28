@@ -16,6 +16,7 @@ namespace MunoRaceLib.MunoScenarios
         public float pursuitGrowthPerWave = 0.15f;
         public float earlyEndingDays = 7f;
         public List<MunoRecordingRewardDef> recordingRewards = new List<MunoRecordingRewardDef>();
+        public List<MunoRecordingRewardDef> topRecordingRewards = new List<MunoRecordingRewardDef>();
 
         //读取本模组唯一的剧情数值配置。
         public static MunoStoryConfigDef Current => DefDatabase<MunoStoryConfigDef>.GetNamed("Muno_StoryConfig");
@@ -31,7 +32,8 @@ namespace MunoRaceLib.MunoScenarios
                 || pursuitIntervalDays.max < pursuitIntervalDays.min || pursuitPoints.min <= 0f
                 || pursuitPoints.max < pursuitPoints.min || pursuitGrowthPerWave < 0f || earlyEndingDays <= 0f)
                 yield return "追击和结局配置存在无效数值。";
-            if (recordingRewards.Count == 0) yield return "录像奖励池不能为空。";
+            if (recordingRewards.Count == 0) yield return "普通录像奖励池不能为空。";
+            if (topRecordingRewards.Count == 0) yield return "顶级录像奖励池不能为空。";
         }
     }
 }

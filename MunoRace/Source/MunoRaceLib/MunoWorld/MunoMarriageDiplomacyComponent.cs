@@ -284,16 +284,9 @@ namespace MunoRaceLib.MunoWorld
             return null;
         }
 
-        /// <summary>
-        /// 激活一次全局自然好感奖励并刷新原版好感情境缓存。
-        /// </summary>
+        //激活全局自然好感奖励并刷新原版好感情境缓存（支持二次联姻叠加刷新）。
         public void ActivateNaturalGoodwillReward()
         {
-            if (naturalGoodwillRewardActive)
-            {
-                return;
-            }
-
             naturalGoodwillRewardActive = true;
             Find.GoodwillSituationManager.RecalculateAll(canSendHostilityChangedLetter: true);
         }
@@ -312,9 +305,7 @@ namespace MunoRaceLib.MunoWorld
             Find.GoodwillSituationManager.RecalculateAll(canSendHostilityChangedLetter: true);
         }
 
-        /// <summary>
-        /// 在延迟时间到达后创建穿梭机，并把公主与嫁妆装入穿梭机。
-        /// </summary>
+        //在延迟时间到达后创建穿梭机，若暂时找不到可用地图或降落区则延后重试而不吞掉公主与嫁妆。
         public void TryStartScheduledDelivery()
         {
             if (scheduledPrincess == null || scheduledDeliveryTick < 0 || GenTicks.TicksAbs < scheduledDeliveryTick)
@@ -325,16 +316,16 @@ namespace MunoRaceLib.MunoWorld
             Map map = ResolveDeliveryMap();
             if (map == null)
             {
-                SendDeliveryFailedLetter("当前没有可用的玩家殖民地地图，缪诺和亲穿梭机无法入场。");
-                ClearScheduledDelivery();
+                scheduledDeliveryTick = GenTicks.TicksAbs + GenDate.TicksPerHour * 6;
+                Messages.Message("当前没有可用的玩家殖民地地图，缪诺和亲穿梭机将在 6 小时后重试入场。", MessageTypeDefOf.NeutralEvent, historical: false);
                 return;
             }
 
             IntVec3 near = map.mapPawns.FreeColonistsSpawned.Count > 0 ? map.mapPawns.FreeColonistsSpawned.RandomElement().Position : map.Center;
             if (!MunoMarriageShuttleDeliveryService.TrySpawnPrincessShuttle(map, near, scheduledPrincess, scheduledDowry, out Thing shuttle, out string failReason))
             {
-                SendDeliveryFailedLetter(failReason ?? "缪诺和亲穿梭机未能找到安全降落区域。");
-                ClearScheduledDelivery();
+                scheduledDeliveryTick = GenTicks.TicksAbs + GenDate.TicksPerHour * 6;
+                Messages.Message((failReason ?? "缪诺和亲穿梭机未能找到安全降落区域。") + "将在 6 小时后重试入场。", MessageTypeDefOf.NeutralEvent, historical: false);
                 return;
             }
 
@@ -345,13 +336,29 @@ namespace MunoRaceLib.MunoWorld
             scheduledDowry = new List<Thing>();
         }
 
-        /// <summary>
-        /// 尝试完成穿梭机送达后的卸载、招募和清理。
-        /// </summary>
+        //尝试完成穿梭机送达后的卸载、招募和清理，并在穿梭机被毁时解除状态锁死。
         private void TryFinalizeDelivery()
         {
             if (deliveryShuttle == null || deliveryPrincess == null || deliveryMap == null)
             {
+                return;
+            }
+
+            if (deliveryShuttle.Destroyed)
+            {
+                if (!deliveryPrincess.Dead && deliveryPrincess.Spawned && deliveryPrincess.Map == deliveryMap)
+                {
+                    MunoMarriageDiplomacyService.NormalizePrincessAfterArrival(deliveryPrincess);
+                    MunoMarriageCandidateRecord record = FindRecord(deliveryPrincess);
+                    if (record != null)
+                    {
+                        record.delivered = true;
+                    }
+                }
+
+                deliveryShuttle = null;
+                deliveryPrincess = null;
+                deliveryMap = null;
                 return;
             }
 

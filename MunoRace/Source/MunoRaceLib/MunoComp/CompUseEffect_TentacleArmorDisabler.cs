@@ -1,11 +1,10 @@
 using MunoRaceLib.MunoDefRef;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace MunoRaceLib.MunoComp
 {
-    //负责将触手动力甲解除限制并转化为狂乱触手甲套装。
+    //将触手动力甲解除限制并转化为狂乱触手甲套装。
     public class CompUseEffect_TentacleArmorDisabler : CompUseEffect
     {
         //校验使用者是否已经穿着可转化的触手动力甲。
@@ -24,6 +23,7 @@ namespace MunoRaceLib.MunoComp
 
             return true;
         }
+
         //执行触手动力甲转化，并销毁本次使用的解除装置。
         public override void DoEffect(Pawn usedBy)
         {
@@ -38,6 +38,7 @@ namespace MunoRaceLib.MunoComp
             Messages.Message("触手动力甲已解除限制，转化为狂乱触手甲。", usedBy, MessageTypeDefOf.PositiveEvent, false);
             parent.Destroy(DestroyMode.Vanish);
         }
+
         //在当前穿戴列表中查找待转化的触手动力甲本体。
         private Apparel FindTentacleArmor(Pawn pawn)
         {
@@ -51,6 +52,7 @@ namespace MunoRaceLib.MunoComp
 
             return null;
         }
+
         //将原动力甲替换为狂乱触手甲本体与头部件，并继承必要状态。
         private void TransformArmor(Pawn wearer, Apparel apparel)
         {
@@ -77,6 +79,16 @@ namespace MunoRaceLib.MunoComp
             if (oldStorage != null && newStorage != null && oldStorage.SlotCount > 0)
             {
                 newStorage.AddSlot(oldStorage.SlotCount);
+            }
+
+            //先解锁与狂乱头部冲突的既有头饰，避免强制穿戴失败丢失头部。
+            for (int i = wearer.apparel.WornApparel.Count - 1; i >= 0; i--)
+            {
+                Apparel existing = wearer.apparel.WornApparel[i];
+                if (existing != apparel && !ApparelUtility.CanWearTogether(headThing.def, existing.def, wearer.RaceProps.body) && wearer.apparel.IsLocked(existing))
+                {
+                    wearer.apparel.Unlock(existing);
+                }
             }
 
             wearer.apparel.Remove(apparel);

@@ -127,6 +127,15 @@ namespace MunoRaceLib.MunoWorld
 
             record.accepted = true;
             component.RegisterAcceptedPrincess(princess);
+            List<MunoMarriageCandidateRecord> unselected = new List<MunoMarriageCandidateRecord>();
+            for (int i = 0; i < component.Candidates.Count; i++)
+            {
+                if (component.Candidates[i] != record)
+                {
+                    unselected.Add(component.Candidates[i]);
+                }
+            }
+            MunoMarriageCandidateUtility.CleanupGeneratedCandidates(unselected);
             component.ClearCandidates();
             int deliveryTick = DebugSettings.godMode ? GenTicks.TicksAbs : GenTicks.TicksAbs + DeliveryDelayTicks.RandomInRange;
             component.ScheduleDelivery(princess, negotiator.Map, dowry, deliveryTick);
@@ -231,9 +240,41 @@ namespace MunoRaceLib.MunoWorld
                 princess);
         }
 
-        /// <summary>
-        /// 判断指定 Pawn 是否是仍在追踪中的和亲公主。
-        /// </summary>
+        //记录和亲公主被摘取自然器官的时刻，用于追踪延迟失血或感染致死。
+        public static void MarkOrganHarvested(Pawn princess)
+        {
+            MunoMarriageCandidateRecord record = Component()?.FindRecord(princess);
+            if (record != null && record.accepted)
+            {
+                record.lastOrganHarvestTick = Find.TickManager.TicksGame;
+            }
+        }
+
+        //在公主死亡时检查是否死于近期器官摘取引发的并发症或非战斗致死。
+        public static void TryApplyDelayedOrganHarvestDeath(Pawn princess, DamageInfo? dinfo, Hediff exactCulprit)
+        {
+            MunoMarriageCandidateRecord record = Component()?.FindRecord(princess);
+            if (record == null || !record.accepted || record.abusePenaltyGiven || record.lastOrganHarvestTick < 0)
+            {
+                return;
+            }
+
+            if (Find.TickManager.TicksGame - record.lastOrganHarvestTick > GenDate.TicksPerDay * 3)
+            {
+                return;
+            }
+
+            bool harvestRelated = dinfo == null
+                || dinfo.Value.Def == DamageDefOf.SurgicalCut
+                || exactCulprit?.def == HediffDefOf.BloodLoss
+                || exactCulprit?.def == HediffDefOf.WoundInfection;
+            if (harvestRelated)
+            {
+                TryApplyAbusePenalty(princess, "死于器官摘取并发症");
+            }
+        }
+
+        //判断指定 Pawn 是否是仍在追踪中的和亲公主。
         public static bool IsTrackedPrincess(Pawn pawn)
         {
             MunoMarriageCandidateRecord record = Component().FindRecord(pawn);

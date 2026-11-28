@@ -133,7 +133,7 @@ namespace MunoRaceLib.MunoJobDriver
             Messages.Message(pawn.LabelShort + "自动汲取了 " + count + " 份乳源质浓浆。", pawn, MessageTypeDefOf.PositiveEvent);
         }
 
-        //按物品堆叠上限创建一个或多个堆并事务化加入背包，任意一堆失败时回滚全部本次产物。
+        //将产物合并加入背包，超出可承重上限的溢出部分直接放在脚下避免过载瘫痪。
         private bool TryAddStacksToInventory(ThingDef thingDef, int totalCount)
         {
             if (thingDef == null || pawn.inventory?.innerContainer == null)
@@ -141,40 +141,41 @@ namespace MunoRaceLib.MunoJobDriver
                 return false;
             }
 
-            List<Thing> addedThings = new List<Thing>();
-            int remaining = totalCount;
-            while (remaining > 0)
+            float unitMass = thingDef.GetStatValueAbstract(StatDefOf.Mass);
+            int maxCarryable = unitMass > 0f
+                ? Mathf.FloorToInt(MassUtility.FreeSpace(pawn) / unitMass)
+                : totalCount;
+            int toInventory = Mathf.Clamp(maxCarryable, 0, totalCount);
+            int toDrop = totalCount - toInventory;
+
+            int remainingInventory = toInventory;
+            while (remainingInventory > 0)
             {
                 Thing thing = ThingMaker.MakeThing(thingDef);
-                thing.stackCount = Mathf.Min(remaining, thingDef.stackLimit);
-                if (!pawn.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: false))
+                thing.stackCount = Mathf.Min(remainingInventory, thingDef.stackLimit);
+                if (!pawn.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
                 {
+                    toDrop += thing.stackCount;
                     thing.Destroy();
-                    RollbackInventoryThings(addedThings);
-                    return false;
+                    break;
                 }
 
-                addedThings.Add(thing);
-                remaining -= thing.stackCount;
+                remainingInventory -= thing.stackCount;
+            }
+
+            if (toDrop > 0 && pawn.Map != null)
+            {
+                int remainingDrop = toDrop;
+                while (remainingDrop > 0)
+                {
+                    Thing thing = ThingMaker.MakeThing(thingDef);
+                    thing.stackCount = Mathf.Min(remainingDrop, thingDef.stackLimit);
+                    GenPlace.TryPlaceThing(thing, pawn.Position, pawn.Map, ThingPlaceMode.Near);
+                    remainingDrop -= thing.stackCount;
+                }
             }
 
             return true;
-        }
-
-        //从背包移除并销毁本次已经加入的临时产物，保持乳源质与物品状态一致。
-        private static void RollbackInventoryThings(List<Thing> things)
-        {
-            for (int i = 0; i < things.Count; i++)
-            {
-                Thing thing = things[i];
-                if (thing == null || thing.Destroyed)
-                {
-                    continue;
-                }
-
-                thing.holdingOwner?.Remove(thing);
-                thing.Destroy();
-            }
         }
     }
 }

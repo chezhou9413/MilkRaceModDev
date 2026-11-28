@@ -63,13 +63,19 @@ namespace MunoRaceLib.MunoComp
         }
     }
 
+    //在戒断期间强制将乳源质增幅拉升至指定等级，戒断解除时还原受影响前的状态。
     public class HediffComp_ForceEnhancement : HediffComp
     {
+        private bool addedByWithdrawal;
+        private float previousSeverity = -1f;
+        private bool capturedOriginal;
+
         private HediffCompProperties_ForceEnhancement Props => (HediffCompProperties_ForceEnhancement)props;
 
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
             base.CompPostPostAdd(dinfo);
+            CaptureOriginalState();
             EnsureEnhancement();
         }
 
@@ -79,6 +85,58 @@ namespace MunoRaceLib.MunoComp
             if (parent.pawn.IsHashIntervalTick(600))
             {
                 EnsureEnhancement();
+            }
+        }
+
+        //戒断解除时恢复原本的增幅等级或移除戒断新增的超巨量增幅。
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            if (!capturedOriginal || parent.pawn?.health?.hediffSet == null)
+            {
+                return;
+            }
+
+            Hediff enhancement = parent.pawn.health.hediffSet.GetFirstHediffOfDef(MunoDefDataRef.Muno_GalactogenEnhancement);
+            if (enhancement == null)
+            {
+                return;
+            }
+
+            if (addedByWithdrawal)
+            {
+                parent.pawn.health.RemoveHediff(enhancement);
+            }
+            else if (previousSeverity >= 0f)
+            {
+                enhancement.Severity = previousSeverity;
+            }
+        }
+
+        //记录强制拉升前的增幅状态，避免还原时误伤原有的合法强化。
+        private void CaptureOriginalState()
+        {
+            if (capturedOriginal || parent.pawn?.health?.hediffSet == null)
+            {
+                return;
+            }
+
+            capturedOriginal = true;
+            Hediff existing = parent.pawn.health.hediffSet.GetFirstHediffOfDef(MunoDefDataRef.Muno_GalactogenEnhancement);
+            if (existing == null)
+            {
+                addedByWithdrawal = true;
+                previousSeverity = -1f;
+            }
+            else if (existing.Severity < Props.minimumSeverity)
+            {
+                addedByWithdrawal = false;
+                previousSeverity = existing.Severity;
+            }
+            else
+            {
+                addedByWithdrawal = false;
+                previousSeverity = -1f;
             }
         }
 
@@ -99,6 +157,14 @@ namespace MunoRaceLib.MunoComp
             {
                 enhancement.Severity = Props.minimumSeverity;
             }
+        }
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref addedByWithdrawal, "addedByWithdrawal", false);
+            Scribe_Values.Look(ref previousSeverity, "previousSeverity", -1f);
+            Scribe_Values.Look(ref capturedOriginal, "capturedOriginal", false);
         }
     }
 }

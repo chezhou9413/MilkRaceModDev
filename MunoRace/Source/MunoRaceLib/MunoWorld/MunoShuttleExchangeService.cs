@@ -85,8 +85,11 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
+            Faction shuttleFaction = endingTransfer && munoFaction.HostileTo(Faction.OfPlayer)
+                ? Faction.OfPlayer
+                : munoFaction;
             Thing shuttle = QuestGen_Shuttle.GenerateShuttle(
-                owningFaction: munoFaction,
+                owningFaction: shuttleFaction,
                 requiredPawns: targetPawns,
                 requiredItems: null,
                 acceptColonists: false,
@@ -257,6 +260,7 @@ namespace MunoRaceLib.MunoWorld
             waitJob.leaveImmediatelyWhenSatisfied = false;
             waitJob.showGizmos = false;
             transportShip.ForceJob(waitJob);
+            transportShip.Start();
             return transportShip;
         }
 

@@ -7,9 +7,12 @@ using Verse;
 
 namespace MunoRaceLib.MunoRecording
 {
-    //通过上传站消费实体录像带，并按独立奖励池投放随机物资。
+    //通过上传站消费普通或顶级实体录像带，并按对应奖励池投放随机物资。
     public static class MunoRecordingExchange
     {
+        public const string NormalTapeDefName = "Muno_RecordingTape";
+        public const string TopTapeDefName = "Muno_TopRecordingTape";
+
         //说明当前操作者无法上传的实际原因。
         public static string UnavailableReason(Pawn pawn)
         {
@@ -22,18 +25,24 @@ namespace MunoRaceLib.MunoRecording
             return null;
         }
 
-        //统计当前地图可以上传的录像带数量。
-        public static int AvailableTapeCount(Map map) => Tapes(map).Sum(t => t.stackCount);
-
-        //收集地图中已显露且未禁用的实体录像带。
-        private static List<Thing> Tapes(Map map)
+        //返回指定档位录像带对应的物品定义。
+        public static ThingDef TapeDef(bool topTier)
         {
-            return map.listerThings.ThingsOfDef(DefDatabase<ThingDef>.GetNamed("Muno_RecordingTape"))
+            return DefDatabase<ThingDef>.GetNamed(topTier ? TopTapeDefName : NormalTapeDefName);
+        }
+
+        //统计当前地图指定档位可上传的录像带数量。
+        public static int AvailableTapeCount(Map map, bool topTier = false) => Tapes(map, topTier).Sum(t => t.stackCount);
+
+        //收集地图中已显露且未禁用的指定档位实体录像带。
+        private static List<Thing> Tapes(Map map, bool topTier)
+        {
+            return map.listerThings.ThingsOfDef(TapeDef(topTier))
                 .Where(t => t.Spawned && !t.IsForbidden(Faction.OfPlayer) && !t.Position.Fogged(map)).ToList();
         }
 
         //重新核对库存，成功投放奖励后精确扣除本次数量，避免重复领取。
-        public static void Upload(Pawn negotiator, Building_MunoUploadStation station, int count)
+        public static void Upload(Pawn negotiator, Building_MunoUploadStation station, int count, bool topTier = false)
         {
             string unavailable = UnavailableReason(negotiator);
             if (unavailable != null)
@@ -47,16 +56,18 @@ namespace MunoRaceLib.MunoRecording
                 Messages.Message("需要在可用的录像上传站旁完成上传。", MessageTypeDefOf.RejectInput, false);
                 return;
             }
-            List<Thing> tapes = Tapes(negotiator.Map);
+            List<Thing> tapes = Tapes(negotiator.Map, topTier);
             if (tapes.Sum(t => t.stackCount) < count)
             {
                 Messages.Message("录像带库存已经变化，请重新选择上交数量。", MessageTypeDefOf.RejectInput, false);
                 return;
             }
+            MunoStoryConfigDef config = MunoStoryConfigDef.Current;
+            List<MunoRecordingRewardDef> pool = topTier ? config.topRecordingRewards : config.recordingRewards;
             var rewards = new List<Thing>();
             for (int i = 0; i < count; i++)
             {
-                MunoRecordingRewardDef reward = MunoStoryConfigDef.Current.recordingRewards.RandomElementByWeight(r => r.weight);
+                MunoRecordingRewardDef reward = pool.RandomElementByWeight(r => r.weight);
                 int amount = reward.count.RandomInRange;
                 while (amount > 0)
                 {
@@ -80,7 +91,9 @@ namespace MunoRaceLib.MunoRecording
                 remaining -= take;
                 if (remaining == 0) break;
             }
-            Messages.Message("已上交 " + count + " 份录像带，节目组的随机物资正在投放。", MessageTypeDefOf.PositiveEvent, false);
+            string tapeLabel = topTier ? "顶级录像带" : "录像带";
+            string rewardLabel = topTier ? "高价值随机物资" : "随机物资";
+            Messages.Message("已上交 " + count + " 份" + tapeLabel + "，节目组的" + rewardLabel + "正在投放。", MessageTypeDefOf.PositiveEvent, false);
         }
     }
 }

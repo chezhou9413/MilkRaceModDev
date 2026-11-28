@@ -6,7 +6,7 @@
     <description>消耗 1 发战略榴弹，使用缪诺战略步枪下挂榴弹发射器攻击目标。</description>
     <abilityClass>MunoRaceLib.MunoComp.Ability_MunoStrategicGrenadeShot</abilityClass>
     <gizmoClass>MunoRaceLib.MunoComp.Command_AbilityMunoStrategicGrenadeShot</gizmoClass>
-    <iconPath>Weapons/Gun_MilkGL_proj</iconPath>
+    <iconPath>Weapons/Gun_MunoSR_HE_proj</iconPath>
     <jobDef>JobDef_MunoStrategicGrenadeShot</jobDef>
     <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
@@ -22,7 +22,7 @@
       <range>25</range>
       <warmupTime>1.6</warmupTime>
       <requireLineOfSight>true</requireLineOfSight>
-      <soundCast>ChargeLance_Fire</soundCast>
+      <soundCast>Muno_Shot_MGL</soundCast>
       <soundCastTail>GunTail_Medium</soundCastTail>
     </verbProperties>
     <comps>

@@ -3,6 +3,7 @@ using MunoRaceLib.MunoDefRef;
 using MunoRaceLib.Tool;
 using RimWorld;
 using System.Collections.Generic;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -23,7 +24,6 @@ namespace MunoRaceLib.MunoJobDriver
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => pawn.Drafted || !pawn.Spawned || pawn.Downed);
-            //设置执行位置在原地
             this.FailOnDespawnedOrNull(TargetIndex.A);
             Toil waitToil = Toils_General.Wait(DurationTicks);
             waitToil.WithProgressBarToilDelay(TargetIndex.A);
@@ -34,33 +34,27 @@ namespace MunoRaceLib.MunoJobDriver
                 {
                     FilthGalactogenTool.SpawnMilkSplatter(pawn.Position.ToVector3Shifted(), pawn.Map, 4);
                 }
-                if (pawn.IsHashIntervalTick(30))
+                if (pawn.IsHashIntervalTick(30) && Rand.Chance(0.4f))
                 {
-                    if (Rand.Chance(0.4f))
-                    {
-                        FilthGalactogenTool.SpawnFilthGalactogen(pawn);
-                    }
+                    FilthGalactogenTool.SpawnFilthGalactogen(pawn);
                 }
             };
             yield return waitToil;
-            //产生物品
+
             Toil spawnToil = Toils_General.Do(() =>
             {
                 ThingComp_Galactogen galactogen = pawn.GetComp<ThingComp_Galactogen>();
-
-                // 检查组件还在，且当前位置有效
                 if (galactogen != null && pawn.Map != null)
                 {
-                    ThingDef itemDef = MunoDefDataRef.MunoRace_MunoMilk;
-                    int producedCount = (int)galactogen.ReMoveAutoGalactogen(job.count);
+                    int producedCount = Mathf.Min(job.count, Mathf.FloorToInt(galactogen.CurrentGalactogen - galactogen.MinGalactogen));
                     if (producedCount <= 0)
                     {
                         return;
                     }
 
-                    Thing item = ThingMaker.MakeThing(itemDef);
+                    galactogen.ReMoveAutoGalactogen(producedCount);
+                    Thing item = ThingMaker.MakeThing(MunoDefDataRef.MunoRace_MunoMilk);
                     item.stackCount = producedCount;
-                    //在Pawn当前位置生成奶
                     GenSpawn.Spawn(item, pawn.Position, pawn.Map);
                     MunoMilkingUtility.GiveMilkingMood(pawn);
                     Messages.Message(pawn.LabelShort + "产生了" + MunoDefDataRef.MunoRace_MunoMilk.label, pawn, MessageTypeDefOf.PositiveEvent);

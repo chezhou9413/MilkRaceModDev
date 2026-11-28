@@ -198,7 +198,12 @@ namespace MunoRaceLib.MunoWorld
                 if (MunoScenarios.MunoStoryUtility.IsEndingMember(target.pawn)) endingMembers.Add(target.pawn.ThingID);
             for (int i = 0; i < targets.Count; i++)
             {
-                TransferPawnToMunoFaction(caravan, munoFaction, targets[i].pawn);
+                Pawn pawn = targets[i].pawn;
+                if (MunoMarriageDiplomacyService.IsTrackedPrincess(pawn))
+                {
+                    MunoMarriageDiplomacyService.TryApplyAbusePenalty(pawn, "被作为人口交易移交");
+                }
+                TransferPawnToMunoFaction(caravan, munoFaction, pawn);
             }
 
             Current.Game.GetComponent<MunoEndings.MunoEndingComponent>().RecordDelivery(offeredPawns, endingMembers, false);

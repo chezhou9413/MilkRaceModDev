@@ -95,6 +95,7 @@ namespace MunoRaceLib.MunoWorld
             TransportShip transportShip = TransportShipMaker.MakeTransportShip(TransportShipDefOf.Ship_Shuttle, null, shuttle);
             shuttleComp.shipParent = transportShip;
             transportShip.AddJobs(ShipJobDefOf.WaitForever, ShipJobDefOf.FlyAway);
+            transportShip.Start();
 
             Thing skyfaller = SkyfallerMaker.MakeSkyfaller(ThingDefOf.ShuttleIncoming, shuttle);
             if (!GenPlace.TryPlaceThing(skyfaller, landingCell, map, ThingPlaceMode.Near))
@@ -107,12 +108,20 @@ namespace MunoRaceLib.MunoWorld
             return true;
         }
 
-        /// <summary>
-        /// 在谈判者附近寻找穿梭机降落点。
-        /// </summary>
+        //优先使用着陆信标，再在目标附近与全图范围内寻找安全降落点。
         private static bool TryFindLandingCell(Map map, IntVec3 near, out IntVec3 landingCell)
         {
-            return CellFinder.TryFindRandomCellNear(near, map, (int)LandingSearchRadius, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, out landingCell);
+            if (DropCellFinder.TryFindShipLandingArea(map, out landingCell, out _))
+            {
+                return true;
+            }
+
+            if (CellFinder.TryFindRandomCellNear(near, map, 18, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, out landingCell))
+            {
+                return true;
+            }
+
+            return CellFinderLoose.TryFindRandomNotEdgeCellWith(12, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, map, out landingCell);
         }
     }
 }

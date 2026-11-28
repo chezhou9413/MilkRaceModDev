@@ -1,4 +1,5 @@
 using MunoRaceLib.MunoDefRef;
+using MunoRaceLib.MunoGenes;
 using RimWorld;
 using System.Collections.Generic;
 using UnityEngine;
@@ -26,6 +27,8 @@ namespace MunoRaceLib.MunoComp
     //保存缪诺角色的乳源质资源、自动收集阈值和自动汲取模式，并提供相关操作接口。
     public class ThingComp_Galactogen : ThingComp
     {
+        private const float GalactogenPerNutrition = 100f;
+
         public float MaxGalactogen = 50f;
         public float MinGalactogen = 0f;
         public float HouseGalactogen = 2f;
@@ -76,15 +79,70 @@ namespace MunoRaceLib.MunoComp
             HouseGalactogen = Props.houseGalactogen;
         }
 
-        //按固定周期刷新乳源质，并及时安排达到阈值的装备自动汲取。
+        //生成后若具备乳源质能力则同步基础储腺状态并刷新容量上限。
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (GalactogenCapabilityUtility.HasGalactogen(SelfPawn))
+            {
+                GalactogenCapabilityUtility.SyncBaseGlandHediff(SelfPawn);
+                RefreshLimits();
+            }
+        }
+
+        //按最新属性刷新容量与恢复速率，并裁剪超出溢出上限的余量。
+        public void RefreshLimits()
+        {
+            if (SelfPawn == null || !GalactogenCapabilityUtility.HasGalactogen(SelfPawn))
+            {
+                return;
+            }
+
+            MaxGalactogen =
+                (Props.maxGalactogen + SelfPawn.GetStatValue(MunoDefDataRef.Muno_MaxGalactogen))
+                * SelfPawn.GetStatValue(MunoDefDataRef.Muno_GalactogenCapacityFactor);
+            HouseGalactogen = RecoveryPerHour;
+            CurrentGalactogen = Mathf.Clamp(CurrentGalactogen, MinGalactogen, MaxGalactogen * 1.2f);
+        }
+
+        //按固定周期刷新容量、维持饥饿、产出乳源质并安排装备自动汲取。
         public override void CompTick()
         {
             base.CompTick();
-            if (parent.IsHashIntervalTick(2500))
+            int tick = parent.HashOffsetTicks();
+            bool refreshLimits = tick % 250 == 0;
+            bool maintainFood = tick % 150 == 0;
+            bool siphonWeapon = tick % 60 == 0;
+#if RW_1_7
+            //每小时结算和自动汲取分别落在 250 和 60 Tick 的周期内。
+            if (!refreshLimits && !maintainFood && !siphonWeapon)
+            {
+                return;
+            }
+#endif
+            if (!GalactogenCapabilityUtility.HasGalactogen(SelfPawn))
+            {
+                return;
+            }
+
+            if (refreshLimits)
+            {
+                GalactogenCapabilityUtility.SyncBaseGlandHediff(SelfPawn);
+                RefreshLimits();
+            }
+            if (maintainFood)
+            {
+                MaintainFoodFromGalactogen();
+            }
+            if (tick % 2500 == 0)
             {
                 CheckGalactogen();
             }
-            if (parent.IsHashIntervalTick(120))
+            if (siphonWeapon)
+            {
+                GalactogenWeaponLinkUtility.TickWeaponAutoSiphon(SelfPawn, this);
+            }
+            if (tick % 120 == 0)
             {
                 GalactogenExtractionUtility.TryStartPeriodic(this);
             }
@@ -121,6 +179,11 @@ namespace MunoRaceLib.MunoComp
                 yield return gizmo;
             }
 
+            if (!GalactogenCapabilityUtility.HasGalactogen(SelfPawn))
+            {
+                yield break;
+            }
+
             if (ShouldShowThresholdSlider())
             {
                 yield return new MunoGizmo.Gizmo_GalactogenBar(SelfPawn);
@@ -133,6 +196,11 @@ namespace MunoRaceLib.MunoComp
                 yield return BuildDebugSetCommand(0.75f);
                 yield return BuildDebugSetCommand(1f);
                 yield return BuildDebugSetCommand(1.2f);
+            }
+
+            if (!IsPlayerControllable())
+            {
+                yield break;
             }
 
             bool hasExtractor = GalactogenExtractorUtility.HasActiveExtractor(SelfPawn);
@@ -160,30 +228,56 @@ namespace MunoRaceLib.MunoComp
             Scribe_Values.Look(ref autoSlurryAmount, "autoSlurryAmount", 1);
         }
 
-        //根据饱食度与属性加成刷新乳源质的自然恢复或反向消耗。
+        //人物未处于饥饿状态时，每小时积累对应点数的乳源质。
         private void CheckGalactogen()
         {
-            MaxGalactogen =
-                (Props.maxGalactogen + SelfPawn.GetStatValue(MunoDefDataRef.Muno_MaxGalactogen))
-                * SelfPawn.GetStatValue(MunoDefDataRef.Muno_GalactogenCapacityFactor);
-            HouseGalactogen = RecoveryPerHour;
-            if (SelfPawn.needs?.food == null)
+            RefreshLimits();
+            Need_Food food = SelfPawn?.needs?.food;
+            if (food == null || SelfPawn.Dead)
             {
                 return;
             }
 
-            float foodPercentage = SelfPawn.needs.food.CurLevelPercentage;
-            if (foodPercentage > 0.25f)
+            if (food.CurCategory == HungerCategory.Fed)
             {
                 updateGalactogen(HouseGalactogen);
+            }
+        }
+
+        //进入第一段饥饿条且尚有乳源质时，按比例消耗乳源质维持饱食度。
+        private void MaintainFoodFromGalactogen()
+        {
+            Need_Food food = SelfPawn?.needs?.food;
+            if (food == null || SelfPawn.Dead || CurrentGalactogen <= MinGalactogen)
+            {
                 return;
             }
 
-            if (CurrentGalactogen > 0f)
+            if (food.CurCategory == HungerCategory.Fed)
             {
-                updateGalactogen(-10f);
-                SelfPawn.needs.food.CurLevelPercentage += 0.01f;
+                return;
             }
+
+            float hungryLevel = food.MaxLevel * food.PercentageThreshHungry;
+            float deficit = hungryLevel - food.CurLevel;
+            if (deficit <= 0f)
+            {
+                return;
+            }
+
+            float stepMaxNutrition = Mathf.Max(food.FoodFallPerTick * 300f, 0.01f);
+            float nutritionWanted = Mathf.Min(deficit, stepMaxNutrition);
+            float spent = ReMoveAutoGalactogen(nutritionWanted * GalactogenPerNutrition);
+            if (spent > 0f)
+            {
+                food.CurLevel += spent / GalactogenPerNutrition;
+            }
+        }
+
+        //判断当前 Pawn 是否属于玩家可控制的己方成员。
+        private bool IsPlayerControllable()
+        {
+            return SelfPawn != null && SelfPawn.IsColonistPlayerControlled;
         }
 
         //返回当前 Pawn 是否应该显示乳源质阈值滑条。
@@ -236,7 +330,7 @@ namespace MunoRaceLib.MunoComp
             {
                 defaultLabel = "汲取模式：" + currentName,
                 defaultDesc = "当前自动汲取产物为" + currentName + "。点击切换为" + nextName + "。",
-                icon = ProductIcon(nextMode),
+                icon = ProductIcon(autoCollectMode),
                 action = () => autoCollectMode = nextMode
             };
         }
@@ -245,15 +339,19 @@ namespace MunoRaceLib.MunoComp
         private Command_Action BuildManualSlurryCommand()
         {
             bool collecting = IsCollectionJob(SelfPawn.CurJobDef);
+            bool blocked = collecting || SelfPawn.Downed || SelfPawn.Drafted || SelfPawn.InMentalState || CurrentGalactogen < 100f;
             return new Command_Action
             {
                 defaultLabel = "收集乳源质浓浆",
                 defaultDesc = "将 100 点乳源质转换为 1 份乳源质浓浆。",
                 icon = ProductIcon(GalactogenAutoCollectMode.ConcentratedSlurry),
-                Disabled = collecting || SelfPawn.Downed || SelfPawn.Drafted || CurrentGalactogen < 100f,
+                Disabled = blocked,
                 disabledReason = collecting
                     ? "当前正在收集乳源质"
-                    : SelfPawn.Downed ? "小人已倒下" : SelfPawn.Drafted ? "小人已被征召" : "乳源质不足",
+                    : SelfPawn.Downed ? "小人已倒下"
+                    : SelfPawn.Drafted ? "小人已被征召"
+                    : SelfPawn.InMentalState ? "小人正处于精神崩溃中"
+                    : "乳源质不足",
                 action = delegate
                 {
                     Job job = JobMaker.MakeJob(MunoDefDataRef.JobDriver_SpawnConcentratedMulacte, SelfPawn);

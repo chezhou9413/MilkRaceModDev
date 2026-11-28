@@ -57,7 +57,7 @@ namespace MunoRaceLib.MunoWorld
             }
         }
 
-        //构建绑定缪诺据点远行队的批量交换窗口。
+        //构建绑定缪诺据点远行队的批量交换窗口，直接进入目标选择页。
         public Dialog_MunoHostageExchange(Settlement settlement, Caravan caravan)
         {
             this.settlement = settlement;
@@ -66,7 +66,7 @@ namespace MunoRaceLib.MunoWorld
             List<Pawn> pawns = caravan?.PawnsListForReading;
             negotiator = pawns != null && pawns.Count > 0 ? pawns[0] : null;
             pageOpenTime = Time.realtimeSinceStartup;
-            typewriter.SetText(MunoCommDialogueUtility.RandomGreeting());
+            SetPage(CommPage.Targets);
         }
 
         //返回缪诺人口交换通讯窗口的固定初始尺寸。

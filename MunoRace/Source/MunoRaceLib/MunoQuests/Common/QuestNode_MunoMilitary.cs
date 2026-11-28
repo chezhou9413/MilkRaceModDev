@@ -60,7 +60,10 @@ namespace MunoRaceLib.MunoQuests
             QuestGen.slate.Set("shuttleDays", config.shuttleDays.ToString("0.#"));
             QuestGen.slate.Set("rewardValue", config.rewardValue.ToString("0"));
             QuestGen.slate.Set("skillRange", config.combatSkill.min + "–" + config.combatSkill.max);
-            QuestGen.slate.Set("requiredTitle", DefDatabase<RoyalTitleDef>.GetNamed(config.requiredTitle).label);
+            string titleLabel = config.requiredTitle.NullOrEmpty()
+                ? "无"
+                : DefDatabase<RoyalTitleDef>.GetNamed(config.requiredTitle).label;
+            QuestGen.slate.Set("requiredTitle", titleLabel);
             QuestGen.slate.Set("offerDays", mission.quest.root.expireDaysRange.max.ToString("0.#"));
         }
     }

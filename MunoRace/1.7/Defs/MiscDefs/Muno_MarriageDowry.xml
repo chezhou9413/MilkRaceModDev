@@ -20,8 +20,14 @@
       <li>Gun_MunoLC</li>
     </weaponPool>
     <armorPool>
+      <li>MunoRace_Apparel_Heavyarmor</li>
       <li>MunoRace_Apparel_Tentaclearmor</li>
+      <li>MunoRace_Apparel_MaidArmours</li>
     </armorPool>
+    <helmetPool>
+      <li>MunoRace_Apparel_LightHelmet</li>
+      <li>MunoRace_Apparel_Maidhelmet</li>
+    </helmetPool>
     <archotechBodyPartPool>
       <li>ArchotechArm</li>
       <li>ArchotechLeg</li>

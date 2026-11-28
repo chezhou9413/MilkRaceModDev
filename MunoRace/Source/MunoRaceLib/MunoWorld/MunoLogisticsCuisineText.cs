@@ -13,7 +13,7 @@ namespace MunoRaceLib.MunoWorld
         public const string OrdinaryFeedbackReplyText = "啊...这样啊，好吧看来我这次没做好，下次我会努力做的更好的，把口味和口感做的更好一些，下次...可以再请你试试吧？";
         public const string AwfulFeedbackReplyText = "变质？很难吃吗？...非常抱歉，我...应该是没把握好这次料理的处理...非常抱歉，我会送给你们补偿的。";
         public const string DeliveryLetterLabel = "缪诺分子料理送达";
-        public const string DeliveryLetterText = "后勤管理员送来了一份新的分子料理，希望你能品尝后给出反馈。";
+        public const string DeliveryLetterText = "后勤管理员送来了一份新的分子料理，并随舱附带了一份试吃答谢物资（250 白银、3 医药、2 份乳源质浓浆），希望你能品尝后给出反馈。";
         public const string ReplacementLetterLabel = "缪诺分子料理补发";
         public const string ReplacementLetterText = "后勤管理员发现料理似乎没有被正常品尝，于是补发了一份新的分子料理。";
         public const string FeedbackLetterLabel = "后勤管理员等待反馈";

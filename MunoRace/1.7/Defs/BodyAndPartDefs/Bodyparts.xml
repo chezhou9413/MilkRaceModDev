@@ -7,7 +7,6 @@
 		<bleedRate>0.0001</bleedRate>
 		<skinCovered>false</skinCovered>
 		<canSuggestAmputation>true</canSuggestAmputation>
-		<spawnThingOnRemoved>Heart</spawnThingOnRemoved>
 	</BodyPartDef>	
 
 </Defs>

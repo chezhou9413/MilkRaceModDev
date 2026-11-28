@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
+        <value>
+          <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
+            <maxGalactogen>50</maxGalactogen>
+            <minGalactogen>0</minGalactogen>
+            <houseGalactogen>2</houseGalactogen>
+            <GalactogenUIName>乳源质</GalactogenUIName>
+            <GalactogenUIDes>用于显示乳源质的数量</GalactogenUIDes>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <success>Always</success>
+        <xpath>Defs/ThingDef[defName!="Human" and defName!="MunoRace" and race/intelligence="Humanlike" and comps and not(comps/li[@Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen"])]/comps</xpath>
+        <value>
+          <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
+            <maxGalactogen>50</maxGalactogen>
+            <minGalactogen>0</minGalactogen>
+            <houseGalactogen>2</houseGalactogen>
+            <GalactogenUIName>乳源质</GalactogenUIName>
+            <GalactogenUIDes>用于显示乳源质的数量</GalactogenUIDes>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <success>Always</success>
+        <xpath>Defs/AlienRace.ThingDef_AlienRace[defName!="MunoRace" and race/intelligence="Humanlike" and comps and not(comps/li[@Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen"])]/comps</xpath>
+        <value>
+          <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
+            <maxGalactogen>50</maxGalactogen>
+            <minGalactogen>0</minGalactogen>
+            <houseGalactogen>2</houseGalactogen>
+            <GalactogenUIName>乳源质</GalactogenUIName>
+            <GalactogenUIDes>用于显示乳源质的数量</GalactogenUIDes>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

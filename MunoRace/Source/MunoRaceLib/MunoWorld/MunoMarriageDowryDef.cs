@@ -11,6 +11,7 @@ namespace MunoRaceLib.MunoWorld
     {
         public List<ThingDef> weaponPool;
         public List<ThingDef> armorPool;
+        public List<ThingDef> helmetPool;
         public List<ThingDef> archotechBodyPartPool;
         public List<ThingDef> bionicFallbackPool;
         public IntRange weaponCount = new IntRange(1, 2);

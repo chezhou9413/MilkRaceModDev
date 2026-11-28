@@ -54,6 +54,10 @@ namespace MunoRaceLib.MunoJobDriver
             };
             burstFire.tickAction = delegate
             {
+                if (gelEffect == null)
+                {
+                    gelEffect = job.ability?.CompOfType<CompAbilityEffect_GalactogenGelShot>();
+                }
                 if (gelEffect == null || pawn.Map == null)
                 {
                     pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
@@ -125,9 +129,7 @@ namespace MunoRaceLib.MunoJobDriver
             }
         }
 
-        /// <summary>
-        /// 为每一枚粘胶弹生成不同落点，避免三发命中同一格。
-        /// </summary>
+        //为每一枚粘胶弹生成带散布的落点，允许命中目标中心格。
         private IntVec3 RandomBurstDestination(IntVec3 targetCell)
         {
             float radius = gelEffect?.ForcedMissRadius ?? 0f;
@@ -139,14 +141,22 @@ namespace MunoRaceLib.MunoJobDriver
 
             for (int i = 0; i < 8; i++)
             {
-                IntVec3 cell = targetCell + GenRadial.RadialPattern[Rand.Range(1, maxExclusive)];
-                if (cell.IsValid && cell != targetCell)
+                IntVec3 cell = targetCell + GenRadial.RadialPattern[Rand.Range(0, maxExclusive)];
+                if (cell.IsValid)
                 {
                     return cell;
                 }
             }
 
             return targetCell;
+        }
+
+        //保存连发进度，避免读档后打断剩余弹丸发射。
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref shotsFired, "shotsFired");
+            Scribe_Values.Look(ref ticksUntilNextShot, "ticksUntilNextShot");
         }
     }
 }

@@ -36,7 +36,8 @@ namespace MunoRaceLib.MunoComp
             {
                 if (showMessages)
                 {
-                    Messages.Message("激光增幅浓浆槽与储存罐均不足，无法横扫。", CasterPawn, MessageTypeDefOf.RejectInput, false);
+                    string reason = GalactogenStorageUtility.GetWeaponUnavailableReason(CasterPawn, StorageComp, "激光增幅乳源质充能不足，无法横扫。");
+                    Messages.Message(reason, CasterPawn, MessageTypeDefOf.RejectInput, false);
                 }
 
                 return false;

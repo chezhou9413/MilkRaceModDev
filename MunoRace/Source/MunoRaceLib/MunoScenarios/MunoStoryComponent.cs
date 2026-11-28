@@ -1,14 +1,16 @@
 using System.Collections.Generic;
+#if !RW_1_7
 using System.Linq;
+using MunoRaceLib.MunoRecording;
+#endif
 using MunoRaceLib.MunoEndings;
 using MunoRaceLib.MunoPursuit;
-using MunoRaceLib.MunoRecording;
 using RimWorld;
 using Verse;
 
 namespace MunoRaceLib.MunoScenarios
 {
-    //保存开局类型和起始时刻，并按固定间隔驱动摄像、追击与结局资格。
+    //保存开局类型和起始时刻，开启逃亡追击并定期复核结局资格。
     public class MunoStoryComponent : GameComponent
     {
         public MunoStartMode mode;
@@ -38,10 +40,11 @@ namespace MunoRaceLib.MunoScenarios
             Find.LetterStack.ReceiveLetter("缪诺开局", text, LetterDefOf.NeutralEvent);
         }
 
-        //低频扫描穿戴摄像机的殖民者，并撤销已经不满足条件的结局资格。
+        //定期撤销已经不满足条件的结局资格。
         public override void GameComponentTick()
         {
             if (Find.TickManager.TicksGame % 250 != 0) return;
+#if !RW_1_7
             foreach (Map map in Find.Maps)
             {
                 //自动拍摄会再次查询并重建原版复用的殖民者列表，快照用于保持本轮遍历稳定。
@@ -53,6 +56,7 @@ namespace MunoRaceLib.MunoScenarios
                         apparel.GetComp<Comp_MunoCamera>()?.Sample(pawn);
                 }
             }
+#endif
             Current.Game.GetComponent<MunoEndingComponent>().RefreshEligibility();
         }
 

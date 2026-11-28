@@ -178,6 +178,79 @@
 			</skillRequirements>
 			<displayPriority>410</displayPriority>
 		</recipeMaker>
+		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoShockMelee">
+				<paralysisPerHit>0.2</paralysisPerHit>
+				<maxTargetBodySize>1.5</maxTargetBodySize>
+				<fullParalysisTicks>15000</fullParalysisTicks>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- ============ 缪诺电捕捉叉 ============ -->
+	<ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+		<defName>MunoRace_MeleeCaptureFork</defName>
+		<label>缪诺电捕捉叉</label>
+		<description>缪诺聚落治安与收容人员使用的长柄电击捕捉叉。U 形叉头内侧装有高压神经电极，钝击伤害温和但挥击迅速，每次命中可对体型小于 1.5 的目标累加 20% 麻痹，满 100% 后使其陷入 6 小时深度麻痹。</description>
+		<graphicData>
+			<texPath>Weapons/Melee_MunoCaptureFork</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.15</drawSize>
+		</graphicData>
+		<equippedAngleOffset>-65</equippedAngleOffset>
+		<costStuffCount>60</costStuffCount>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costList>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<WorkToMake>9000</WorkToMake>
+			<Mass>2.0</Mass>
+		</statBases>
+		<tools>
+			<li>
+				<label>杆身</label>
+				<capacities>
+					<li>Poke</li>
+				</capacities>
+				<power>8</power>
+				<cooldownTime>1.8</cooldownTime>
+			</li>
+			<li>
+				<label>电极叉头</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>12</power>
+				<cooldownTime>1.75</cooldownTime>
+			</li>
+		</tools>
+		<weaponClasses Inherit="False">
+			<li>MeleeBlunt</li>
+			<li>Melee</li>
+		</weaponClasses>
+		<weaponTags>
+			<li>MunoMelee</li>
+		</weaponTags>
+		<recipeMaker>
+			<researchPrerequisite>Muno_BasicMelee</researchPrerequisite>
+			<recipeUsers Inherit="False">
+			  <li>MunoRace_MachineTool</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>4</Crafting>
+			</skillRequirements>
+			<displayPriority>405</displayPriority>
+		</recipeMaker>
+		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoShockMelee">
+				<paralysisPerHit>0.2</paralysisPerHit>
+				<maxTargetBodySize>1.5</maxTargetBodySize>
+				<fullParalysisTicks>15000</fullParalysisTicks>
+			</li>
+		</comps>
 	</ThingDef>
 
 </Defs>

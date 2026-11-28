@@ -586,13 +586,13 @@
 		<defName>Bullet_MunoSR_Grenade</defName>
 		<label>缪诺战略榴弹</label>
 		<graphicData>
-			<texPath>Weapons/Gun_MilkGL_proj</texPath>
+			<texPath>Weapons/Gun_MunoSR_HE_proj</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<thingClass>Projectile_Explosive</thingClass>
 		<projectile>
 			<damageDef>Muno_Bomb</damageDef>
-			<explosionRadius>3</explosionRadius>
+			<explosionRadius>4.5</explosionRadius>
 			<speed>55</speed>
 			<explosionDelay>1</explosionDelay>
 			<stoppingPower>1.0</stoppingPower>
@@ -1032,7 +1032,7 @@
 				<warmupTime>1.9</warmupTime>
 				<range>33</range>
 				<burstShotCount>9</burstShotCount>
-				<ticksBetweenBurstShots>6.5</ticksBetweenBurstShots>
+				<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
 				<soundCast>Muno_Shot_HMG</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>13</muzzleFlashScale>
@@ -1229,6 +1229,7 @@
 		<comps>
 			<li Class="MunoRaceLib.MunoComp.CompProperties_GalactogenStorageWeapon">
 				<slotCapacity>3</slotCapacity>
+				<autoDrawFromWearer>true</autoDrawFromWearer>
 			</li>
 		</comps>		
 		<weaponTags Inherit="false">
@@ -1284,8 +1285,8 @@
 		<thingClass>MunoRaceLib.MunoComp.Projectile_GalactogenGel</thingClass>
 		<projectile>
           <damageDef>Extinguish</damageDef>
-          <explosionRadius>3</explosionRadius>
-          <speed>54</speed>
+          <explosionRadius>1</explosionRadius>
+          <speed>75</speed>
           <explosionDelay>1</explosionDelay>
           <stoppingPower>1.0</stoppingPower>
           <damageAmountBase>0</damageAmountBase>
@@ -1517,6 +1518,7 @@
         <slotCapacity>3</slotCapacity>
         <showGelShot>false</showGelShot>
         <slotLabel>激光增幅浓浆槽</slotLabel>
+        <autoDrawFromWearer>true</autoDrawFromWearer>
       </li>
     </comps>
     <tools>
@@ -1677,6 +1679,7 @@
         <slotCapacity>3</slotCapacity>
         <showGelShot>false</showGelShot>
         <slotLabel>激光增幅浓浆槽</slotLabel>
+        <autoDrawFromWearer>true</autoDrawFromWearer>
       </li>
     </comps>
     <tools>
@@ -1730,12 +1733,12 @@
     <soundInteract>Interact_Rifle</soundInteract>
     <!--thingSetMakerTags><li>RewardStandardQualitySuper</li></thingSetMakerTags-->
     <weaponClasses>
-      <li>RangedHeavy</li>
+      <li>RangedLight</li>
       <li>Ultratech</li>
     </weaponClasses>
     <statBases>
       <WorkToMake>90000</WorkToMake>
-      <Mass>13</Mass>
+      <Mass>1.8</Mass>
       <AccuracyTouch>0.89</AccuracyTouch>
       <AccuracyShort>0.92</AccuracyShort>
       <AccuracyMedium>0.91</AccuracyMedium>
@@ -1906,6 +1909,7 @@
         <slotCapacity>1</slotCapacity>
         <showGelShot>false</showGelShot>
         <slotLabel>辐射浓浆槽</slotLabel>
+        <autoDrawFromWearer>true</autoDrawFromWearer>
       </li>
     </comps>
     <tools>

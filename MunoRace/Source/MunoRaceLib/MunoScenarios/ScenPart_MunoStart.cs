@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using MunoRaceLib.MunoGenes;
 using RimWorld;
 using Verse;
 
@@ -32,6 +33,7 @@ namespace MunoRaceLib.MunoScenarios
                 PawnGenerationRequest request = new PawnGenerationRequest(kind, Faction.OfPlayer,
                     PawnGenerationContext.PlayerStarter, forceGenerateNewPawn: true,
                     allowPregnant: false, allowAddictions: false, fixedGender: gender,
+                    forcedXenotype: muno ? MunoGeneDefOf.Muno_Xenotype : null,
                     biologicalAgeRange: new FloatRange(20f, 35f), dontGiveWeapon: true);
                 StartingPawnUtility.SetGenerationRequest(i, request);
                 StartingPawnUtility.AddNewPawn(i);
