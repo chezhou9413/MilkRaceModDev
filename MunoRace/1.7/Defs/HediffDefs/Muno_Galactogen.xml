@@ -4,7 +4,7 @@
   <HediffDef>
     <defName>Muno_GalactogenGlandBase</defName>
     <label>乳源质储腺</label>
-    <description>该个体具备合成与储存乳源质的生理腺体，能够自动积累乳源质、在饥饿时进行代偿，并兼容乳源质强化药水与泌乳芯片。</description>
+    <description>合成与储存乳源质的特殊腺体，能够自动积累乳源质、在饥饿时自动分解体内的乳源质维持能量供给。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.92, 1.0)</defaultLabelColor>
     <isBad>false</isBad>
@@ -15,7 +15,7 @@
   <HediffDef>
     <defName>Muno_GalactogenEnhancement</defName>
     <label>乳源质增幅</label>
-    <description>改变缪诺族的乳源质容量与恢复速度，高等级的增幅会带来副作用。</description>
+    <description>提高缪诺的乳源质容量与恢复速度，高等级的增幅会有一些副作用。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
     <isBad>false</isBad>

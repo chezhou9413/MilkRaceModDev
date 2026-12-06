@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Muno_UploadStation</defName>
     <label>录像上传站</label>
-    <description>一个自带核电池的上传站，能向缪诺节目组上传生存录像并领取随机补给。</description>
+    <description>一个自带核电池的上传站，无需电力，能向缪诺节目组上传生存录像并领取随机补给，没能在外壳上找到能输出电力的接口，打开外壳的一瞬间便会将核电池销毁。</description>
     <thingClass>MunoRaceLib.MunoRecording.Building_MunoUploadStation</thingClass>
     <graphicData>
       <texPath>Building/MunoRace_UploadStation</texPath>
@@ -39,8 +39,6 @@
     <uiOrder>2010</uiOrder>
     <passability>Standable</passability>
     <hasInteractionCell>true</hasInteractionCell>
-    <!-- 操作点放在建筑另一侧：-1 是南侧，+1 是北侧。
-         offset 会跟着建筑旋转，所以改符号等于南北、东西同时翻到相反方向。 -->
     <interactionCellOffset>(0,0,1)</interactionCellOffset>
     <placeWorkers>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>

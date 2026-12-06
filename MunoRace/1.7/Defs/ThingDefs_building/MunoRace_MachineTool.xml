@@ -1,24 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ============================================================
-       缪诺机械工作台（MunoRace_MachineTool）
-
-       尺寸：1x2 格（size (2,1)，可旋转，旋转后占据 1x2）
-       定位：参考原版机械工作台 FabricationBench / BenchBase 的写法，
-             主要用于制作缪诺的武器装备。
-       贴图：Textures/Building/MunoRace_MachineTool_{north,south,east,west}.png
-             - north/south 为横向（181x121），用于默认朝向
-             - east/west  为纵向（121x181），用于旋转 90° 后
-             drawSize 按原版长凳惯例取 size + 0.5：(2.5,1.5)
-       配方：由 Defs/ThingDefs_misc/Weapons 下各 ThingDef 的
-             <recipeMaker>/<recipeUsers> 提供，本工作台已加入这些列表。
-       ============================================================ -->
-
   <ThingDef ParentName="BenchBase">
     <defName>MunoRace_MachineTool</defName>
     <label>缪诺机械工作台</label>
-    <description>一台缪诺制造的精密机械工作台，配备多轴加工臂、光学校准仪与激光测距装置。可以加工缪诺制式的各类枪械、近战武器与战术装备。接通电力后才能正常运转。</description>
+    <description>一台缪诺制造的通用机械工作台，适合小型殖民地制作缪诺制式的各类枪械、近战武器与战术装备。</description>
     <thingClass>Building_WorkTable</thingClass>
 
     <altitudeLayer>Building</altitudeLayer>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="MunoRace_Apparel">
+    <defName>MunoRace_Apparel_ComfortLingerie</defName>
+    <label>缪诺轻松内衣</label>
+    <description>剪裁宽松，穿着简便的的一套内衣，被缪诺大量使用。</description>
+    <possessionCount>1</possessionCount>
+    <recipeMaker>
+      <researchPrerequisite>Muno_ApparelBasic</researchPrerequisite>
+      <displayPriority>212</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Apparel/ComfortLingerie/MunoRace_Apparel_ComfortLingerie</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costStuffCount>35</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToMake>7000</WorkToMake>
+      <Mass>0.7</Mass>
+      <StuffEffectMultiplierArmor>0.03</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.15</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.1</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <generateCommonality>0.05</generateCommonality>
+    <equippedStatOffsets>
+      <SocialImpact>0.05</SocialImpact>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/ComfortLingerie/MunoRace_Apparel_ComfortLingerie</wornGraphicPath>
+      <useWornGraphicMask>false</useWornGraphicMask>
+      <layers>
+        <li>Muno_Underwear</li>
+      </layers>
+      <tags>
+        <li>MunoApparelBasic</li>
+        <li>MunoApparelUnderwear</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

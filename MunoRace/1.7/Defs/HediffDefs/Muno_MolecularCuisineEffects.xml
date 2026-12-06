@@ -4,7 +4,7 @@
   <HediffDef>
     <defName>Muno_MolecularCuisineConsciousnessUp</defName>
     <label>分子料理活性反应</label>
-    <description>分子料理带来的短期神经活性反应，意识提高 10%。</description>
+    <description>这份神秘的分子料理给食用者带来了短期神经活性反应</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <defaultLabelColor>(0.58, 0.86, 0.82)</defaultLabelColor>
@@ -29,7 +29,7 @@
   <HediffDef>
     <defName>Muno_MolecularCuisineConsciousnessDown</defName>
     <label>分子料理不良反应</label>
-    <description>分子料理带来的短期不良反应，意识降低 10%。</description>
+    <description>这份神秘的分子料理带来了短期不良反应。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <defaultLabelColor>(0.9, 0.25, 0.25)</defaultLabelColor>
@@ -54,7 +54,7 @@
   <HediffDef>
     <defName>Muno_MolecularCuisineConsciousnessPermanent</defName>
     <label>分子料理永久性神经活化</label>
-    <description>分子料理极低概率诱发的永久性神经活化，意识提高 15%。</description>
+    <description>这份神秘的分子料理带来了永久性神经活化。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <defaultLabelColor>(0.92, 0.82, 0.55)</defaultLabelColor>

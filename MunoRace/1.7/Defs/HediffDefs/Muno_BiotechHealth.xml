@@ -17,7 +17,7 @@
   <HediffDef ParentName="MunoCoatingBase">
     <defName>Muno_StrongGelCoating</defName>
     <label>强力黏胶附着</label>
-    <description>被具有强力粘性的黏胶附着，难以挣脱，视觉也受到影响。移动能力乘以 50%，操作能力乘以 60%，视觉能力最高 50%。持续 1 小时，可通过医疗护理清除。</description>
+    <description>被具有强力粘性的黏胶附着，难以挣脱，视觉也受到影响。</description>
     <defaultLabelColor>(0.55,0.85,1)</defaultLabelColor>
     <stages>
       <li>
@@ -33,7 +33,7 @@
   <HediffDef ParentName="MunoCoatingBase">
     <defName>Muno_AcidGelCoating</defName>
     <label>酸液黏胶附着</label>
-    <description>被强酸性黏胶附着，移动能力乘以 80%，操作能力乘以 90%。会对最多 3 个随机非骨骼外部部位缓慢产生酸蚀伤害，1 小时后达到部位最大生命值的 90%。医疗护理可以清除黏胶，但已形成的酸蚀伤口仍需治疗。</description>
+    <description>被强酸性黏胶附着，会受到酸蚀伤害，阻碍行动，视觉也受到影响。</description>
     <hediffClass>MunoRaceLib.MunoBiotech.Health.Hediff_MunoAcidGel</hediffClass>
     <defaultLabelColor>(0.65,1,0.3)</defaultLabelColor>
     <stages>
@@ -49,7 +49,7 @@
   <HediffDef ParentName="MunoCoatingBase">
     <defName>Muno_MedicalFoamCoating</defName>
     <label>医疗泡沫附着</label>
-    <description>被具有止血镇痛效果的泡沫覆盖，单个伤口流血速度降低两级，疼痛乘以 60%，移动能力乘以 95%。持续 1 小时；泡沫不替代正式包扎，也不会直接修复伤口。</description>
+    <description>被具有止血镇痛效果的泡沫覆盖，但只是临时止血。</description>
     <isBad>false</isBad>
     <tendable>false</tendable>
     <defaultLabelColor>(0.5,1,0.8)</defaultLabelColor>
@@ -65,7 +65,7 @@
     <defName>Muno_AcidBurn</defName>
     <label>酸蚀伤</label>
     <labelNoun>酸蚀伤</labelNoun>
-    <description>强酸性黏胶造成的组织损伤。清除黏胶可以阻止进一步腐蚀，已有伤口可通过护理和自然愈合恢复。</description>
+    <description>强酸性黏胶造成的组织损伤。</description>
     <injuryProps><painPerSeverity>0.01875</painPerSeverity><bleedRate>0</bleedRate><canMerge>true</canMerge></injuryProps>
     <comps><li Class="HediffCompProperties_TendDuration" /></comps>
   </HediffDef>
@@ -73,7 +73,7 @@
   <HediffDef>
     <defName>Muno_MilkMedicine</defName>
     <label>缪诺乳药液调理</label>
-    <description>免疫增长速度提高 50%，免疫型疾病恢复速度提高 50%。机械感染的自然消退速度加倍，肠道蠕虫和肌肉寄生虫的每次治疗进度加倍。重复服用只刷新持续时间。</description>
+    <description>在缪诺药液的作用下，提高了对各种疾病的自愈速度。</description>
     <hediffClass>MunoRaceLib.MunoBiotech.Health.Hediff_MunoMilkMedicine</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

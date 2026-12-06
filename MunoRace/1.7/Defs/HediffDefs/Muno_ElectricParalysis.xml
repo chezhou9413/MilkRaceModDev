@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>Muno_ElectricParalysis</defName>
     <label>电击麻痹</label>
-    <description>由缪诺电棍或电捕捉叉施加的高压神经麻痹效果，每次命中累加 20%。累积达到 100% 时会将目标的意识上限压制至 1%，持续 6 小时。仅对体型小于 1.5 的目标生效。</description>
+    <description>有电击导致的麻痹，受到多次电击后目标便会倒地。</description>
     <hediffClass>MunoRaceLib.MunoComp.Hediff_MunoElectricParalysis</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>0.2</initialSeverity>

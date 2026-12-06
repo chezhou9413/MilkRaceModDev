@@ -3,7 +3,7 @@
   <AbilityDef>
     <defName>Muno_StrategicGrenadeShot</defName>
     <label>发射战略榴弹</label>
-    <description>消耗 1 发战略榴弹，使用缪诺战略步枪下挂榴弹发射器攻击目标。</description>
+    <description>使用缪诺战略步枪的榴弹发射器攻击目标，需要消耗钢铁装填。</description>
     <abilityClass>MunoRaceLib.MunoComp.Ability_MunoStrategicGrenadeShot</abilityClass>
     <gizmoClass>MunoRaceLib.MunoComp.Command_AbilityMunoStrategicGrenadeShot</gizmoClass>
     <iconPath>Weapons/Gun_MunoSR_HE_proj</iconPath>

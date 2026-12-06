@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!--一个网格承载炮口、束带、命中闪灼和余波，各层使用独立时序。-->
+  
   <ThingDef ParentName="MoteBase">
     <defName>Mote_MunoRadiationConeEffect</defName>
     <label>缪诺辐射爆发</label>

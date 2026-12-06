@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>MunoRace_Centrifuge</defName>
     <label>缪诺乳分离机</label>
-    <description>自动将多余的缪诺乳分离为乳清和乳源质浓浆。搬运工负责装填，通电后无需操作员。每个游戏小时处理 25 份缪诺乳，产出 25 份乳清和 1 份乳源质浓浆。出口堵塞时暂停生产并保留产物。</description>
+    <description>将多余的缪诺乳放入分离机中可以将其中的乳源质分离并浓缩，输入乳源质浓浆和缪诺乳清</description>
     <thingClass>MunoRaceLib.MunoBiotech.Production.Building_MunoMilkSeparator</thingClass>
     <tickerType>Normal</tickerType>
     <graphicData>

@@ -5,7 +5,7 @@
     <defName>Muno_LactationChipImplant</defName>
     <label>缪诺泌乳芯片</label>
     <labelNoun>一个缪诺泌乳芯片</labelNoun>
-    <description>芯片持续调节乳源质循环，使乳源质产量与容量提高 50%。</description>
+    <description>在芯片的影响下，缪诺身体内激素水平处于不正常状态，乳源质的合成速度与容量都被增强了，这会对缪诺产生一些副作用</description>
     <descriptionHyperlinks>
       <ThingDef>MunoRace_LactationChip</ThingDef>
     </descriptionHyperlinks>
