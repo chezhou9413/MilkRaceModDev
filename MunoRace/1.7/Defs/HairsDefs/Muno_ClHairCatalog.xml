@@ -55,7 +55,7 @@
           </li>
           <li>
             <bodyAddonName>MunoRace_hairBack</bodyAddonName>
-            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <texPath>AlienRace/MunoRace/hairback/hairback2</texPath>
             <useHairColor>true</useHairColor>
           </li>
         </layers>
@@ -110,6 +110,42 @@
           <li>
             <bodyAddonName>MunoRace_hairBack</bodyAddonName>
             <texPath>AlienRace/MunoRace/hairback/hairback5</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair6</hairId>
+        <label>缪诺发型 6</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair6_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair6</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair7</hairId>
+        <label>缪诺发型 7</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair7_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair7</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
             <useHairColor>true</useHairColor>
           </li>
         </layers>
