@@ -21,13 +21,18 @@ namespace MunoRaceLib.MunoScenarios
             pawnChoiceCount = TotalPawnCount;
             Find.GameInitData.allowedDevelopmentalStages = DevelopmentalStage.Adult;
             StartingPawnUtility.ClearAllStartingPawns();
+            PawnKindDef munoKind = DefDatabase<PawnKindDef>.GetNamed(mode switch
+            {
+                MunoStartMode.Expedition => "MunoRace_Colonist",
+#if RW_1_7
+                MunoStartMode.Fugitives => "MunoRace_Fugitive",
+#endif
+                _ => "MunoRace_StorySurvivor"
+            });
             for (int i = 0; i < TotalPawnCount; i++)
             {
                 bool muno = mode == MunoStartMode.Expedition || i == 0;
-                PawnKindDef kind = muno
-                    ? DefDatabase<PawnKindDef>.GetNamed(mode == MunoStartMode.Expedition
-                        ? "MunoRace_Colonist" : "MunoRace_StorySurvivor")
-                    : PawnKindDefOf.Colonist;
+                PawnKindDef kind = muno ? munoKind : PawnKindDefOf.Colonist;
                 Gender? gender = muno ? Gender.Female
                     : mode == MunoStartMode.SurvivalShow ? (Gender?)Gender.Male : null;
                 PawnGenerationRequest request = new PawnGenerationRequest(kind, Faction.OfPlayer,

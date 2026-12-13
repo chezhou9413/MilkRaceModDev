@@ -5,9 +5,7 @@ using Verse;
 
 namespace MunoRaceLib.MunoWorld
 {
-    /// <summary>
-    /// 负责显示缪诺通讯台和亲流程界面。
-    /// </summary>
+    //显示缪诺通讯首页、和亲事务和后勤料理试吃页面。
     [StaticConstructorOnStartup]
     public class Dialog_MunoMarriageComms : MunoWindowBase
     {
@@ -433,14 +431,16 @@ namespace MunoRaceLib.MunoWorld
             }
         }
 
-        /// <summary>
-        /// 切换通讯页面并重置页面进入动效计时。
-        /// </summary>
+        //切换纯文本页面，料理试吃和反馈回复沿用后勤管理员立绘。
         private void SetPage(CommPage page, string dialogueText)
         {
             currentPage = page;
             pageOpenTime = Time.realtimeSinceStartup;
+#if RW_1_7
+            currentPortraitTexPath = page == CommPage.LogisticsCuisine ? MunoCommServiceMenu.LogisticsPortraitPath : null;
+#else
             currentPortraitTexPath = null;
+#endif
             typewriter.SetText(dialogueText);
         }
 

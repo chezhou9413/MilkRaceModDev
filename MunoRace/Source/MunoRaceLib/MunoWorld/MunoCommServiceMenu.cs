@@ -10,6 +10,15 @@ namespace MunoRaceLib.MunoWorld
     //将原版商队和援军请求接入对应管理员，保留原版资格、费用和冷却。
     public static class MunoCommServiceMenu
     {
+        //管理员菜单和对应的事务页面使用同一张立绘。
+#if RW_1_7
+        internal const string MilitaryPortraitPath = "UI/IMG_7977";
+        internal const string LogisticsPortraitPath = "UI/MunoCommPortrait";
+#else
+        internal const string MilitaryPortraitPath = "UI/MunoCommPortrait";
+        internal const string LogisticsPortraitPath = "UI/MunoMarriagePortrait";
+#endif
+
         private static readonly Func<Map, Faction, Pawn, DiaOption> TraderOption =
             AccessTools.MethodDelegate<Func<Map, Faction, Pawn, DiaOption>>(
                 AccessTools.Method(typeof(FactionDialogMaker), "RequestTraderOption"));
@@ -50,7 +59,7 @@ namespace MunoRaceLib.MunoWorld
             }
             Find.WindowStack.Add(new Dialog_MunoCommNodeTree(BuildMenu(negotiator, faction, military, openCuisine),
                 military ? "缪诺军事管理员" : "缪诺后勤管理员",
-                military ? "UI/MunoCommPortrait" : "UI/MunoMarriagePortrait"));
+                military ? MilitaryPortraitPath : LogisticsPortraitPath));
         }
 
         //每次返回时重新读取好感和冷却，避免继续使用已经过期的请求选项。

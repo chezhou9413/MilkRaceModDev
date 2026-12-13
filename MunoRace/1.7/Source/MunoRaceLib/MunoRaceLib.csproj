@@ -5,6 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../../Source/MunoRaceLib/**/*.cs" Exclude="../../../Source/MunoRaceLib/obj/**/*.cs;../../../Source/MunoRaceLib/bin/**/*.cs" />
+    <!-- 聚落事务通过通讯台办理，殖民者不显示直连按钮。 -->
+    <Compile Remove="../../../Source/MunoRaceLib/MunoScenarios/Patch_Pawn_MunoStoryContacts.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
     <Reference Include="ChezhouLib" HintPath="$(ChezhouLibDir)/1.7/Assemblies/ChezhouLib.dll" />
     <Reference Include="AlienRace" HintPath="$(ChezhouLibDir)/Source/.build/references/1.7/AlienRace.dll" />

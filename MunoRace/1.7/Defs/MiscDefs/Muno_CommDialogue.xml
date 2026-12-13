@@ -11,15 +11,12 @@
     <greetingLines>
       <li>
         <text>缪诺通讯链路已经接通。\n\n这里是缪诺聚落管理终端，请选择本次通讯事项。</text>
-        <portraitTexPath>UI/MunoCommHomePortrait</portraitTexPath>
       </li>
       <li>
         <text>信号稳定，缪诺方面正在监听。\n\n若你愿意推进双方关系，请选择对应的联络事项。</text>
-        <portraitTexPath>UI/MunoCommHomePortrait</portraitTexPath>
       </li>
       <li>
         <text>这里是缪诺聚落通讯节点。\n\n我们愿意与你讨论进一步合作，也愿意倾听你的请求。</text>
-        <portraitTexPath>UI/MunoCommHomePortrait</portraitTexPath>
       </li>
     </greetingLines>
     <managerPrompts>

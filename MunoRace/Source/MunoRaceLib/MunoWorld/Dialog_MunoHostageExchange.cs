@@ -16,7 +16,7 @@ namespace MunoRaceLib.MunoWorld
         private const float ManagerPortraitOffsetX = -16.19f;
         private const float ManagerPortraitVerticalFactor = 0.4f;
         private static readonly Texture2D MunoLogo = ContentFinder<Texture2D>.Get("UI/MunoLogo", true);
-        private static readonly Texture2D ManagerPortrait = ContentFinder<Texture2D>.Get("UI/MunoCommPortrait", true);
+        private static readonly Texture2D ManagerPortrait = ContentFinder<Texture2D>.Get(MunoCommServiceMenu.MilitaryPortraitPath, true);
 
         private readonly Pawn negotiator;
         private readonly Map map;
