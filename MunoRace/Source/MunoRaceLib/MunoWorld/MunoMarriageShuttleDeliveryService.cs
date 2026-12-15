@@ -7,24 +7,16 @@ using Verse;
 
 namespace MunoRaceLib.MunoWorld
 {
-    /// <summary>
-    /// 负责创建载有和亲公主的缪诺穿梭机并安排其入场。
-    /// </summary>
+    //安排缪诺穿梭机运送和亲公主与嫁妆。
     public static class MunoMarriageShuttleDeliveryService
     {
-        private const float LandingSearchRadius = 10f;
-
-        /// <summary>
-        /// 创建并生成载有和亲公主的入场穿梭机。
-        /// </summary>
+        //在谈判者所在的地图接收和亲公主。
         public static bool TrySpawnPrincessShuttle(Pawn negotiator, Pawn princess, out Thing shuttle, out string failReason)
         {
             return TrySpawnPrincessShuttle(negotiator.Map, negotiator.Position, princess, null, out shuttle, out failReason);
         }
 
-        /// <summary>
-        /// 创建并生成载有和亲公主与嫁妆的入场穿梭机。
-        /// </summary>
+        //将公主与嫁妆装入同一架接送机并安排降落。
         public static bool TrySpawnPrincessShuttle(Map map, IntVec3 near, Pawn princess, List<Thing> dowry, out Thing shuttle, out string failReason)
         {
             shuttle = null;
@@ -35,14 +27,25 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
+#if RW_1_7
+            if (!MunoShuttle.TryFindLandingCell(map, near, 18, out IntVec3 landingCell)
+                && !CellFinderLoose.TryFindRandomNotEdgeCellWith(12, cell => MunoShuttle.CanLandHere(cell, map), map, out landingCell))
+#else
             if (!TryFindLandingCell(map, near, out IntVec3 landingCell))
+#endif
             {
                 failReason = "附近没有可供和亲穿梭机降落的安全区域。";
                 return false;
             }
 
             Faction munoFaction = Find.FactionManager.FirstFactionOfDef(MunoDefDataRef.MunoColony_Faction);
+#if RW_1_7
+            shuttle = QuestGen_Shuttle.GenerateShuttle(owningFaction: munoFaction, requireColonistCount: 0,
+                stayAfterDroppedEverythingOnArrival: true, missionShuttleTarget: map.Parent, missionShuttleHome: map.Parent,
+                shuttleDef: MunoShuttle.Def, hideControls: true);
+#else
             shuttle = QuestGen_Shuttle.GenerateShuttle(munoFaction, null, null, acceptColonists: false, onlyAcceptColonists: false, onlyAcceptHealthy: false, 0, dropEverythingIfUnsatisfied: false, leaveImmediatelyWhenSatisfied: false, dropEverythingOnArrival: false, stayAfterDroppedEverythingOnArrival: true, map.Parent, map.Parent, -1, ThingDefOf.Shuttle, permitShuttle: false, hideControls: true, allowSlaves: false, requireAllColonistsOnMap: false, acceptColonyPrisoners: false);
+#endif
             if (shuttle == null)
             {
                 failReason = "未能生成缪诺和亲穿梭机。";
@@ -92,6 +95,9 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
+#if RW_1_7
+            MunoShuttle.ArriveAndWait(shuttle, map, landingCell);
+#else
             TransportShip transportShip = TransportShipMaker.MakeTransportShip(TransportShipDefOf.Ship_Shuttle, null, shuttle);
             shuttleComp.shipParent = transportShip;
             transportShip.AddJobs(ShipJobDefOf.WaitForever, ShipJobDefOf.FlyAway);
@@ -105,9 +111,11 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
+#endif
             return true;
         }
 
+#if !RW_1_7
         //优先使用着陆信标，再在目标附近与全图范围内寻找安全降落点。
         private static bool TryFindLandingCell(Map map, IntVec3 near, out IntVec3 landingCell)
         {
@@ -123,5 +131,6 @@ namespace MunoRaceLib.MunoWorld
 
             return CellFinderLoose.TryFindRandomNotEdgeCellWith(12, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, map, out landingCell);
         }
+#endif
     }
 }

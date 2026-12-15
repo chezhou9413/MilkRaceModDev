@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="Muno_ShuttleSkyfallerBase" ParentName="ShuttleSkyfallerBase" Abstract="True">
+    <size>(4,6)</size>
+    <rotatable>true</rotatable>
+    <graphicData Inherit="False">
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Shuttle/MunoShuttle</texPath>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>(6.56,6.92)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <shadowSize>(4.5,6.5)</shadowSize>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef Name="Muno_ShuttleIncomingBase" ParentName="Muno_ShuttleSkyfallerBase" Abstract="True">
+    <label>缪诺穿梭机（降落中）</label>
+    <skyfaller>
+      <anticipationSound>Shuttle_Landing</anticipationSound>
+      <anticipationSoundTicks>250</anticipationSoundTicks>
+      <ticksToImpactRange>200~250</ticksToImpactRange>
+      <rotationCurve>
+        <points>
+          <li>(0,30)</li>
+          <li>(0.5,5)</li>
+          <li>(0.9,-5)</li>
+          <li>(0.95,0)</li>
+        </points>
+      </rotationCurve>
+      <zPositionCurve>
+        <points>
+          <li>(0.95,2.5)</li>
+          <li>(1,0)</li>
+        </points>
+      </zPositionCurve>
+      <speedCurve>
+        <points>
+          <li>(0.6,0.6)</li>
+          <li>(0.95,0.1)</li>
+        </points>
+      </speedCurve>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef Name="Muno_ShuttleLeavingBase" ParentName="Muno_ShuttleSkyfallerBase" Abstract="True">
+    <label>缪诺穿梭机（起飞中）</label>
+    <skyfaller>
+      <reversed>true</reversed>
+      <anticipationSound>Shuttle_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+      <ticksToImpactRange>-40~-15</ticksToImpactRange>
+      <moteSpawnTime>0.05</moteSpawnTime>
+      <rotationCurve>
+        <points>
+          <li>(0,0)</li>
+          <li>(0.15,10)</li>
+          <li>(0.5,-5)</li>
+        </points>
+      </rotationCurve>
+      <zPositionCurve>
+        <points>
+          <li>(0,0)</li>
+          <li>(0.08,2)</li>
+        </points>
+      </zPositionCurve>
+      <speedCurve>
+        <points>
+          <li>(0,0.2)</li>
+          <li>(0.4,0.7)</li>
+        </points>
+      </speedCurve>
+    </skyfaller>
+  </ThingDef>
+
+  <!-- 派系接送机朝北停靠，进出场航向与机头一致。 -->
+  <ThingDef ParentName="Muno_ShuttleIncomingBase">
+    <defName>Muno_ShuttleIncoming</defName>
+    <thingClass>ShuttleIncoming</thingClass>
+    <skyfaller>
+      <angleCurve>
+        <points>
+          <li>(0,210)</li>
+          <li>(1,180)</li>
+        </points>
+      </angleCurve>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="Muno_ShuttleLeavingBase">
+    <defName>Muno_ShuttleLeaving</defName>
+    <thingClass>FlyShipLeaving</thingClass>
+    <skyfaller>
+      <angleCurve>
+        <points>
+          <li>(0,0)</li>
+          <li>(1,-20)</li>
+        </points>
+      </angleCurve>
+    </skyfaller>
+  </ThingDef>
+
+  <!-- 玩家机由奥德赛根据建造或降落时选定的朝向计算航向。 -->
+  <ThingDef ParentName="Muno_ShuttleIncomingBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>Muno_PassengerShuttleIncoming</defName>
+    <thingClass>PassengerShuttleIncoming</thingClass>
+    <graphicData>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <skyfaller>
+      <minimalRoofDestruction>true</minimalRoofDestruction>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="Muno_ShuttleLeavingBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>Muno_PassengerShuttleLeaving</defName>
+    <thingClass>PassengerShuttleLeaving</thingClass>
+    <graphicData>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+  </ThingDef>
+</Defs>

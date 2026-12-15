@@ -9,7 +9,7 @@ namespace MunoRaceLib.MunoWorld
     //负责创建批量人口接收穿梭机，并将目标与锁定奖励绑定到交换会话。
     public static class MunoShuttleExchangeService
     {
-        private const float LandingSearchRadius = 10f;
+        private const int LandingSearchRadius = 10;
 
         //启动一轮批量缪诺穿梭机交换流程。
         public static bool TryStartExchange(Pawn negotiator, List<MunoExchangeTargetRecord> targets, List<Thing> itemRewards, out string failReason, bool endingTransfer = false)
@@ -64,7 +64,11 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
+#if RW_1_7
+            if (!MunoShuttle.TryFindLandingCell(negotiator.Map, negotiator.Position, LandingSearchRadius, out IntVec3 landingCell))
+#else
             if (!TryFindLandingCell(negotiator.Map, negotiator.Position, out IntVec3 landingCell))
+#endif
             {
                 failReason = "附近没有可供缪诺穿梭机降落的安全区域。";
                 if (ownsGeneratedItems)
@@ -103,7 +107,11 @@ namespace MunoRaceLib.MunoWorld
                 missionShuttleTarget: negotiator.Map.Parent,
                 missionShuttleHome: negotiator.Map.Parent,
                 maxColonistCount: -1,
+#if RW_1_7
+                shuttleDef: MunoShuttle.Def,
+#else
                 shuttleDef: ThingDefOf.Shuttle,
+#endif
                 permitShuttle: false,
                 hideControls: true,
                 allowSlaves: false,
@@ -135,6 +143,9 @@ namespace MunoRaceLib.MunoWorld
 
             ConfigureShuttle(shuttleComp, targetPawns);
             ConfigureLoading(transporter, targetPawns);
+#if RW_1_7
+            MunoShuttle.ArriveAndWait(shuttle, negotiator.Map, landingCell);
+#else
             TransportShip transportShip = ConfigureTransportShip(shuttle, shuttleComp, targetPawns);
 
             if (!TrySpawnIncomingShuttle(shuttle, negotiator.Map, landingCell, out failReason))
@@ -151,6 +162,7 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
+#endif
             session.StartSession(negotiator, sessionTargets, itemRewards, shuttle, negotiator.Map, endingTransfer);
             return true;
         }
@@ -252,6 +264,7 @@ namespace MunoRaceLib.MunoWorld
             }
         }
 
+#if !RW_1_7
         //创建等待全部目标完成装载的运输船任务。
         private static TransportShip ConfigureTransportShip(Thing shuttle, CompShuttle shuttleComp, List<Pawn> targetPawns)
         {
@@ -300,5 +313,6 @@ namespace MunoRaceLib.MunoWorld
 
             return true;
         }
+#endif
     }
 }

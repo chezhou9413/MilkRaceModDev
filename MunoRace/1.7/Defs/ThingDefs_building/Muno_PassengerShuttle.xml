@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 玩家机使用奥德赛的建造、驾驶、装载和燃料规则。 -->
+  <ThingDef ParentName="Muno_ShuttleBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>Muno_PassengerShuttle</defName>
+    <label>缪诺穿梭机</label>
+    <description>缪诺穿梭机的民用型号，以化合燃料为动力。可搭载乘员和货物往返各地，也能飞抵轨道上的目的地。</description>
+    <thingClass>Building_PassengerShuttle</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>East</defaultPlacingRot>
+    <bringAlongOnGravship>true</bringAlongOnGravship>
+    <graphicData>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <WorkToBuild>36000</WorkToBuild>
+      <Mass>125</Mass>
+    </statBases>
+    <designationCategory>Odyssey</designationCategory>
+    <uiOrder>2601</uiOrder>
+    <researchPrerequisites>
+      <li>Shuttles</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <costList>
+      <Steel>250</Steel>
+      <Plasteel>150</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ShuttleEngine>1</ShuttleEngine>
+    </costList>
+    <killedLeavings Inherit="False">
+      <Steel>50</Steel>
+      <Plasteel>50</Plasteel>
+      <ChunkSlagSteel>4</ChunkSlagSteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </killedLeavings>
+    <building>
+      <paintable>true</paintable>
+      <isInert>true</isInert>
+      <forcedCostLeavings>
+        <li>ShuttleEngine</li>
+      </forcedCostLeavings>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <li Class="CompProperties_Shuttle">
+        <shipDef>Muno_Ship_PassengerShuttle</shipDef>
+      </li>
+      <li Class="CompProperties_Launchable">
+        <fuelPerTile>3</fuelPerTile>
+        <minFuelCost>50</minFuelCost>
+        <skyfallerLeaving>Muno_PassengerShuttleLeaving</skyfallerLeaving>
+        <worldObjectDef>Muno_TravelingShuttle</worldObjectDef>
+        <cooldownTicks>3750</cooldownTicks>
+        <fixedLaunchDistanceMax>62</fixedLaunchDistanceMax>
+        <cooldownEndedMessage>{0}已可再次起飞。</cooldownEndedMessage>
+      </li>
+      <li Class="CompProperties_Transporter">
+        <massCapacity>500</massCapacity>
+        <max1PerGroup>true</max1PerGroup>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+        <pawnLoadedSound>Shuttle_PawnLoaded</pawnLoadedSound>
+        <pawnExitSound>Shuttle_PawnExit</pawnExitSound>
+        <showMassInInspectString>true</showMassInInspectString>
+      </li>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>400</fuelCapacity>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>400</initialConfigurableTargetFuelLevel>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelLabel>化合燃料</fuelLabel>
+        <fuelGizmoLabel>化合燃料</fuelGizmoLabel>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+      <li Class="CompProperties_AmbientSound">
+        <sound>ShuttleIdle_Ambience</sound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <TransportShipDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>Muno_Ship_PassengerShuttle</defName>
+    <label>缪诺穿梭机</label>
+    <shipThing>Muno_PassengerShuttle</shipThing>
+    <arrivingSkyfaller>Muno_PassengerShuttleIncoming</arrivingSkyfaller>
+    <leavingSkyfaller>Muno_PassengerShuttleLeaving</leavingSkyfaller>
+    <worldObject>Muno_TravelingShuttle</worldObject>
+    <playerShuttle>true</playerShuttle>
+  </TransportShipDef>
+</Defs>

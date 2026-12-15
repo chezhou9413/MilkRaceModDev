@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MunoRaceLib.MunoWorld;
 using RimWorld;
 using RimWorld.QuestGen;
 using Verse;
@@ -27,30 +28,42 @@ namespace MunoRaceLib.MunoQuests
         //返回本次接收的截止时间。
         public int ExpiryTick => expiryTick;
 
-        //创建接收机并采用原版入场天降物落入任务基地。
+        //派出缪诺接收机，等待任务人员全部登机。
         public void Start(Quest quest, Faction faction, Map map, List<Pawn> pawns, float days)
         {
             if (pawns.Count == 0) throw new InvalidOperationException("接收穿梭机必须有待交付人员。");
             passengers = new List<Pawn>(pawns);
             requiredCount = passengers.Count;
+#if RW_1_7
+            if (!MunoShuttle.TryFindLandingCell(map, map.Center, 40, out IntVec3 cell))
+                throw new InvalidOperationException("任务基地没有可供接收穿梭机降落的空地。");
+            shuttle = QuestGen_Shuttle.GenerateShuttle(owningFaction: faction, requiredPawns: passengers,
+                shuttleDef: MunoShuttle.Def, hideControls: true);
+#else
             if (!DropCellFinder.TryFindShipLandingArea(map, out IntVec3 cell, out _)
                 && !CellFinder.TryFindRandomCellNear(map.Center, map, 40,
                     c => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(c, map).Accepted, out cell))
                 throw new InvalidOperationException("任务基地没有可供接收穿梭机降落的空地。");
             shuttle = QuestGen_Shuttle.GenerateShuttle(owningFaction: faction, requiredPawns: passengers,
                 acceptColonists: false, onlyAcceptHealthy: false, hideControls: true);
+#endif
             if (shuttle == null) throw new InvalidOperationException("接收穿梭机生成失败。");
             signalTag = "Quest" + quest.id + ".MunoPickup";
             shuttle.questTags = new List<string> { signalTag };
+            expiryTick = GenTicks.TicksGame + (int)(days * GenDate.TicksPerDay);
+#if RW_1_7
+            ship = MunoShuttle.ArriveAndWait(shuttle, map, cell);
+            Thing incoming = shuttle.SpawnedParentOrMe;
+#else
             ship = TransportShipMaker.MakeTransportShip(TransportShipDefOf.Ship_Shuttle, null, shuttle);
             ShipJob_WaitForever wait = (ShipJob_WaitForever)ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitForever);
             wait.leaveImmediatelyWhenSatisfied = false;
             wait.showGizmos = false;
             ship.AddJob(wait);
-            expiryTick = GenTicks.TicksGame + (int)(days * GenDate.TicksPerDay);
             Thing incoming = SkyfallerMaker.MakeSkyfaller(ThingDefOf.ShuttleIncoming, shuttle);
             GenSpawn.Spawn(incoming, cell, map);
             ship.Start();
+#endif
             Find.LetterStack.ReceiveLetter("缪诺接收穿梭机", "接收穿梭机正在降落，需要接收 " + requiredCount
                 + " 名任务人员。请在 " + days + " 天内完成装载。", LetterDefOf.NeutralEvent, new LookTargets(incoming));
         }
