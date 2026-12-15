@@ -16,6 +16,16 @@
     </value>
   </Operation>
 
+  <!-- 战斗编队只含守卫，聚落管理者单独列为首领候选。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="MunoColony_Faction"]</xpath>
+    <value>
+      <fixedLeaderKinds>
+        <li>MunoRace_Manager</li>
+      </fixedLeaderKinds>
+    </value>
+  </Operation>
+
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/FactionDef[defName="MunoColony_Faction"]/pawnGroupMakers/li[kindDef="Combat"]/options</xpath>
     <value>
