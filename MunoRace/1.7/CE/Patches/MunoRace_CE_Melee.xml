@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+  <!-- MunoRace melee weapons - explicit ToolCE - generated from MunoRace-CE initial values v0.4 (AI assisted) -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MunoRace_MeleeAxe"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>handle</label>
+          <capacities>
+            <li>Poke</li>
+          </capacities>
+          <power>9</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationSharp>1</armorPenetrationSharp>
+          <armorPenetrationBlunt>1</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>edge</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>35</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationSharp>3</armorPenetrationSharp>
+          <armorPenetrationBlunt>4.69</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MunoRace_MeleeSword"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>handle</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>9</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationSharp>0</armorPenetrationSharp>
+          <armorPenetrationBlunt>1.5</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>point</label>
+          <capacities>
+            <li>Stab</li>
+          </capacities>
+          <power>34</power>
+          <cooldownTime>2.5</cooldownTime>
+          <armorPenetrationSharp>4</armorPenetrationSharp>
+          <armorPenetrationBlunt>1</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>edge</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>55</power>
+          <cooldownTime>2.5</cooldownTime>
+          <armorPenetrationSharp>3.5</armorPenetrationSharp>
+          <armorPenetrationBlunt>3.24</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MunoRace_MeleeBaton"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>handle</label>
+          <capacities>
+            <li>Poke</li>
+          </capacities>
+          <power>9</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationSharp>0.8</armorPenetrationSharp>
+          <armorPenetrationBlunt>0.8</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>head</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>16</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationSharp>0</armorPenetrationSharp>
+          <armorPenetrationBlunt>2.5</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MunoRace_MeleeCaptureFork"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>杆身</label>
+          <capacities>
+            <li>Poke</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>1.8</cooldownTime>
+          <armorPenetrationSharp>0.6</armorPenetrationSharp>
+          <armorPenetrationBlunt>0.6</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>电极叉头</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>12</power>
+          <cooldownTime>1.75</cooldownTime>
+          <armorPenetrationSharp>0</armorPenetrationSharp>
+          <armorPenetrationBlunt>2</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+</Patch>

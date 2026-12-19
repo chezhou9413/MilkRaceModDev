@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+  <!-- Muno tentacle bio-lining - CE-scale armor offsets - generated from MunoRace-CE initial values v0.4 (AI assisted) -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffDef[defName="Muno_TentacleBioLiningActive"]/stages/li[1]/statOffsets</xpath>
+    <value>
+      <statOffsets>
+        <ArmorRating_Sharp>2</ArmorRating_Sharp>
+        <ArmorRating_Blunt>4</ArmorRating_Blunt>
+      </statOffsets>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffDef[defName="Muno_TentacleBioLiningPassive"]/stages/li[1]/statOffsets</xpath>
+    <value>
+      <statOffsets>
+        <ArmorRating_Sharp>4</ArmorRating_Sharp>
+        <ArmorRating_Blunt>6</ArmorRating_Blunt>
+      </statOffsets>
+    </value>
+  </Operation>
+</Patch>

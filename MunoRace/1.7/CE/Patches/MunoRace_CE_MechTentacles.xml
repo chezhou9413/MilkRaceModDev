@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+  <!-- Muno_Mech_Tentacles - CE components, armor, tools and body shape - generated from MunoRace-CE initial values v0.4 (AI assisted) -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Muno_Mech_Tentacles"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>CombatExtended.CompPawnGizmo</compClass>
+      </li>
+      <li>
+        <compClass>CombatExtended.CompAmmoGiver</compClass>
+      </li>
+      <li Class="CombatExtended.CompProperties_MechAmmo">
+        <gizmoIconSetMagCount>UI/Buttons/SetMagCount</gizmoIconSetMagCount>
+        <gizmoIconTakeAmmoNow>UI/Buttons/TakeAmmoNow</gizmoIconTakeAmmoNow>
+      </li>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>500</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>1250</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <Repairable>true</Repairable>
+        <RepairIngredients>
+          <Steel>5</Steel>
+          <Plasteel>5</Plasteel>
+        </RepairIngredients>
+        <RepairTime>300</RepairTime>
+        <RepairValue>200</RepairValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Muno_Mech_Tentacles"]/statBases/ArmorRating_Blunt</xpath>
+    <value>
+      <ArmorRating_Blunt>6</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Muno_Mech_Tentacles"]/statBases/ArmorRating_Sharp</xpath>
+    <value>
+      <ArmorRating_Sharp>4</ArmorRating_Sharp>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Muno_Mech_Tentacles"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>触手镰刃</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>2.6</cooldownTime>
+          <armorPenetrationSharp>2.0</armorPenetrationSharp>
+          <armorPenetrationBlunt>0.5</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Muno_Mech_Tentacles"]</xpath>
+    <value>
+      <li Class="CombatExtended.RacePropertiesExtensionCE">
+        <bodyShape>Vehicle</bodyShape>
+      </li>
+    </value>
+  </Operation>
+</Patch>
