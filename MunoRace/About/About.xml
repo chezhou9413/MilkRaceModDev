@@ -89,6 +89,7 @@
 		<li>Chezhou.ChezhouLib.lib</li>
 		<li>Ludeon.RimWorld.Biotech</li>
 		<li>Ludeon.RimWorld.Royalty</li>
+		<li>CETeam.CombatExtended</li>
 	</loadAfter>
 	<packageId>fireturtle.MunoGirlPack</packageId>
 </ModMetaData>
