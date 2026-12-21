@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="MunoRace_Apparel">
+    <defName>MunoRace_Apparel_HeavyHelmet</defName>
+    <label>缪诺重型头盔</label>
+    <description>缪诺使用的全覆式战斗头盔，专门提供了缪诺角兼容模块，能够提供全面的头部防护。</description>
+    <possessionCount>1</possessionCount>
+    <recipeMaker>
+      <researchPrerequisite>Muno_TacticalArmor</researchPrerequisite>
+      <displayPriority>215</displayPriority>
+      <recipeUsers Inherit="False">
+        <li>MunoRace_MachineTool</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Apparel/HeadApparel/HeavyHelmet/MunoRace_Apparel_HeavyHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Apparel/HeadApparel/HeavyHelmet/MunoRace_Apparel_HeavyHelmet_m</maskPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costList>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Plasteel>50</Plasteel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToMake>26250</WorkToMake>
+      <Mass>2</Mass>
+      <Flammability>0.4</Flammability>
+      <ArmorRating_Sharp>1.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>6</EquipDelay>
+    </statBases>
+    <generateCommonality>0.05</generateCommonality>
+    <equippedStatOffsets>
+      <SocialImpact>0.1</SocialImpact>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.1</SlaveSuppressionOffset>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.68</VacuumResistance>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>AlienRace/MunoRace/Null/Null</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>Outlander</li>
+        <li>Spacer</li>
+        <li>MunoApparelAdvanced</li>
+        <li>MunoArmor</li>
+      </tags>
+      <drawData>
+        <scale>0.6</scale>
+      </drawData>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+        <bodyAddonHidden />
+        <bodyAddonDefs>
+          <li>
+            <name>MunoRace_Apparel_HeavyHelmet</name>
+            <userCustomizable>true</userCustomizable>
+            <linkVariantIndexWithPrevious>true</linkVariantIndexWithPrevious>
+            <path>Apparel/HeadApparel/HeavyHelmet/MunoRace_Apparel_HeavyHelmet</path>
+            <colorChannel>apparel</colorChannel>
+            <inFrontOfBody>true</inFrontOfBody>
+            <layerInvert>false</layerInvert>
+            <drawSize>1.0</drawSize>
+            <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+            <alignWithHead>true</alignWithHead>
+            <conditions>
+              <BodyPart>
+                <bodyPart>Head</bodyPart>
+              </BodyPart>
+              <Apparel />
+              <Posture>
+                <drawnStanding>true</drawnStanding>
+                <drawnLaying>true</drawnLaying>
+                <drawnInBed>true</drawnInBed>
+              </Posture>
+            </conditions>
+            <offsets>
+              <west>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </west>
+              <south>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </south>
+              <north>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </north>
+              <east>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </east>
+            </offsets>
+          </li>
+        </bodyAddonDefs>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
