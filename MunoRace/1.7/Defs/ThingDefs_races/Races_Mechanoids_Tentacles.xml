@@ -3,7 +3,7 @@
 	<ThingDef ParentName="LightMechanoid">
 		<defName>Muno_Mech_Tentacles</defName>
 		<label>触手个体</label>
-		<description>由狂乱触手甲活性材料孕育的临时机械触手个体，可直接征召投入作战或自动纠缠附近敌人。其内部供能物质有限，脱离载体约 6 小时后便会自行崩解。</description>
+		<description>由狂乱触手甲使用乳源质与活性材料孕育的触手个体，带有锋利的鞭刃与一支肌肉动力枪。其内部供能物质有限，脱离母体一段时间后便会自毁。</description>
 		<statBases>
 			<ArmorRating_Blunt>1.0</ArmorRating_Blunt>
 			<ArmorRating_Sharp>1.2</ArmorRating_Sharp>

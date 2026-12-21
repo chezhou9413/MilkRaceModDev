@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="MunoRace_Apparel">
+    <defName>MunoRace_Apparel_Godveil</defName>
+    <label>天神头纱</label>
+    <description>一个单向半透明头纱，附有悬浮光环一只，只具有基础的防护性能，缪诺相信使用这个头纱能装扮成神话传说中天神的模样，。</description>
+    <recipeMaker>
+      <researchPrerequisite>Muno_ApparelBasic</researchPrerequisite>
+      <displayPriority>215</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Apparel/HeadApparel/Godveil/MunoRace_Apparel_Godveil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Apparel/HeadApparel/Godveil/MunoRace_Apparel_Godveil_m</maskPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costList>
+      <Cloth>40</Cloth>
+    </costList>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>0.5</Mass>
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+      <Insulation_Cold>10</Insulation_Cold>
+      <Insulation_Heat>5</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <generateCommonality>0.05</generateCommonality>
+    <equippedStatOffsets>
+      <SocialImpact>0.1</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>AlienRace/MunoRace/Null/Null</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>Outlander</li>
+        <li>Spacer</li>
+        <li>MunoApparelMiddle</li>
+        <li>MunoArmor</li>
+      </tags>
+      <drawData>
+        <scale>0.7</scale>
+      </drawData>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+        <bodyAddonHidden />
+        <bodyAddonDefs>
+          <li>
+            <name>MunoRace_Apparel_Godveil</name>
+            <userCustomizable>true</userCustomizable>
+            <linkVariantIndexWithPrevious>true</linkVariantIndexWithPrevious>
+            <path>Apparel/HeadApparel/Godveil/MunoRace_Apparel_Godveil</path>
+            <colorChannel>apparel</colorChannel>
+            <inFrontOfBody>true</inFrontOfBody>
+            <layerInvert>false</layerInvert>
+            <drawSize>1.0</drawSize>
+            <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+            <alignWithHead>true</alignWithHead>
+            <conditions>
+              <BodyPart>
+                <bodyPart>Head</bodyPart>
+              </BodyPart>
+              <Apparel />
+              <Posture>
+                <drawnStanding>true</drawnStanding>
+                <drawnLaying>true</drawnLaying>
+                <drawnInBed>true</drawnInBed>
+              </Posture>
+            </conditions>
+            <offsets>
+              <west>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </west>
+              <south>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </south>
+              <north>
+                <layerOffset>0.14</layerOffset>
+                <offset>(0, 0)</offset>
+              </north>
+              <east>
+                <layerOffset>0.16</layerOffset>
+                <offset>(0, 0)</offset>
+              </east>
+            </offsets>
+          </li>
+        </bodyAddonDefs>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

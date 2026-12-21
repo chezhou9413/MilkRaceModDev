@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-	<!-- ============================================================
-	     缪诺近战武器：制式斧 / 制式刀
-	     参考原版 MeleeWeapon_Axe / MeleeWeapon_LongSword 的写法。
-	     父类 BaseMeleeWeapon_Sharp_Quality 已提供：
-	       CompEquippable / CompQuality / CompProperties_Art / CompProperties_Forbiddable /
-	       CompProperties_Styleable / thingClass=ThingWithComps / category=Item /
-	       thingCategories=WeaponsMelee / weaponClasses=(Melee, MeleePiercer) /
-	       tradeTags=(WeaponMelee) / recipeMaker 骨架(workSkill=Crafting, effectWorking=Smith) 等
-	     贴图：Textures/Weapons/Melee_MunoAxe.png、Textures/Weapons/Melee_MunoSword.png
-	     ============================================================ -->
-
-	<!-- ============ 缪诺制式斧 ============ -->
 	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
 		<defName>MunoRace_MeleeAxe</defName>
 		<label>缪诺制式斧</label>
-		<description>缪诺军队的制式单手战斧。工业批量生产的制式武器，每一把长得都基本一个样，兼具劈砍与破甲能力，既是战场上可靠的近战武器，也是聚落中常见的实用工具。</description>
+		<description>缪诺军队的制式单手战斧。批量生产的制式武器，兼具劈砍与破甲能力，是战场上可靠的近战武器，也是聚落中常见的实用工具。</description>
 		<graphicData>
 			<texPath>Weapons/Melee_MunoAxe</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -68,7 +55,7 @@
 	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
 		<defName>MunoRace_MeleeSword</defName>
 		<label>缪诺制式刀</label>
-		<description>缪诺军队的制式单手刀。工业批量生产的制式武器，每一把长得都基本一个样，刀身修长锋利，可劈可刺，是缪诺战士近身格斗的标准装备，也常被军官作为随身佩刀。</description>
+		<description>缪诺军队的制式单手刀。批量生产的制式武器，是缪诺战士近身格斗的标准装备，也常被军官作为随身佩刀。</description>
 		<graphicData>
 			<texPath>Weapons/Melee_MunoSword</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -128,7 +115,7 @@
 	<ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
 		<defName>MunoRace_MeleeBaton</defName>
 		<label>缪诺警棍</label>
-		<description>缪诺聚落治安人员使用的制式警棍。工业批量生产的制式武器，每一把长得都基本一个样,钝头设计能在制服目标的同时尽量避免致命伤，附带的电极能够有效的电击瘫痪目标，是巡逻与镇暴的常用装备，在缪诺牧场中也有使用。</description>
+		<description>缪诺聚落治安人员使用的制式警棍。工业批量生产的制式武器，附带的电极能够有效的电击瘫痪目标，是巡逻与镇暴的常用装备，在缪诺牧场中也有使用。</description>
 		<graphicData>
 			<texPath>Weapons/Melee_MunoBatons</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -191,7 +178,7 @@
 	<ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
 		<defName>MunoRace_MeleeCaptureFork</defName>
 		<label>缪诺电捕捉叉</label>
-		<description>缪诺聚落治安与收容人员使用的长柄电击捕捉叉。U 形叉头内侧装有高压神经电极，钝击伤害温和但挥击迅速，每次命中可对体型小于 1.5 的目标累加 20% 麻痹，满 100% 后使其陷入 6 小时深度麻痹。</description>
+		<description>缪诺聚落治安与收容人员使用的长柄电击捕捉叉。设计了电击头与夹具，能够有效的制服目标。</description>
 		<graphicData>
 			<texPath>Weapons/Melee_MunoCaptureFork</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+
+  <ThingDef ParentName="MunoRace_Apparel">
+    <defName>MunoRace_Apparel_EarCombattag</defName>
+    <label>缪诺战斗耳标</label>
+    <description>一枚扣在耳廓上的小牌子，缪诺们认为这种红色的耳标能带来好运，是一种护身符，缪诺战斗人员总是佩戴这种耳标，慢慢的成为了一种独特的标志。</description>
+    <recipeMaker>
+      <researchPrerequisite>Muno_ApparelBasic</researchPrerequisite>
+      <displayPriority>215</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Apparel/HeadApparel/EarCombattag/MunoRace_Apparel_EarCombattag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Apparel/HeadApparel/EarCombattag/MunoRace_Apparel_EarCombattag_m</maskPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToMake>2000</WorkToMake>
+      <Mass>0.05</Mass>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <generateCommonality>0.05</generateCommonality>
+    <equippedStatOffsets>
+      <SocialImpact>0.05</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>AlienRace/MunoRace/Null/Null</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>Outlander</li>
+        <li>Spacer</li>
+        <li>MunoApparelBasic</li>
+      </tags>
+      <drawData>
+        <scale>0.7</scale>
+      </drawData>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+        <bodyAddonHidden />
+        <bodyAddonDefs>
+          <li>
+            <name>MunoRace_Apparel_EarCombattag</name>
+            <userCustomizable>true</userCustomizable>
+            <linkVariantIndexWithPrevious>true</linkVariantIndexWithPrevious>
+            <path>Apparel/HeadApparel/EarCombattag/MunoRace_Apparel_EarCombattag</path>
+            <colorChannel>apparel</colorChannel>
+            <inFrontOfBody>true</inFrontOfBody>
+            <layerInvert>false</layerInvert>
+            <drawSize>1.0</drawSize>
+            <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+            <alignWithHead>true</alignWithHead>
+            <conditions>
+              <BodyPart>
+                <bodyPart>Head</bodyPart>
+              </BodyPart>
+              <Apparel />
+              <Posture>
+                <drawnStanding>true</drawnStanding>
+                <drawnLaying>true</drawnLaying>
+                <drawnInBed>true</drawnInBed>
+              </Posture>
+            </conditions>
+            <offsets>
+              <west>
+                <layerOffset>0.14</layerOffset>
+                <offset>(0, 0)</offset>
+              </west>
+              <south>
+                <layerOffset>0.14</layerOffset>
+                <offset>(0, 0)</offset>
+              </south>
+              <north>
+                <layerOffset>0.13</layerOffset>
+                <offset>(0, 0)</offset>
+              </north>
+              <east>
+                <layerOffset>0.14</layerOffset>
+                <offset>(0, 0)</offset>
+              </east>
+            </offsets>
+          </li>
+        </bodyAddonDefs>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
