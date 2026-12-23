@@ -28,15 +28,16 @@
 	<MaxHitPoints>350</MaxHitPoints>
 	<WorkToMake>60000</WorkToMake>
 	<Mass>6</Mass>
-	<ArmorRating_Blunt>0.45</ArmorRating_Blunt> <!--写死钝击防护-->
-    <ArmorRating_Sharp>0.96</ArmorRating_Sharp> <!--写死利器防护-->
-	<ArmorRating_Heat>2.00</ArmorRating_Heat> <!--写死热能防护-->
+	<ArmorRating_Blunt>0.80</ArmorRating_Blunt> <!--写死钝击防护-->
+    <ArmorRating_Sharp>1.10</ArmorRating_Sharp> <!--写死利器防护-->
+	<ArmorRating_Heat>0.90</ArmorRating_Heat> <!--写死热能防护-->
 	<Insulation_Heat>10</Insulation_Heat> <!--写死抗热防护-->
     <Insulation_Cold>68</Insulation_Cold> <!--写死抗寒防护-->
 	<EquipDelay>3</EquipDelay> <!--穿戴时间--> 
 	</statBases>
 	<generateCommonality>0.05</generateCommonality> <!--生成概率-->
 	 <equippedStatOffsets> <!--对小人的影响-->
+	   <MechBandwidth>24</MechBandwidth> <!--机械师带宽-->
 	   <!-- <SocialImpact>0.2</SocialImpact> 社交效果 -->
     </equippedStatOffsets>
 	<thingCategories>

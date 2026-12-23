@@ -128,7 +128,8 @@
 		<slot>Childhood</slot><!-- 孩子的背景故事 -->
 		<skillGains>    
           <Medicine>2</Medicine>     	  
-        </skillGains> 
+        			<Social>-2</Social>
+</skillGains> 
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -158,6 +159,10 @@
 		<baseDesc>[PAWN_nameDef]在改造前是一个中世纪鼠族王国的普通居民，在被改造后，[PAWN_nameDef]获得了前所未有的身高和罩杯.</baseDesc>
 		<slot>Childhood</slot><!-- 孩子的背景故事 -->
 
+		<skillGains>
+			<Plants>2</Plants>
+			<Animals>2</Animals>
+		</skillGains>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -190,7 +195,9 @@
 		<skillGains>     
 		  <Intellectual>-4</Intellectual>   
 		  <Crafting>-3</Crafting>	  
-        </skillGains> 
+        			<Melee>-2</Melee>
+			<Mining>-2</Mining>
+</skillGains> 
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -205,11 +212,102 @@
 		<slot>Childhood</slot><!-- 孩子的背景故事 -->
 		<skillGains>     
 		  <Animals>6</Animals>   	  
-        </skillGains> 
+        			<Melee>2</Melee>
+</skillGains> 
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
 		
+	</AlienRace.AlienBackstoryDef>
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_CBS14</defName>
+		<title>多病的小缪诺</title>
+		<titleShort>多病的小缪诺</titleShort>
+		<baseDesc>[PAWN_nameDef]从小就容易得病，尽管多次被送往医院加以治疗和调养，仍然未能让[PAWN_pronoun]先天虚弱的体质得到改善。这让[PAWN_nameDef]不能像其他小缪诺一样进行各种玩耍或训练，只能长期窝在图书馆和资料室里看书，不过这也所幸让[PAWN_nameDef]没被放弃或是送去用奇怪的药物治疗。</baseDesc>
+		<slot>Childhood</slot><!-- 孩子的背景故事 -->
+		<skillGains>
+			<Intellectual>4</Intellectual>
+			<Medicine>3</Medicine>
+			<Melee>-2</Melee>
+			<Social>-2</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_CBS15</defName>
+		<title>小健身爱好者</title>
+		<titleShort>小健身爱好者</titleShort>
+		<baseDesc>[PAWN_nameDef]的体能和力量水平先天就很突出，远超其他同龄缪诺，为了发泄每天额外的能量和精力，[PAWN_pronoun]爱上了在健身房里使用健身器械锻炼的感觉，每日的锻炼让[PAWN_possessive]身体素质突飞猛进。</baseDesc>
+		<slot>Childhood</slot><!-- 孩子的背景故事 -->
+		<skillGains>
+			<Melee>4</Melee>
+			<Mining>2</Mining>
+			<Construction>2</Construction>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_CBS16</defName>
+		<title>收奶童</title>
+		<titleShort>收奶童</titleShort>
+		<baseDesc>缪诺成年后会不断分泌母乳，[PAWN_nameDef]幼年时就负责每天挨家挨户上门收取这些多余的母乳。</baseDesc>
+		<slot>Childhood</slot><!-- 孩子的背景故事 -->
+		<skillGains>
+			<Social>2</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_CBS17</defName>
+		<title>和亲公主候选</title>
+		<titleShort>和亲公主候选</titleShort>
+		<baseDesc>[PAWN_nameDef]从小就听着和亲公主的故事长大，为了成为心目中的和亲公主，[PAWN_pronoun]开始了努力的学习，繁重的礼仪、舞蹈与言辞课程填满[PAWN_pronoun]的童年。</baseDesc>
+		<slot>Childhood</slot><!-- 孩子的背景故事 -->
+		<skillGains>
+			<Social>4</Social>
+			<Artistic>2</Artistic>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_CBS18</defName>
+		<title>沉迷神话的缪诺</title>
+		<titleShort>沉迷神话的缪诺</titleShort>
+		<baseDesc>[PAWN_nameDef]受周围人的影响，[PAWN_pronoun]对神话传说中的眼中闪着十字光芒、头带光环与羽翼的蓝发女神充满了向往。</baseDesc>
+		<slot>Childhood</slot><!-- 孩子的背景故事 -->
+		<skillGains>
+			<Artistic>2</Artistic>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_CBS19</defName>
+		<title>军事基地的孩子</title>
+		<titleShort>军事基地的孩子</titleShort>
+		<baseDesc>[PAWN_nameDef]的父母是突袭队成员，在童年中父母总是出门执行任务，[PAWN_pronoun]常常缠着基地里的突袭队员，央求她们教自己摆弄枪械，也由此早早摸熟了各类武器的构造。</baseDesc>
+		<slot>Childhood</slot><!-- 孩子的背景故事 -->
+		<skillGains>
+			<Shooting>4</Shooting>
+			<Crafting>2</Crafting>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
 	</AlienRace.AlienBackstoryDef>
 
 <!-- _______________________________________________________________________________ -->
@@ -223,6 +321,9 @@
           <Shooting>8</Shooting>
           <Melee>2</Melee>
         </skillGains> 		
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -238,6 +339,9 @@
           <Social>3</Social>
           <Medicine>8</Medicine>
         </skillGains> 
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -266,6 +370,9 @@
 		<skillGains>    
           <Shooting>3</Shooting>
         </skillGains> 			
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -281,6 +388,10 @@
           <Shooting>3</Shooting>
 		  <Social>6</Social>
         </skillGains> 		
+		<requiredWorkTags>
+			<li>Violent</li>
+			<li>Social</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -293,6 +404,13 @@
 		<baseDesc>[PAWN_nameDef]认为缪诺群体的存在与思想是一个错误，她开始组织一部分有相同想法的缪诺一起离开了缪诺聚落，前往了边缘世界.</baseDesc>
 		<slot>Adulthood</slot><!-- 成人的背景故事 -->
 		
+		<skillGains>
+			<Social>4</Social>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -344,6 +462,9 @@
           <Social>6</Social>	
           <Intellectual>2</Intellectual>		    
         </skillGains> 		
+		<requiredWorkTags>
+			<li>Intellectual</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -360,6 +481,10 @@
           <Melee>2</Melee>	  
           <Social>2</Social>			  
         </skillGains> 			
+		<requiredWorkTags>
+			<li>Violent</li>
+			<li>Social</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -375,6 +500,9 @@
           <Shooting>4</Shooting>
           <Melee>2</Melee>	  			  
         </skillGains> 			
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
 		<spawnCategories>
 			<li>MunoGirl</li>
 		</spawnCategories>
@@ -419,4 +547,320 @@
 		</spawnCategories>
 	</AlienRace.AlienBackstoryDef>
 
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS14</defName>
+		<title>牧场产乳缪诺</title>
+		<titleShort>牧场缪诺</titleShort>
+		<baseDesc>[PAWN_nameDef]在成年后很快就找到了在牧场的工作，[PAWN_pronoun]每天都会食用精心调配的营养餐，每天的菜式都有新花样，除此之外娱乐项目也没有落下，而[PAWN_pronoun]只需要每天定时去汲取缪诺乳即可。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>2</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS15</defName>
+		<title>被辞退的产乳缪诺</title>
+		<titleShort>被辞退的缪诺</titleShort>
+		<baseDesc>[PAWN_nameDef]原本应该在牧场度过一段很漫长的时光，但因为一些未知的原因，[PAWN_possessive]产量逐渐降低，最终被牧场辞退了，[PAWN_pronoun]不得不开始另谋生路。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>-2</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS16</defName>
+		<title>牧场产乳王</title>
+		<titleShort>产乳王</titleShort>
+		<baseDesc>[PAWN_nameDef]天赋异禀，即便是在缪诺中，[PAWN_possessive]产量也惊人的多，在牧场里获得了许多嘉奖，也收到了其他缪诺赞赏的目光。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>4</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS17</defName>
+		<title>牧场经理</title>
+		<titleShort>牧场经理</titleShort>
+		<baseDesc>[PAWN_nameDef]此前是缪诺牧场的运营经理，为牧场的运行操了不少心，而牧场也因为[PAWN_possessive]努力，运营得井井有条。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>4</Social>
+			<Intellectual>3</Intellectual>
+			<Animals>2</Animals>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS18</defName>
+		<title>牧场员工</title>
+		<titleShort>牧场员工</titleShort>
+		<baseDesc>[PAWN_nameDef]曾经是缪诺牧场的员工，负责照顾其他的缪诺，也有许多的杂活，但[PAWN_pronoun]依旧干得很开心，与牧场中的其他缪诺建立了良好关系。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>2</Social>
+			<Animals>2</Animals>
+			<Cooking>2</Cooking>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Caring</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS19</defName>
+		<title>被掳走的牧场缪诺</title>
+		<titleShort>被掳走的缪诺</titleShort>
+		<baseDesc>[PAWN_nameDef]之前在某个世界的牧场里过着无忧无虑的生活，却在某一天被海盗掳走，[PAWN_pronoun]曾试着反抗，但被海盗们强硬地制服了，在海盗团里度过了一段悲惨的时光。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Melee>2</Melee>
+			<Social>-2</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS20</defName>
+		<title>前军人缪诺</title>
+		<titleShort>前军人缪诺</titleShort>
+		<baseDesc>[PAWN_nameDef]在边缘世界打打杀杀了许久后，觉得厌烦了，选择回到家园世界的缪诺牧场，做一名产乳缪诺，准备度过未来的退休生活。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Shooting>6</Shooting>
+			<Melee>2</Melee>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS21</defName>
+		<title>缪诺玩具设计师</title>
+		<titleShort>玩具设计师</titleShort>
+		<baseDesc>[PAWN_nameDef]是一名享誉于缪诺族群中的玩具设计师，拥有[PAWN_possessive]玩具的缪诺都夸赞[PAWN_pronoun]设计出来的玩具雄伟劲大，强而有力。对的，[PAWN_nameDef]设计的玩具不是给小朋友玩的。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Artistic>4</Artistic>
+			<Crafting>4</Crafting>
+			<Social>2</Social>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS22</defName>
+		<title>缪诺医生</title>
+		<titleShort>医生</titleShort>
+		<baseDesc>[PAWN_nameDef]拥有丰富的医学知识和实战经验，平日里就在医院里兢兢业业地为前来看病的缪诺提供治疗服务，[PAWN_possessive]认真和高明的医术让[PAWN_pronoun]享有盛名。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Medicine>8</Medicine>
+			<Intellectual>3</Intellectual>
+			<Social>2</Social>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Caring</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS23</defName>
+		<title>缪诺飞船驾驶员</title>
+		<titleShort>飞船驾驶员</titleShort>
+		<baseDesc>[PAWN_nameDef]是一名颇有经验的飞船驾驶员，[PAWN_pronoun]能够快速地规划安全航线，此前的飞行记录堪称完美。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Intellectual>4</Intellectual>
+			<Shooting>2</Shooting>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS24</defName>
+		<title>缪诺内衣设计师</title>
+		<titleShort>内衣设计师</titleShort>
+		<baseDesc>[PAWN_nameDef]此前是一名专业的内衣设计师，设计的内衣总是很畅销。成功的秘诀之一是每一个设计[PAWN_pronoun]都会自己试用几天。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Artistic>4</Artistic>
+			<Crafting>4</Crafting>
+			<Social>2</Social>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS25</defName>
+		<title>落选的和亲公主</title>
+		<titleShort>落选的和亲公主</titleShort>
+		<baseDesc>成为和亲公主对缪诺来说是一种荣誉，会有不少人竞争，而[PAWN_nameDef]就是一名落选者。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>2</Social>
+		</skillGains>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS26</defName>
+		<title>和亲公主</title>
+		<titleShort>和亲公主</titleShort>
+		<baseDesc>[PAWN_nameDef]是一名和亲公主，前往了边缘世界的一处聚落进行联姻，但后来发生了各种事情，[PAWN_pronoun]不得不离开了。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>5</Social>
+			<Intellectual>2</Intellectual>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS27</defName>
+		<title>退休的突袭队员</title>
+		<titleShort>退休的突袭队员</titleShort>
+		<baseDesc>经过了多年的打打杀杀，[PAWN_nameDef]觉得有点累了，[PAWN_nameDef]退役后来到了边缘世界，经营起了一个农场，打算组成家庭过一个平淡的生活。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Shooting>4</Shooting>
+			<Melee>2</Melee>
+			<Animals>2</Animals>
+			<Plants>2</Plants>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS28</defName>
+		<title>叛逃缪诺的精神领袖</title>
+		<titleShort>精神领袖</titleShort>
+		<baseDesc>[PAWN_nameDef]是一群叛逃缪诺的精神领袖，[PAWN_pronoun]对缪诺社会的主流思想提出了尖锐的批评，[PAWN_pronoun]的身边聚集了相当数量的叛逃缪诺，[PAWN_pronoun]的赏金很高。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Social>6</Social>
+			<Intellectual>4</Intellectual>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS29</defName>
+		<title>基因改造技师</title>
+		<titleShort>改造技师</titleShort>
+		<baseDesc>[PAWN_nameDef]是改造工厂中的一名熟练技师，负责各种改造作业，将一名又一名被绑架者转变为“完美的缪诺”。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Intellectual>5</Intellectual>
+			<Medicine>5</Medicine>
+			<Crafting>4</Crafting>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS30</defName>
+		<title>乳源质研究员</title>
+		<titleShort>乳源质研究员</titleShort>
+		<baseDesc>[PAWN_nameDef]致力于研究乳源质的各种应用，尝试将其更高效地转化为实用物质。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Intellectual>6</Intellectual>
+			<Crafting>3</Crafting>
+			<Medicine>2</Medicine>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="MunoGirlBackStory">
+		<defName>MunoGirl_ABS31</defName>
+		<title>叛逃的缪诺士兵</title>
+		<titleShort>叛逃缪诺士兵</titleShort>
+		<baseDesc>[PAWN_nameDef]曾经是一名经验丰富的士兵，在叛逃缪诺社会后，参加了各种叛逃组织的各种活动，对曾经的同袍毫不留情。</baseDesc>
+		<slot>Adulthood</slot><!-- 成人的背景故事 -->
+		<skillGains>
+			<Shooting>6</Shooting>
+			<Melee>2</Melee>
+		</skillGains>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<spawnCategories>
+			<li>MunoGirl</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
 </Defs>

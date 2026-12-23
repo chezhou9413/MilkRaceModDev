@@ -21,8 +21,7 @@
     </graphicData>
     <costStuffCount>120</costStuffCount>
     <stuffCategories>
-      <li>Fabric</li>
-      <li>Leathery</li>
+      <li>Metallic</li>
     </stuffCategories>
     <statBases>
       <MaxHitPoints>200</MaxHitPoints>
@@ -44,7 +43,7 @@
       <wornGraphicPath>Apparel/MunoBulletproofvest/MunoRace_Apparel_Bulletproofvest</wornGraphicPath>
       <useWornGraphicMask>true</useWornGraphicMask>
       <layers>
-        <li>Shell</li>
+        <li>Middle</li>
       </layers>
       <tags>
         <li>Spacer</li>

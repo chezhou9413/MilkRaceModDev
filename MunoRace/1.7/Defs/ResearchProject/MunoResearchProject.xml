@@ -69,6 +69,9 @@
     <prerequisites>
       <li>Machining</li>
     </prerequisites>
+    <prerequisites>
+      <li>Muno_Machining</li>
+    </prerequisites>    
     <researchViewX>1.00</researchViewX>
     <researchViewY>3.50</researchViewY>
     <generalRules>

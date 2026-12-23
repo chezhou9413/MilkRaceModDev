@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ============================================================
-       缪诺廉价步枪（Gun_MunoCR）
-
-       贴图：Graphic_Random 从 Weapons/MunoCR 目录里随机取一张。
-             注意 Verse.Graphic_Collection.Init 用的是
-             ContentFinder<Texture2D>.GetAllInFolder(texPath)，
-             会把 texPath 目录下的**所有**贴图都收进 subGraphics，
-             所以这四张图必须单独放在一个只含它们的文件夹里，
-             不能直接放在 Weapons/ 根目录（否则会随机到别的枪的图）。
-             具体走哪一张由 subGraphics[thing.thingIDNumber % 4] 决定，
-             即同一把枪的外观固定，不同枪之间随机。
-
-       音效：与 Gun_SR 一致（Muno_Shot_SR + GunTail_Medium）。
-       弹药：Bullet_SR（全威力弹）。
-       ============================================================ -->
-
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>Gun_MunoCR</defName>
     <label>缪诺廉价步枪</label>
