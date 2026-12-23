@@ -179,7 +179,7 @@ namespace MunoRaceLib.MunoComp
                 yield return gizmo;
             }
 
-            if (!GalactogenCapabilityUtility.HasGalactogen(SelfPawn))
+            if (!GalactogenCapabilityUtility.CanCollect(SelfPawn))
             {
                 yield break;
             }

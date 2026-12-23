@@ -1,5 +1,6 @@
 ﻿using MunoRaceLib.MunoComp;
 using MunoRaceLib.MunoDefRef;
+using MunoRaceLib.MunoGenes;
 using MunoRaceLib.Tool;
 using RimWorld;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace MunoRaceLib.MunoJobDriver
         //生成等待表现与最终乳源质扣除、物品产出及心情记忆流程。
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Drafted || !pawn.Spawned || pawn.Downed);
+            this.FailOn(() => pawn.Drafted || !pawn.Spawned || pawn.Downed || !GalactogenCapabilityUtility.CanCollect(pawn));
             this.FailOnDespawnedOrNull(TargetIndex.A);
             Toil waitToil = Toils_General.Wait(DurationTicks);
             waitToil.WithProgressBarToilDelay(TargetIndex.A);

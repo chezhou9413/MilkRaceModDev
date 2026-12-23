@@ -32,7 +32,7 @@ namespace MunoRaceLib.MunoJobGiver
         private static bool CanStartCollection(Pawn pawn, ThingComp_Galactogen galactogen)
         {
             return galactogen != null
-                && GalactogenCapabilityUtility.HasGalactogen(pawn)
+                && GalactogenCapabilityUtility.CanCollect(pawn)
                 && galactogen.autoCollectEnabled
                 && pawn.Faction == Faction.OfPlayer
                 && !pawn.IsPrisoner

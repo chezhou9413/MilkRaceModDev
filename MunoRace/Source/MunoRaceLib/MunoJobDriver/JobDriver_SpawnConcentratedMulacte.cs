@@ -1,5 +1,6 @@
 ﻿using MunoRaceLib.MunoComp;
 using MunoRaceLib.MunoDefRef;
+using MunoRaceLib.MunoGenes;
 using MunoRaceLib.Tool;
 using RimWorld;
 using System.Collections.Generic;
@@ -8,19 +9,21 @@ using Verse.AI;
 
 namespace MunoRaceLib.MunoJobDriver
 {
+    //将角色自身的乳源质手动收集为浓浆。
     public class JobDriver_SpawnConcentratedMulacte : JobDriver
     {
         private const int DurationTicks = 200;
 
+        //原地收集无需预留其他目标。
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
             return true;
         }
 
+        //收集期间持续检查资格，完成后结算产物。
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Drafted || !pawn.Spawned || pawn.Downed);
-            //设置执行位置在原地
+            this.FailOn(() => pawn.Drafted || !pawn.Spawned || pawn.Downed || !GalactogenCapabilityUtility.CanCollect(pawn));
             this.FailOnDespawnedOrNull(TargetIndex.A);
             Toil waitToil = Toils_General.Wait(DurationTicks);
             //显示进度条

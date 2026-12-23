@@ -41,7 +41,7 @@ namespace MunoRaceLib.MunoComp
         //判断人物和装备是否允许自动汲取，用于启动及执行期间的状态检查。
         public static bool CanOperate(Pawn pawn, ThingComp_Galactogen comp)
         {
-            return comp != null && comp.autoCollectEnabled && GalactogenCapabilityUtility.HasGalactogen(pawn) && pawn.Spawned
+            return comp != null && comp.autoCollectEnabled && GalactogenCapabilityUtility.CanCollect(pawn) && pawn.Spawned
                 && pawn.Faction == Faction.OfPlayer && !pawn.IsPrisoner
                 && !pawn.Dead && !pawn.Downed && !pawn.Drafted && !pawn.InMentalState && pawn.Awake()
                 && pawn.GetPosture() == PawnPosture.Standing

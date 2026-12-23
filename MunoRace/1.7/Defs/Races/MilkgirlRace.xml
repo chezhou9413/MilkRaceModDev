@@ -474,29 +474,36 @@
                 </points>
             </litterSizeCurve>
             <lifeStageAges>
+                <!-- 儿童身体贴图的留白较多，按原版各阶段的网格宽度分别匹配头身。 -->
                 <li Class="AlienRace.LifeStageAgeAlien">
                     <def>HumanlikeBaby</def>
                     <minAge>0</minAge>
-                    <customHeadDrawSize>(1.2,1.2)</customHeadDrawSize>
-                    <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
+                    <headOffset>(0.13,-0.02)</headOffset>
+                    <headFemaleOffset>(0.13,-0.02)</headFemaleOffset>
+                    <customDrawSize>(1.2,1.2)</customDrawSize>
+                    <customHeadDrawSize>(0.9,0.9)</customHeadDrawSize>
+                    <customPortraitDrawSize>(1.2,1.2)</customPortraitDrawSize>
+                    <customPortraitHeadDrawSize>(0.9,0.9)</customPortraitHeadDrawSize>
                 </li>
                 <li Class="AlienRace.LifeStageAgeAlien">
                     <def>HumanlikeChild</def>
                     <minAge>4</minAge>
                     <headOffset>(0.085,0.0)</headOffset>
-                    <customDrawSize>(0.9,0.9)</customDrawSize>
-                    <customHeadDrawSize>(1.2,1.2)</customHeadDrawSize>
-                    <customPortraitDrawSize>(0.9,0.9)</customPortraitDrawSize>
-                    <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
+                    <headFemaleOffset>(0.085,0.0)</headFemaleOffset>
+                    <customDrawSize>(1.3,1.3)</customDrawSize>
+                    <customHeadDrawSize>(0.72,0.72)</customHeadDrawSize>
+                    <customPortraitDrawSize>(1.3,1.3)</customPortraitDrawSize>
+                    <customPortraitHeadDrawSize>(0.72,0.72)</customPortraitHeadDrawSize>
                 </li>
                 <li Class="AlienRace.LifeStageAgeAlien" MayRequire="Ludeon.RimWorld.Biotech">
                     <def>HumanlikePreTeenager</def>
                     <minAge>9</minAge>
-                    <headOffset>(0.054,-0.07)</headOffset>
-                    <customDrawSize>(0.9,0.9)</customDrawSize>
-                    <customHeadDrawSize>(1.2,1.2)</customHeadDrawSize>
-                    <customPortraitDrawSize>(0.9,0.9)</customPortraitDrawSize>
-                    <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
+                    <headOffset>(0.054,0.0)</headOffset>
+                    <headFemaleOffset>(0.054,0.0)</headFemaleOffset>
+                    <customDrawSize>(1.55,1.55)</customDrawSize>
+                    <customHeadDrawSize>(0.8,0.8)</customHeadDrawSize>
+                    <customPortraitDrawSize>(1.55,1.55)</customPortraitDrawSize>
+                    <customPortraitHeadDrawSize>(0.8,0.8)</customPortraitHeadDrawSize>
                 </li>
                 <li Class="AlienRace.LifeStageAgeAlien">
                     <def>HumanlikeTeenager</def>

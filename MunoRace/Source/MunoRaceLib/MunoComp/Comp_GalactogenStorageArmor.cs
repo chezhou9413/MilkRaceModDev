@@ -215,7 +215,16 @@ namespace MunoRaceLib.MunoComp
                         flightEffecterDef = DefDatabase<EffecterDef>.GetNamed("JumpFlightEffect", false),
                         flyWithCarriedThing = false
                     };
+#if RW_1_7
+                    //空中绘制使用角色朝向，落地时则会读取飞行物的朝向。
+                    pawn.rotationTracker.FaceCell(target.Cell);
+                    if (JumpUtility.DoJump(pawn, target, null, verbProps) && pawn.ParentHolder is PawnFlyer flyer)
+                    {
+                        flyer.Rotation = pawn.Rotation;
+                    }
+#else
                     JumpUtility.DoJump(pawn, target, null, verbProps);
+#endif
                 },
                 null,
                 delegate (LocalTargetInfo target)

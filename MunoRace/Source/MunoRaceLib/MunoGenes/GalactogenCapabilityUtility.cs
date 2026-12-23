@@ -31,6 +31,16 @@ namespace MunoRaceLib.MunoGenes
                 && pawn.genes.HasActiveGene(MunoGeneDefOf.MunoGene_GalactogenGland);
         }
 
+        //生理年龄满 13 岁才能收集缪诺乳或浓浆，其他乳源质用途不受影响。
+        public static bool CanCollect(Pawn pawn)
+        {
+#if RW_1_7
+            return HasGalactogen(pawn) && pawn.ageTracker.AgeBiologicalYears >= 13;
+#else
+            return HasGalactogen(pawn);
+#endif
+        }
+
         //判断角色是否激活了缪诺体质基因。
         public static bool HasPhysique(Pawn pawn)
         {

@@ -1,3 +1,4 @@
+using MunoRaceLib.Tool;
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
@@ -69,7 +70,7 @@ namespace MunoRaceLib.MunoComp
 
             if (Find.TickManager.TicksGame - spawnedTick >= Props.lifetimeTicks)
             {
-                pawn.Destroy(DestroyMode.Vanish);
+                Vanish(pawn, expired: true);
                 return;
             }
 
@@ -78,6 +79,20 @@ namespace MunoRaceLib.MunoComp
                 nextTargetScanTick = Find.TickManager.TicksGame + 45;
                 TryAttackNearestEnemy(pawn);
             }
+        }
+
+        //控制器和限时状态共用消失逻辑，只有自然到期才在原地留下乳源质。
+        internal static void Vanish(Pawn pawn, bool expired)
+        {
+            if (pawn.Destroyed) return;
+
+#if RW_1_7
+            if (expired && pawn.Spawned && !pawn.Dead)
+            {
+                FilthGalactogenTool.SpawnFilthGalactogen(pawn);
+            }
+#endif
+            pawn.Destroy(DestroyMode.Vanish);
         }
 
         //按距离和射界切换射击与近战，保留玩家指令和正在进行的瞄准。

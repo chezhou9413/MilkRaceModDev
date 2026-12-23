@@ -8,10 +8,10 @@ namespace MunoRaceLib.MunoThoughtWorker
     //根据具备乳源质能力者的储量溢出阶段触发对应涨奶心情状态。
     public class ThoughtWorker_GalactogenOverflow : ThoughtWorker
     {
-        //检查角色是否具备乳源质能力以及当前是否超出安全容量。
+        //未到收集年龄的角色不受乳源质溢出的心情惩罚。
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            if (!GalactogenCapabilityUtility.HasGalactogen(p))
+            if (!GalactogenCapabilityUtility.CanCollect(p))
             {
                 return ThoughtState.Inactive;
             }
