@@ -73,6 +73,27 @@
       </equippedStatOffsets>
     </value>
   </Operation>
+  <!-- 沿用女仆套装的换算比例，重型头盔的利器和钝击防护取配套动力甲的八成。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MunoRace_Apparel_HeavyHelmet"]/statBases</xpath>
+    <value>
+      <statBases>
+        <MaxHitPoints>180</MaxHitPoints>
+        <WorkToMake>26250</WorkToMake>
+        <Flammability>0.4</Flammability>
+        <Insulation_Heat>2</Insulation_Heat>
+        <Insulation_Cold>4</Insulation_Cold>
+        <EquipDelay>6</EquipDelay>
+        <Mass>7.2</Mass>
+        <ArmorRating_Sharp>29.12</ArmorRating_Sharp>
+        <ArmorRating_Blunt>62.4</ArmorRating_Blunt>
+        <ArmorRating_Heat>1</ArmorRating_Heat>
+        <ArmorRating_Electric>0.6</ArmorRating_Electric>
+        <Bulk>7</Bulk>
+        <WornBulk>1.4</WornBulk>
+      </statBases>
+    </value>
+  </Operation>
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="MunoRace_Apparel_LightHelmet"]/statBases</xpath>
     <value>

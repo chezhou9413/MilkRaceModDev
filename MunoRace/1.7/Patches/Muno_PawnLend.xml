@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 缪诺头衔最高资历为 200，达不到借调任务的贵族门槛 250，仍可由聚落领袖发起。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/QuestScriptDef[defName="PawnLend"]/root//li[@Class="QuestNode_GetPawn" and mustHaveRoyalTitleInCurrentFaction="true"]</xpath>
+    <value>
+      <excludeFactionDefs>MunoColony_Faction</excludeFactionDefs>
+    </value>
+  </Operation>
+</Patch>

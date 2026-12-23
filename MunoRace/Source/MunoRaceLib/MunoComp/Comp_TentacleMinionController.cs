@@ -18,7 +18,7 @@ namespace MunoRaceLib.MunoComp
         }
     }
 
-    //控制触手个体的限时崩解与未征召时的自动近战索敌，征召状态下完全服从玩家指令。
+    //控制触手个体的限时崩解与未征召时的自动攻击。
     public class Comp_TentacleMinionController : ThingComp
     {
         private int spawnedTick = -1;
@@ -80,7 +80,7 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-        //在未被征召时向最近的敌对单位发起近战追击，避免覆盖玩家手操指令。
+        //按距离和射界切换射击与近战，保留玩家指令和正在进行的瞄准。
         private void TryAttackNearestEnemy(Pawn pawn)
         {
             if (pawn.Drafted || pawn.Downed || pawn.stances == null || pawn.jobs == null || pawn.mindState == null)
@@ -88,31 +88,41 @@ namespace MunoRaceLib.MunoComp
                 return;
             }
 
-            Pawn enemy = FindNearestHostilePawn(pawn);
-            if (enemy == null)
+#if RW_1_7
+            if (pawn.CurJob?.playerForced == true || pawn.stances.curStance is Stance_Warmup)
+            {
+                return;
+            }
+#endif
+
+            Pawn enemy = FindNearestHostilePawn(pawn, out JobDef attackDef);
+            if (enemy == null || (pawn.CurJobDef == attackDef && pawn.CurJob.targetA.Thing == enemy))
             {
                 return;
             }
 
-            if (pawn.CurJobDef == JobDefOf.AttackMelee && pawn.CurJob != null && pawn.CurJob.targetA.Thing == enemy)
-            {
-                return;
-            }
-
-            Job attackJob = JobMaker.MakeJob(JobDefOf.AttackMelee, enemy);
+            Job attackJob = JobMaker.MakeJob(attackDef, enemy);
             attackJob.expiryInterval = 300;
             attackJob.checkOverrideOnExpire = true;
-            attackJob.canBashDoors = true;
-            attackJob.canBashFences = true;
-            attackJob.locomotionUrgency = LocomotionUrgency.Sprint;
-            attackJob.killIncappedTarget = true;
+            if (attackDef == JobDefOf.AttackStatic)
+            {
+                attackJob.endIfCantShootTargetFromCurPos = true;
+            }
+            else
+            {
+                attackJob.canBashDoors = true;
+                attackJob.canBashFences = true;
+                attackJob.locomotionUrgency = LocomotionUrgency.Sprint;
+                attackJob.killIncappedTarget = true;
+            }
             pawn.mindState.enemyTarget = enemy;
             pawn.jobs.StartJob(attackJob, JobCondition.InterruptForced);
         }
 
-        //在地图内查找索敌半径中最近的可达敌对单位。
-        private Pawn FindNearestHostilePawn(Pawn pawn)
+        //寻找最近的可射击或可追击目标，贴身时用触手镰刃。
+        private Pawn FindNearestHostilePawn(Pawn pawn, out JobDef attackDef)
         {
+            attackDef = JobDefOf.AttackMelee;
             float maxDistSq = Props.enemySearchRadius * Props.enemySearchRadius;
             Pawn bestTarget = null;
             float bestDistSq = float.MaxValue;
@@ -137,11 +147,21 @@ namespace MunoRaceLib.MunoComp
                     continue;
                 }
 
-                if (!pawn.CanReach(candidate, PathEndMode.Touch, Danger.Deadly))
+                JobDef candidateAttack = JobDefOf.AttackMelee;
+#if RW_1_7
+                if (!pawn.Position.AdjacentTo8WayOrInside(candidate.Position)
+                    && pawn.equipment?.PrimaryEq?.PrimaryVerb is { IsMeleeAttack: false } gun
+                    && gun.Available() && gun.CanHitTarget(candidate))
+                {
+                    candidateAttack = JobDefOf.AttackStatic;
+                }
+#endif
+                if (candidateAttack == JobDefOf.AttackMelee && !pawn.CanReach(candidate, PathEndMode.Touch, Danger.Deadly))
                 {
                     continue;
                 }
 
+                attackDef = candidateAttack;
                 bestDistSq = distSq;
                 bestTarget = candidate;
             }

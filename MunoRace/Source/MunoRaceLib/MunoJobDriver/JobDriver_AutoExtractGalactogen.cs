@@ -9,7 +9,7 @@ using Verse.AI;
 
 namespace MunoRaceLib.MunoJobDriver
 {
-    //执行汲取内衬和挤奶器的自动产乳或自动浓浆流程，并把产物安全送入储存罐或背包。
+    //按穿戴者选择的汲取模式产出缪诺乳或乳源质浓浆。
     public class JobDriver_AutoExtractGalactogen : JobDriver
     {
         private const int MilkDurationTicks = 150;
@@ -112,7 +112,7 @@ namespace MunoRaceLib.MunoJobDriver
             Messages.Message(pawn.LabelShort + "自动汲取了 " + count + " 份缪诺乳。", pawn, MessageTypeDefOf.PositiveEvent);
         }
 
-        //把自动产出的浓浆先装入共享储存罐，溢出部分完整加入背包，全部成功后再扣除乳源质。
+        //浓浆优先补充狂乱触手甲，余量依次送入储存罐和背包。
         private void CompleteSlurryExtraction(ThingComp_Galactogen galactogen, int count)
         {
             if (count <= 0)
@@ -120,10 +120,21 @@ namespace MunoRaceLib.MunoJobDriver
                 return;
             }
 
-            int stored = GalactogenStorageUtility.AddToSharedReserve(pawn, count);
-            int overflow = count - stored;
+            int remaining = count;
+#if RW_1_7
+            Comp_GalactogenStorageArmor armor = pawn.apparel.WornApparel
+                .Find(item => item.def == MunoDefDataRef.MunoRace_Apparel_Tentaclefrenzyarmor)
+                ?.GetComp<Comp_GalactogenStorageArmor>();
+            if (armor != null)
+                remaining -= armor.AddSlot(count);
+#endif
+            int stored = remaining > 0 ? GalactogenStorageUtility.AddToSharedReserve(pawn, remaining) : 0;
+            int overflow = remaining - stored;
             if (overflow > 0 && !TryAddStacksToInventory(MunoDefDataRef.MunoRace_ConcentratedMulacte, overflow))
             {
+#if RW_1_7
+                armor?.RemoveSlots(count - remaining);
+#endif
                 GalactogenStorageUtility.RemoveFromSharedReserve(pawn, stored);
                 Messages.Message(pawn.LabelShort + "的背包无法接收乳源质浓浆，自动汲取已取消。", pawn, MessageTypeDefOf.RejectInput);
                 return;
@@ -152,15 +163,24 @@ namespace MunoRaceLib.MunoJobDriver
             while (remainingInventory > 0)
             {
                 Thing thing = ThingMaker.MakeThing(thingDef);
-                thing.stackCount = Mathf.Min(remainingInventory, thingDef.stackLimit);
+                int stackSize = Mathf.Min(remainingInventory, thingDef.stackLimit);
+                thing.stackCount = stackSize;
                 if (!pawn.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
                 {
                     toDrop += thing.stackCount;
+#if RW_1_7
+                    toDrop += remainingInventory - stackSize;
+#endif
                     thing.Destroy();
                     break;
                 }
 
+#if RW_1_7
+                //合堆会减少原物品的数量，按合堆前的整批数量结算。
+                remainingInventory -= stackSize;
+#else
                 remainingInventory -= thing.stackCount;
+#endif
             }
 
             if (toDrop > 0 && pawn.Map != null)
@@ -169,9 +189,14 @@ namespace MunoRaceLib.MunoJobDriver
                 while (remainingDrop > 0)
                 {
                     Thing thing = ThingMaker.MakeThing(thingDef);
-                    thing.stackCount = Mathf.Min(remainingDrop, thingDef.stackLimit);
+                    int stackSize = Mathf.Min(remainingDrop, thingDef.stackLimit);
+                    thing.stackCount = stackSize;
                     GenPlace.TryPlaceThing(thing, pawn.Position, pawn.Map, ThingPlaceMode.Near);
+#if RW_1_7
+                    remainingDrop -= stackSize;
+#else
                     remainingDrop -= thing.stackCount;
+#endif
                 }
             }
 

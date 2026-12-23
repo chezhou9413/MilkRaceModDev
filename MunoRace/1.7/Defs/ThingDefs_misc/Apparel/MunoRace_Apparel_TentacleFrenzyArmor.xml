@@ -9,7 +9,7 @@
   	<defName>MunoRace_Apparel_Tentaclefrenzyarmor</defName>
     <label>狂乱触手甲</label>
 
-    <description>触手甲等活体材料被意外刺激进而狂乱的产物，活性材料会逐渐控制穿戴者的身体、思维，若没有及时脱下，穿戴者就会逐渐失去心智。\n\n穿戴后可自动汲取缪诺乳或乳源质浓浆，并可设定汲取阈值和单次汲取量。</description>
+    <description>触手甲等活体材料被意外刺激进而狂乱的产物，活性材料会逐渐控制穿戴者的身体、思维，若没有及时脱下，穿戴者就会逐渐失去心智。\n\n本体自带汲取功能，无需另穿汲取内衬。可切换缪诺乳或乳源质浓浆模式，并设置汲取阈值和单次汲取量。自动汲取的浓浆会先补满甲内的 1 格浓浆槽，余量依次存入储存罐和背包。</description>
 	<possessionCount>0</possessionCount>
     <tickerType>Normal</tickerType>
 	<graphicData>

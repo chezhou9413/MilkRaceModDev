@@ -28,14 +28,16 @@
       <li>Shooting</li>
     </requiredWorkTags>
     <forceNormalGearQuality>false</forceNormalGearQuality>
-    <itemQuality>Good</itemQuality>
+    <itemQuality>Excellent</itemQuality>
     <minApparelQuality>Good</minApparelQuality>
-    <gearHealthRange>0.9~1</gearHealthRange>
-    <apparelMoney>1500~1900</apparelMoney>
+    <maxApparelQuality>Excellent</maxApparelQuality>
+    <gearHealthRange>0.95~1</gearHealthRange>
+    <apparelMoney>2700~3000</apparelMoney>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <apparelRequired>
-      <li>MunoRace_Apparel_MaidArmours</li>
-      <li>MunoRace_Apparel_Maidhelmet</li>
+      <li>MunoRace_Apparel_Battlelining</li>
+      <li>MunoRace_Apparel_Tentaclearmor</li>
+      <li>MunoRace_Apparel_LightHelmet</li>
     </apparelRequired>
     <apparelTags Inherit="False">
       <li>MunoApparelBattleUnderwear</li>
@@ -43,7 +45,7 @@
     <weaponTags Inherit="False">
       <li>MunoGunAssault</li>
     </weaponTags>
-    <weaponMoney>1600~2500</weaponMoney>
+    <weaponMoney>2500</weaponMoney>
   </PawnKindDef>
 
   <PawnKindDef ParentName="MunoRace_AssaultGuardBase">
@@ -51,14 +53,16 @@
     <label>缪诺重装守卫</label>
     <labelPlural>缪诺重装守卫</labelPlural>
     <combatPower>120</combatPower>
-    <apparelMoney>2300~2700</apparelMoney>
+    <minApparelQuality>Excellent</minApparelQuality>
+    <apparelMoney>3200~3500</apparelMoney>
     <apparelRequired Inherit="False">
+      <li>MunoRace_Apparel_Battlelining</li>
       <li>MunoRace_Apparel_Heavyarmor</li>
-      <li>MunoRace_Apparel_LightHelmet</li>
+      <li>MunoRace_Apparel_HeavyHelmet</li>
     </apparelRequired>
     <weaponTags Inherit="False">
       <li>MunoGunAdvanced</li>
     </weaponTags>
-    <weaponMoney>2600~4000</weaponMoney>
+    <weaponMoney>4000</weaponMoney>
   </PawnKindDef>
 </Defs>

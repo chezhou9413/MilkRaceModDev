@@ -64,8 +64,9 @@
 		<allowInMechClusters>false</allowInMechClusters>
 		<canStrip>false</canStrip>
 		<forceNoDeathNotification>true</forceNoDeathNotification>
-		<weaponMoney>0~0</weaponMoney>
-		<weaponTags />
+		<weaponTags>
+			<li>MunoTentacleGun</li>
+		</weaponTags>
 		<lifeStages>
 			<li>
 				<bodyGraphicData>

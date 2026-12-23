@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 婴儿到大龄儿童共用儿童贴图，进入少年阶段后沿用种族默认外观。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="MunoRace"]/alienRace/graphicPaths/body</xpath>
+    <value>
+      <extendedGraphics>
+        <Age For="HumanlikeBaby">AlienRace/MunoRace/body/Naked_Children</Age>
+        <Age For="HumanlikeChild">AlienRace/MunoRace/body/Naked_Children</Age>
+        <Age For="HumanlikePreTeenager" MayRequire="Ludeon.RimWorld.Biotech">AlienRace/MunoRace/body/Naked_Children</Age>
+      </extendedGraphics>
+    </value>
+  </Operation>
+
+  <!-- 实际头部和牛角由 HAR 附加部件绘制，发型继续使用原有图层。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="MunoRace"]/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name="MunoRace_head"]</xpath>
+    <value>
+      <extendedGraphics>
+        <Age For="HumanlikeBaby">AlienRace/MunoRace/head/hed_Children</Age>
+        <Age For="HumanlikeChild">AlienRace/MunoRace/head/hed_Children</Age>
+        <Age For="HumanlikePreTeenager" MayRequire="Ludeon.RimWorld.Biotech">AlienRace/MunoRace/head/hed_Children</Age>
+      </extendedGraphics>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="MunoRace"]/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name="MunoRace_horn"]</xpath>
+    <value>
+      <extendedGraphics>
+        <Age For="HumanlikeBaby">AlienRace/MunoRace/horn/Horn_Children</Age>
+        <Age For="HumanlikeChild">AlienRace/MunoRace/horn/Horn_Children</Age>
+        <Age For="HumanlikePreTeenager" MayRequire="Ludeon.RimWorld.Biotech">AlienRace/MunoRace/horn/Horn_Children</Age>
+      </extendedGraphics>
+    </value>
+  </Operation>
+
+  <!-- 头像沿用各阶段在地图上的头身比例。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="MunoRace"]/race/lifeStageAges/li[def="HumanlikeBaby" or def="HumanlikeChild" or def="HumanlikePreTeenager"]</xpath>
+    <value>
+      <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="MunoRace"]/race/lifeStageAges/li[def="HumanlikeChild" or def="HumanlikePreTeenager"]</xpath>
+    <value>
+      <customPortraitDrawSize>(0.9,0.9)</customPortraitDrawSize>
+    </value>
+  </Operation>
+</Patch>
