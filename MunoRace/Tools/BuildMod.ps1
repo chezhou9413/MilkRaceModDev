@@ -1,9 +1,8 @@
 param([ValidateSet('Debug','Release')][string]$Configuration = 'Release')
 
-#同步 1.7 内容并编译，不启动 Unity 或游戏。
+#直接编译 1.7 的特效和程序集，保留本版本的定义与资源。
 $ErrorActionPreference = 'Stop'
 $modRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-& (Join-Path $PSScriptRoot 'Prepare-1.7.ps1')
 if (!(Test-Path -LiteralPath (Join-Path $modRoot '1.7\Data\RimUnity\catalog.json'))) {
     throw '缺少标准资源，请先运行 Tools\Build\Export-RimUnity.ps1。'
 }

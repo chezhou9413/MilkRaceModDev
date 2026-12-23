@@ -47,6 +47,13 @@
         <muzzleFlashScale>10</muzzleFlashScale>
       </li>
     </verbs>
+    <comps>
+      <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+        <supportedCategories>
+          <li>Ballistic</li>
+        </supportedCategories>
+      </li>
+    </comps>
     <weaponTags Inherit="false">
       <li>MunoGunBasic</li>
     </weaponTags>

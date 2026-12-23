@@ -41,14 +41,8 @@
 
 ## 配置和编译
 
-`1.6/Defs/QuestScriptDefs/Muno_MilitaryQuests.xml` 保存任务权重、邀请有效期及 `MunoQuestConfig`：抓捕人数 `captureCount`、期限、情报概率 `intelligenceChance`、情报奖励预算 `intelligenceRewardValue`、保护任务好感 `goodwillReward`、接收延迟、穿梭机停留期限、物资预算、威胁倍率、队员技能范围和伤势范围。哨站威胁倍率默认 0.7，追兵默认 1，基础点数取当前殖民地原版威胁点数。
+`1.7/Defs/QuestScriptDefs/Muno_MilitaryQuests.xml` 保存任务权重、邀请有效期及 `MunoQuestConfig`。可配置抓捕人数 `captureCount`、期限、情报概率 `intelligenceChance`、情报奖励预算 `intelligenceRewardValue`、保护任务好感 `goodwillReward`、接收延迟、穿梭机停留期限、物资预算、威胁倍率、队员技能范围和伤势范围。哨站威胁倍率默认 0.7，追兵默认 1，基础点数取当前殖民地原版威胁点数。
 
-`Muno_MilitarySupport.xml` 定义据点守军登记部件、奖励选择信件与继承守卫装备的专用突袭队员类型。`1.6/Defs/ThingDefs_Items/Muno_OutpostIntelligence.xml` 定义情报道具，并配置据点期限 `siteDays`、威胁倍率和生成距离。源码位于 `Source/MunoRaceLib/MunoQuests`，按通用流程、哨站抓捕、情报、保护、奖励和调试划分目录。
+`Muno_MilitarySupport.xml` 定义据点守军登记部件、奖励选择信件与继承守卫装备的专用突袭队员类型。`1.7/Defs/ThingDefs_Items/Muno_OutpostIntelligence.xml` 定义情报道具，并配置据点期限 `siteDays`、威胁倍率和生成距离。源码位于 `Source/MunoRaceLib/MunoQuests`，按通用流程、哨站抓捕、情报、保护、奖励和调试划分目录。
 
-编译命令：
-
-```powershell
-& 'E:\VS\MSBuild\Current\Bin\MSBuild.exe' 'E:\RimModDev\MunoRace\MunoRace\MunoRace\Source\MunoRaceLib\MunoRaceLib.csproj' /p:Configuration=Debug /p:Platform=AnyCPU /verbosity:minimal /nologo
-```
-
-输出到模组的 `1.6/Assemblies/MunoRaceLib.dll`。开发验证仅检查源码、XML 和编译，不启动游戏；运行时任务流程由玩家使用上述 Debug 入口检查。
+在模组根目录运行 `pwsh -File Tools/BuildMod.ps1 -Configuration Debug`，程序集输出到 `1.7/Assemblies/MunoRaceLib.dll`。

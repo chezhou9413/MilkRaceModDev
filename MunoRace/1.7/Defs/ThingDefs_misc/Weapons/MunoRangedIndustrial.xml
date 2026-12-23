@@ -56,9 +56,15 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunMiddle</li>
+			<li>MunoGunAssault</li>
 			<!-- <li>Gun_MunoLMG</li> 依据pawnkind需求调整 -->
 		</weaponTags>
 		<tools>
@@ -144,6 +150,11 @@
         </li>
     </verbs>
     <comps>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+                <li>Ballistic</li>
+            </supportedCategories>
+        </li>
     </comps>
     <weaponTags Inherit="false">
         <li>MunoGunBasic</li>
@@ -233,6 +244,11 @@
         </li>
     </verbs>
     <comps>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+                <li>Ballistic</li>
+            </supportedCategories>
+        </li>
     </comps>
     <weaponTags Inherit="false">
         <li>MunoGunBasic</li>
@@ -322,9 +338,15 @@
         </li>
     </verbs>
     <comps>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+                <li>Ballistic</li>
+            </supportedCategories>
+        </li>
     </comps>
     <weaponTags Inherit="false">
         <li>MunoGunAdvanced</li>
+        <li>MunoGunAssault</li>
     </weaponTags>
     <tools>
         <li>
@@ -417,9 +439,16 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Electromagnetic</li>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunMiddle</li>
+			<li>MunoGunAssault</li>
 			<!-- <li>Muno_AR</li> 依据pawnkind需求调整 -->
 		</weaponTags>
 		<tools>
@@ -542,9 +571,15 @@
 				<ammoCapacity>5</ammoCapacity>
 				<steelPerGrenade>1</steelPerGrenade>
 			</li>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunMiddle</li>
+			<li>MunoGunAssault</li>
 			<!-- <li>Muno_AR</li> 依据pawnkind需求调整 -->
 		</weaponTags>
 		<tools>
@@ -655,6 +690,11 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunMiddle</li>
@@ -750,6 +790,12 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Electromagnetic</li>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunMiddle</li>
@@ -845,6 +891,12 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Electromagnetic</li>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunMiddle</li>
@@ -941,6 +993,11 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunAdvanced</li>
@@ -1039,6 +1096,11 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunAdvanced</li>
@@ -1131,6 +1193,12 @@
         </li>
     </verbs>
     <comps>
+        <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+            <supportedCategories>
+                <li>Electromagnetic</li>
+                <li>Ballistic</li>
+            </supportedCategories>
+        </li>
     </comps>
     <weaponTags Inherit="false">
         <li>MunoGunAdvanced</li>
@@ -1230,6 +1298,11 @@
 			<li Class="MunoRaceLib.MunoComp.CompProperties_GalactogenStorageWeapon">
 				<slotCapacity>3</slotCapacity>
 				<autoDrawFromWearer>true</autoDrawFromWearer>
+			</li>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
 			</li>
 		</comps>		
 		<weaponTags Inherit="false">
@@ -1353,6 +1426,11 @@
 			</li>	
 		</verbs>
 		<comps>
+			<li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+				<supportedCategories>
+					<li>Ballistic</li>
+				</supportedCategories>
+			</li>
 		</comps>		
 		<weaponTags Inherit="false">
 			<li>MunoGunAdvanced</li>
@@ -1445,6 +1523,7 @@
     <weaponTags>
       <li>MunoGunMiddle</li>
       <li>WeaponBeamRepeater</li>
+      <li>MunoGunAssault</li>
     </weaponTags>
     <equippedStatOffsets>
     </equippedStatOffsets>
@@ -1519,6 +1598,11 @@
         <showGelShot>false</showGelShot>
         <slotLabel>激光增幅浓浆槽</slotLabel>
         <autoDrawFromWearer>true</autoDrawFromWearer>
+      </li>
+      <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+        <supportedCategories>
+          <li>Laser</li>
+        </supportedCategories>
       </li>
     </comps>
     <tools>
@@ -1681,6 +1765,11 @@
         <slotLabel>激光增幅浓浆槽</slotLabel>
         <autoDrawFromWearer>true</autoDrawFromWearer>
       </li>
+      <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+        <supportedCategories>
+          <li>Laser</li>
+        </supportedCategories>
+      </li>
     </comps>
     <tools>
       <li>
@@ -1764,6 +1853,13 @@
       <displayPriority>220</displayPriority>
     </recipeMaker>
     <techLevel>Spacer</techLevel>
+    <comps>
+      <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+        <supportedCategories>
+          <li>Laser</li>
+        </supportedCategories>
+      </li>
+    </comps>
     <weaponTags>
       <li>MunoGunMiddle</li>
       <li>WeaponBeamRepeater</li>
@@ -1910,6 +2006,11 @@
         <showGelShot>false</showGelShot>
         <slotLabel>辐射浓浆槽</slotLabel>
         <autoDrawFromWearer>true</autoDrawFromWearer>
+      </li>
+      <li Class="MunoRaceLib.MunoComp.CompProperties_MunoWeaponModule">
+        <supportedCategories>
+          <li>Laser</li>
+        </supportedCategories>
       </li>
     </comps>
     <tools>

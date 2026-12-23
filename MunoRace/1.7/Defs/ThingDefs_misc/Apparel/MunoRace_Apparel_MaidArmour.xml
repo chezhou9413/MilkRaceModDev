@@ -26,6 +26,7 @@
 		<costList>			<!--固定制作材料-->
 			<ComponentSpacer>1</ComponentSpacer>
 			<Plasteel>100</Plasteel>
+			<MunoRace_BiologicalMaterials>30</MunoRace_BiologicalMaterials>
 		</costList>
 		<statBases>			<!--工作量 防护 保温等-->
 			<MaxHitPoints>150</MaxHitPoints>
@@ -87,4 +88,3 @@
 	</ThingDef>
 
 </Defs>
-    

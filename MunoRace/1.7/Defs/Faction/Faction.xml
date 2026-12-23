@@ -14,6 +14,9 @@
 		<canSiege>true</canSiege>
 		<canStageAttacks>true</canStageAttacks>
 		<leaderTitle>prime councilor</leaderTitle>
+		<fixedLeaderKinds>
+			<li>MunoRace_Manager</li>
+		</fixedLeaderKinds>
 		<factionIconPath>UI/MunoLogo</factionIconPath>
 		<techLevel>Industrial</techLevel>
 		<xenotypeSet MayRequire="Ludeon.RimWorld.Biotech">
@@ -75,9 +78,8 @@
 			<li>
 				<kindDef>Combat</kindDef>
 				<options>
-					<MunoRace_Villager>5</MunoRace_Villager>
-					<MunoRace_Guard>10</MunoRace_Guard>
-					<MunoRace_Manager>10</MunoRace_Manager>
+					<MunoRace_AssaultGuard>3</MunoRace_AssaultGuard>
+					<MunoRace_HeavyGuard>1</MunoRace_HeavyGuard>
 				</options>
 			</li>
 			<li>

@@ -27,6 +27,7 @@
       <ComponentSpacer>4</ComponentSpacer>
       <Plasteel>100</Plasteel>
       <Uranium>20</Uranium>
+      <MunoRace_BiologicalMaterials>60</MunoRace_BiologicalMaterials>
    	</costList>
 	<statBases>  <!--工作量 防护 保温等-->   
 	<MaxHitPoints>150</MaxHitPoints>

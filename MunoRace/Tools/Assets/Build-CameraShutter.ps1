@@ -35,6 +35,6 @@ function Write-CameraShutter {
     finally { $writer.Dispose() }
 }
 
-$soundDirectory = Join-Path $ModRoot 'Sounds\Camera'
+$soundDirectory = Join-Path $ModRoot '1.7\Sounds\Camera'
 [System.IO.Directory]::CreateDirectory($soundDirectory) | Out-Null
 Write-CameraShutter -Destination (Join-Path $soundDirectory 'MunoCameraShutter.wav')

@@ -59,6 +59,7 @@
 	  <li>Outlander</li>
 	  <li>Spacer</li>
 	   <li>MunoApparelBasic</li>
+	   <li>MunoApparelDaily</li>
 	</tags>
 	</apparel>  <!--不用颜色配置-->
 
@@ -83,4 +84,3 @@
 	</ThingDef>
     
 </Defs>
-    

@@ -12,6 +12,10 @@
         <alienRace>
             <raceRestriction>
                 <onlyUseRaceRestrictedApparel>true</onlyUseRaceRestrictedApparel>
+                <whiteApparelList>
+                    <li>Muno_StoryCamera</li>
+                    <li>MunoRace_Apparel_FirefoamPack</li>
+                </whiteApparelList>
                 <whiteXenotypeList MayRequire="Ludeon.RimWorld.Biotech">
                     <li>Muno_Xenotype</li>
                 </whiteXenotypeList>
@@ -108,9 +112,52 @@
                         </li>
                         <li>
                             <name>hair</name>
-                            <first Class="ColorGenerator_Single">
-                                <color>RGB(255,255,255)</color>
-                            </first>
+                            <!-- 深灰占 80%，其余 27 种发色均分 20%。 -->
+                            <entries>
+                                <li>
+                                    <weight>80</weight>
+                                    <first Class="ColorGenerator_Single">
+                                        <color>(0.2,0.2,0.2)</color>
+                                    </first>
+                                </li>
+                                <li>
+                                    <weight>20</weight>
+                                    <first Class="ColorGenerator_Options">
+                                        <options>
+                                            <!-- 浅灰、红棕和金色 -->
+                                            <li><only>(245,245,245)</only></li>
+                                            <li><only>(191,86,86)</only></li>
+                                            <li><only>(201,112,112)</only></li>
+                                            <li><only>(255,115,115)</only></li>
+                                            <li><only>(138,51,36)</only></li>
+                                            <li><only>(132,84,72)</only></li>
+                                            <li><only>(126,104,94)</only></li>
+                                            <li><only>(0.31,0.28,0.26)</only></li>
+                                            <li><only>(108,78,55)</only></li>
+                                            <li><only>(167,96,39)</only></li>
+                                            <li><only>(0.3,0.2,0.1)</only></li>
+                                            <li><only>(193,146,85)</only></li>
+                                            <li><only>(237,202,156)</only></li>
+                                            <li><only>(148,115,67)</only></li>
+                                            <li><only>(255,199,115)</only></li>
+                                            <li><only>(191,137,33)</only></li>
+                                            <!-- 青绿色 -->
+                                            <li><only>(38,90,64)</only></li>
+                                            <li><only>(78,131,105)</only></li>
+                                            <li><only>(50,118,119)</only></li>
+                                            <li><only>(67,148,148)</only></li>
+                                            <li><only>(86,191,191)</only></li>
+                                            <!-- 蓝色 -->
+                                            <li><only>(126,164,204)</only></li>
+                                            <li><only>(38,59,90)</only></li>
+                                            <li><only>(67,81,101)</only></li>
+                                            <li><only>(24,65,121)</only></li>
+                                            <li><only>(78,100,131)</only></li>
+                                            <li><only>(95,133,191)</only></li>
+                                        </options>
+                                    </first>
+                                </li>
+                            </entries>
                         </li>
                         <li>
                             <name>face</name>
@@ -130,6 +177,11 @@
                             <name>MunoRace_head</name>
                             <userCustomizable>false</userCustomizable>
                             <path>AlienRace/MunoRace/head/head</path>
+                            <extendedGraphics>
+                                <Age For="HumanlikeBaby">AlienRace/MunoRace/head/hed_Children</Age>
+                                <Age For="HumanlikeChild">AlienRace/MunoRace/head/hed_Children</Age>
+                                <Age For="HumanlikePreTeenager" MayRequire="Ludeon.RimWorld.Biotech">AlienRace/MunoRace/head/hed_Children</Age>
+                            </extendedGraphics>
                             <colorChannel>skin</colorChannel>
                             <inFrontOfBody>true</inFrontOfBody>
                             <layerInvert>false</layerInvert>
@@ -255,6 +307,11 @@
                             <name>MunoRace_horn</name>
                             <userCustomizable>false</userCustomizable>
                             <path>AlienRace/MunoRace/horn/Horn</path>
+                            <extendedGraphics>
+                                <Age For="HumanlikeBaby">AlienRace/MunoRace/horn/Horn_Children</Age>
+                                <Age For="HumanlikeChild">AlienRace/MunoRace/horn/Horn_Children</Age>
+                                <Age For="HumanlikePreTeenager" MayRequire="Ludeon.RimWorld.Biotech">AlienRace/MunoRace/horn/Horn_Children</Age>
+                            </extendedGraphics>
                             <colorChannel>skin</colorChannel>
                             <inFrontOfBody>true</inFrontOfBody>
                             <layerInvert>false</layerInvert>
@@ -302,6 +359,11 @@
                 </head>
                 <body>
                     <path>AlienRace/MunoRace/body/Naked</path>
+                    <extendedGraphics>
+                        <Age For="HumanlikeBaby">AlienRace/MunoRace/body/Naked_Children</Age>
+                        <Age For="HumanlikeChild">AlienRace/MunoRace/body/Naked_Children</Age>
+                        <Age For="HumanlikePreTeenager" MayRequire="Ludeon.RimWorld.Biotech">AlienRace/MunoRace/body/Naked_Children</Age>
+                    </extendedGraphics>
                 </body>
             </graphicPaths>
             <thoughtSettings></thoughtSettings>
@@ -416,6 +478,7 @@
                     <def>HumanlikeBaby</def>
                     <minAge>0</minAge>
                     <customHeadDrawSize>(1.2,1.2)</customHeadDrawSize>
+                    <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
                 </li>
                 <li Class="AlienRace.LifeStageAgeAlien">
                     <def>HumanlikeChild</def>
@@ -423,6 +486,8 @@
                     <headOffset>(0.085,0.0)</headOffset>
                     <customDrawSize>(0.9,0.9)</customDrawSize>
                     <customHeadDrawSize>(1.2,1.2)</customHeadDrawSize>
+                    <customPortraitDrawSize>(0.9,0.9)</customPortraitDrawSize>
+                    <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
                 </li>
                 <li Class="AlienRace.LifeStageAgeAlien" MayRequire="Ludeon.RimWorld.Biotech">
                     <def>HumanlikePreTeenager</def>
@@ -430,6 +495,8 @@
                     <headOffset>(0.054,-0.07)</headOffset>
                     <customDrawSize>(0.9,0.9)</customDrawSize>
                     <customHeadDrawSize>(1.2,1.2)</customHeadDrawSize>
+                    <customPortraitDrawSize>(0.9,0.9)</customPortraitDrawSize>
+                    <customPortraitHeadDrawSize>(1.2,1.2)</customPortraitHeadDrawSize>
                 </li>
                 <li Class="AlienRace.LifeStageAgeAlien">
                     <def>HumanlikeTeenager</def>
