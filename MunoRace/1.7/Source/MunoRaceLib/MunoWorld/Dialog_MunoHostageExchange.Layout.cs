@@ -9,6 +9,7 @@ namespace MunoRaceLib.MunoWorld;
 //通讯台和远行队共用军事管理员的人员选择与奖励设置页。
 public partial class Dialog_MunoHostageExchange
 {
+    private static readonly Texture2D Checkmark = ContentFinder<Texture2D>.Get("UI/MunoCommCheckmark");
     private readonly MunoCommFrame frame = new();
     private readonly MunoCommChoices<MunoCommMainMenuAction> menu = new();
 
@@ -212,12 +213,7 @@ public partial class Dialog_MunoHostageExchange
         {
             Rect box = new(inner.x + 2f, inner.center.y - 9f, 18f, 18f);
             MunoCommUIStyle.DrawBorder(box, ink, 2);
-            if (selected)
-            {
-                Vector2 joint = new(box.x + 8f, box.y + 13f);
-                Widgets.DrawLine(new Vector2(box.x + 4f, box.y + 9f), joint, ink, 2f);
-                Widgets.DrawLine(joint, new Vector2(box.x + 14f, box.y + 5f), ink, 2f);
-            }
+            if (selected) GUI.DrawTexture(box, Checkmark);
             inner.xMin += 30f;
             if (Widgets.ButtonInvisible(row)) draft.SetSelected(pawn, !selected);
         }
