@@ -8,8 +8,9 @@ namespace MunoRaceLib.MunoWorld
 {
     //负责管理缪诺人口交换通讯窗口的页面、上下文和提交动作。
     [StaticConstructorOnStartup]
-    public class Dialog_MunoHostageExchange : MunoWindowBase
+    public partial class Dialog_MunoHostageExchange : MunoWindowBase
     {
+#if !RW_1_7
         private const float ManagerColumnWidth = 280f;
         private const float ManagerColumnGap = 14f;
         private const float ManagerPortraitScale = 1.033f;
@@ -17,6 +18,8 @@ namespace MunoRaceLib.MunoWorld
         private const float ManagerPortraitVerticalFactor = 0.4f;
         private static readonly Texture2D MunoLogo = ContentFinder<Texture2D>.Get("UI/MunoLogo", true);
         private static readonly Texture2D ManagerPortrait = ContentFinder<Texture2D>.Get(MunoCommServiceMenu.MilitaryPortraitPath, true);
+        private float pageOpenTime;
+#endif
 
         private readonly Pawn negotiator;
         private readonly Map map;
@@ -28,7 +31,6 @@ namespace MunoRaceLib.MunoWorld
         private Vector2 targetScrollPosition;
         private Vector2 rewardScrollPosition;
         private Vector2 previewScrollPosition;
-        private float pageOpenTime;
         private MunoTypewriterTextState typewriter = new MunoTypewriterTextState();
 
         //表示通讯窗口当前显示的交换页面。
@@ -44,7 +46,11 @@ namespace MunoRaceLib.MunoWorld
         {
             this.negotiator = negotiator;
             map = negotiator?.Map;
+#if RW_1_7
+            doWindowBackground = false;
+#else
             pageOpenTime = Time.realtimeSinceStartup;
+#endif
             typewriter.SetText(MunoCommDialogueUtility.RandomGreeting());
         }
 
@@ -65,12 +71,18 @@ namespace MunoRaceLib.MunoWorld
             caravanMode = true;
             List<Pawn> pawns = caravan?.PawnsListForReading;
             negotiator = pawns != null && pawns.Count > 0 ? pawns[0] : null;
+#if RW_1_7
+            doWindowBackground = false;
+#else
             pageOpenTime = Time.realtimeSinceStartup;
+#endif
             SetPage(CommPage.Targets);
         }
 
+#if !RW_1_7
         //返回缪诺人口交换通讯窗口的固定初始尺寸。
         public override Vector2 InitialSize => new Vector2(1024f, 680f);
+#endif
 
         //在窗口通过外部关闭方式结束时清理尚未提交的物资预览。
         public override void PreClose()
@@ -79,6 +91,7 @@ namespace MunoRaceLib.MunoWorld
             base.PreClose();
         }
 
+#if !RW_1_7
         //绘制首页或批量交换页面，并处理窗口关闭时的预览清理。
         public override void DoWindowContents(Rect inRect)
         {
@@ -298,6 +311,8 @@ namespace MunoRaceLib.MunoWorld
             }
         }
 
+#endif
+
         //返回当前上下文内的可交换候选列表。
         private List<Pawn> GetCandidates()
         {
@@ -378,6 +393,7 @@ namespace MunoRaceLib.MunoWorld
             return "进行中：已装载 " + session.LoadedTargetCount + " / " + session.TargetCount + " 名目标。";
         }
 
+#if !RW_1_7
         //关闭窗口前销毁尚未交给交换会话的物资预览。
         private void CloseWithDraftCleanup()
         {
@@ -385,11 +401,15 @@ namespace MunoRaceLib.MunoWorld
             Close();
         }
 
-        //切换页面并重置页面进入动画时间。
+#endif
+
+        //切换人员选择和奖励设置页面。
         private void SetPage(CommPage page)
         {
             currentPage = page;
+#if !RW_1_7
             pageOpenTime = Time.realtimeSinceStartup;
+#endif
         }
     }
 }

@@ -70,20 +70,21 @@ internal sealed class MunoCommFrame
         return Widgets.ButtonInvisible(rect);
     }
 
-    //可用选项悬停时显示白底和加粗黑字。
-    internal static bool Button(Rect rect, string text, bool active = true, bool centered = false)
+    //悬停或已选的文字选项使用白底和加粗黑字。
+    internal static bool Button(Rect rect, string text, bool active = true, bool centered = false,
+        GameFont font = GameFont.Medium, bool selected = false)
     {
-        bool hovered = active && Mouse.IsOver(rect);
-        if (hovered) Widgets.DrawBoxSolid(rect, Color.white);
-        Color color = !active ? Disabled : hovered ? Color.black : Color.white;
+        bool highlighted = active && (selected || Mouse.IsOver(rect));
+        if (highlighted) Widgets.DrawBoxSolid(rect, Color.white);
+        Color color = !active ? Disabled : highlighted ? Color.black : Color.white;
         Label(rect.ContractedBy(10f, 0f), text, centered ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft,
-            color, bold: hovered);
+            color, font, bold: highlighted);
         return active && Widgets.ButtonInvisible(rect);
     }
 
     //绘制文字后恢复原来的字体、对齐方式和颜色。
     internal static void Label(Rect rect, string text, TextAnchor anchor, Color color,
-        GameFont font = GameFont.Medium, bool bold = false)
+        GameFont font = GameFont.Medium, bool bold = false, bool singleLine = false)
     {
         GameFont oldFont = Text.Font;
         TextAnchor oldAnchor = Text.Anchor;
@@ -96,8 +97,13 @@ internal sealed class MunoCommFrame
         {
             if (bold) style.fontStyle = FontStyle.Bold;
             Text.Anchor = anchor;
-            Text.WordWrap = true;
+            Text.WordWrap = !singleLine;
             GUI.color = color;
+            if (singleLine && Text.CalcSize(text).x > rect.width)
+            {
+                TooltipHandler.TipRegion(rect, text);
+                text = text.Truncate(rect.width);
+            }
             Widgets.Label(rect, text);
         }
         finally
