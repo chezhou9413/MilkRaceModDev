@@ -14,7 +14,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>68000</WorkToMake>
+			<WorkToMake>34000</WorkToMake>
 			<Mass>7.5</Mass>
 			<AccuracyTouch>0.50</AccuracyTouch>
 			<AccuracyShort>0.70</AccuracyShort>
@@ -24,7 +24,7 @@
 		</statBases>
 		<costList>
 			<Steel>150</Steel>
-			<ComponentIndustrial>10</ComponentIndustrial>
+			<ComponentIndustrial>5</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -115,7 +115,7 @@
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
-        <WorkToMake>20000</WorkToMake>
+        <WorkToMake>12000</WorkToMake>
         <Mass>3.5</Mass>
         <AccuracyTouch>0.65</AccuracyTouch>
         <AccuracyShort>0.65</AccuracyShort>
@@ -125,7 +125,7 @@
     </statBases>
     <costList>
         <Steel>80</Steel>
-        <ComponentIndustrial>8</ComponentIndustrial>
+        <ComponentIndustrial>3</ComponentIndustrial>
     </costList>
     <recipeMaker>
         <researchPrerequisite>Muno_Basicfirearms</researchPrerequisite>
@@ -208,7 +208,7 @@
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
-        <WorkToMake>55000</WorkToMake>
+        <WorkToMake>12500</WorkToMake>
         <Mass>4.0</Mass>
         <AccuracyTouch>0.45</AccuracyTouch>
         <AccuracyShort>0.80</AccuracyShort>
@@ -218,8 +218,7 @@
     </statBases>
     <costList>
         <Steel>140</Steel>
-        <ComponentIndustrial>14</ComponentIndustrial>
-        <Plasteel>5</Plasteel>
+        <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <recipeMaker>
         <researchPrerequisite>Muno_Basicfirearms</researchPrerequisite>
@@ -302,7 +301,7 @@
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
-        <WorkToMake>90000</WorkToMake>
+        <WorkToMake>45000</WorkToMake>
         <Mass>5.5</Mass>
         <AccuracyTouch>0.55</AccuracyTouch>
         <AccuracyShort>0.85</AccuracyShort>
@@ -312,8 +311,7 @@
     </statBases>
     <costList>
         <Steel>200</Steel>
-        <ComponentIndustrial>20</ComponentIndustrial>
-        <Plasteel>12</Plasteel>
+        <ComponentIndustrial>7</ComponentIndustrial>
     </costList>
     <recipeMaker>
         <researchPrerequisite>Muno_Advancedfirearms</researchPrerequisite>
@@ -397,7 +395,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>80000</WorkToMake>
+			<WorkToMake>45000</WorkToMake>
 			<Mass>5</Mass>
 			<AccuracyTouch>0.68</AccuracyTouch>
 			<AccuracyShort>0.85</AccuracyShort>
@@ -407,7 +405,7 @@
 		</statBases>
 		<costList>
 			<Steel>120</Steel>
-			<ComponentIndustrial>14</ComponentIndustrial>
+			<ComponentIndustrial>8</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -499,7 +497,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>80000</WorkToMake>
+			<WorkToMake>45000</WorkToMake>
 			<Mass>5</Mass>
 			<AccuracyTouch>0.68</AccuracyTouch>
 			<AccuracyShort>0.85</AccuracyShort>
@@ -509,7 +507,8 @@
 		</statBases>
 		<costList>
 			<Steel>120</Steel>
-			<ComponentIndustrial>14</ComponentIndustrial>
+			<ComponentIndustrial>10</ComponentIndustrial>
+			<Chemfuel>50</Chemfuel>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -648,7 +647,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>24000</WorkToMake>
+			<WorkToMake>4500</WorkToMake>
 			<Mass>2.5</Mass>
 			<AccuracyTouch>0.83</AccuracyTouch>
 			<AccuracyShort>0.80</AccuracyShort>
@@ -657,8 +656,8 @@
 			<RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
 		</statBases>
 		<costList>
-			<Steel>120</Steel>
-			<ComponentIndustrial>6</ComponentIndustrial>
+			<Steel>80</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -748,7 +747,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>48000</WorkToMake>
+			<WorkToMake>4000</WorkToMake>
 			<Mass>2</Mass>
 			<AccuracyTouch>0.90</AccuracyTouch>
 			<AccuracyShort>0.75</AccuracyShort>
@@ -757,8 +756,8 @@
 			<RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
 		</statBases>
 		<costList>
-			<Steel>150</Steel>
-			<ComponentIndustrial>8</ComponentIndustrial>
+			<Steel>60</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -849,7 +848,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>48000</WorkToMake>
+			<WorkToMake>12000</WorkToMake>
 			<Mass>2</Mass>
 			<AccuracyTouch>0.86</AccuracyTouch>
 			<AccuracyShort>0.80</AccuracyShort>
@@ -858,8 +857,8 @@
 			<RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
 		</statBases>
 		<costList>
-			<Steel>150</Steel>
-			<ComponentIndustrial>8</ComponentIndustrial>
+			<Steel>80</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -950,7 +949,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>120000</WorkToMake>
+			<WorkToMake>40000</WorkToMake>
 			<Mass>11.5</Mass>
 			<AccuracyTouch>0.48</AccuracyTouch>
 			<AccuracyShort>0.80</AccuracyShort>
@@ -960,7 +959,7 @@
 		</statBases>
 		<costList>
 			<Steel>320</Steel>
-			<ComponentIndustrial>40</ComponentIndustrial>
+			<ComponentIndustrial>8</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -1054,7 +1053,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>120000</WorkToMake>
+			<WorkToMake>55000</WorkToMake>
 			<Mass>21</Mass>
 			<AccuracyTouch>0.35</AccuracyTouch>
 			<AccuracyShort>0.65</AccuracyShort>
@@ -1064,7 +1063,7 @@
 		</statBases>
 		<costList>
 			<Steel>320</Steel>
-			<ComponentIndustrial>40</ComponentIndustrial>
+			<ComponentIndustrial>12</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -1154,7 +1153,7 @@
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
-        <WorkToMake>180000</WorkToMake>
+        <WorkToMake>60000</WorkToMake>
         <Mass>28</Mass>
         <AccuracyTouch>0.20</AccuracyTouch>
         <AccuracyShort>0.75</AccuracyShort>
@@ -1165,8 +1164,8 @@
     <costList>
         <Steel>400</Steel>
         <Plasteel>30</Plasteel>
-        <ComponentIndustrial>50</ComponentIndustrial>
-        <ComponentSpacer>2</ComponentSpacer>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <ComponentSpacer>1</ComponentSpacer>
         <Uranium>20</Uranium>
     </costList>
     <recipeMaker>
@@ -1252,7 +1251,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>120000</WorkToMake>
+			<WorkToMake>55000</WorkToMake>
 			<Mass>21</Mass>
 			<AccuracyTouch>0.35</AccuracyTouch>
 			<AccuracyShort>0.50</AccuracyShort>
@@ -1261,8 +1260,8 @@
 			<RangedWeapon_Cooldown>2.0</RangedWeapon_Cooldown>
 		</statBases>
 		<costList>
-			<Steel>320</Steel>
-			<ComponentIndustrial>40</ComponentIndustrial>
+			<Steel>450</Steel>
+			<ComponentIndustrial>20</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -1383,7 +1382,7 @@
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<statBases>
-			<WorkToMake>120000</WorkToMake>
+			<WorkToMake>40000</WorkToMake>
 			<Mass>11.5</Mass>
 			<AccuracyTouch>0.48</AccuracyTouch>
 			<AccuracyShort>0.72</AccuracyShort>
@@ -1393,7 +1392,7 @@
 		</statBases>
 		<costList>
 			<Steel>320</Steel>
-			<ComponentIndustrial>40</ComponentIndustrial>
+			<ComponentIndustrial>12</ComponentIndustrial>
 			<!--Plasteel>25</Plasteel-->	<!--玻璃钢-->
 			<!--ComponentSpacer>1</ComponentSpacer-->	<!--高级零部件-->
 			<!--Uranium>45</Uranium-->	<!--铀-->
@@ -1504,7 +1503,7 @@
     <costList>
       <Plasteel>100</Plasteel>
       <Steel>30</Steel>
-      <ComponentSpacer>4</ComponentSpacer>
+      <ComponentSpacer>1</ComponentSpacer>
     </costList>
     <recipeMaker>
       <researchPrerequisite>Muno_Militaryfirearms</researchPrerequisite>
@@ -1669,9 +1668,9 @@
       <RangedWeapon_Cooldown>2.0</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Plasteel>120</Plasteel>
+      <Plasteel>150</Plasteel>
       <Steel>30</Steel>
-      <ComponentSpacer>6</ComponentSpacer>
+      <ComponentSpacer>2</ComponentSpacer>
     </costList>
     <recipeMaker>
       <researchPrerequisite>Muno_Militaryfirearms</researchPrerequisite>
@@ -1835,9 +1834,9 @@
       <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Plasteel>100</Plasteel>
+      <Plasteel>40</Plasteel>
       <Steel>30</Steel>
-      <ComponentSpacer>4</ComponentSpacer>
+      <ComponentIndustrial>5</ComponentIndustrial>
     </costList>
     <recipeMaker>
       <researchPrerequisite>Muno_Advancedfirearms</researchPrerequisite>
@@ -1946,7 +1945,7 @@
       <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Plasteel>100</Plasteel>
+      <Plasteel>170</Plasteel>
       <Steel>30</Steel>
       <ComponentSpacer>4</ComponentSpacer>
     </costList>
