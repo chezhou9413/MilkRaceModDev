@@ -56,7 +56,8 @@ namespace MunoRaceLib.MunoQuests
             {
                 MunoQuestConfig config = def.GetModExtension<MunoQuestConfig>();
                 if (!Find.Storyteller.difficulty.allowViolentQuests) reason = "当前难度不允许战斗任务。";
-                else if (Giver().GoodwillWith(Faction.OfPlayer) <= 50) reason = "需要与缪诺聚落关系高于 +50。";
+                // 测试用：暂时注释掉好感度门槛，测试完成后恢复。
+                // else if (Giver().GoodwillWith(Faction.OfPlayer) <= 50) reason = "需要与缪诺聚落关系高于 +50。";
                 else if (!config.requiredTitle.NullOrEmpty())
                 {
                     RoyalTitleDef title = DefDatabase<RoyalTitleDef>.GetNamed(config.requiredTitle);

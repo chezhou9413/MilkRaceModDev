@@ -11,11 +11,11 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->缪诺军事管理员请求你前往附近敌对据点，活捉任意 [captureCount] 名成年守军，不限定姓名。
-\n接受后将标记据点。你有 [captureDays] 天从本据点带回足量俘虏，集中在任意一座地面基地。其他来源的囚犯不计入人数。带回后，接收穿梭机将在 [arrivalDays] 天内抵达，并等待 [shuttleDays] 天装载；起飞前可用该据点其他合格俘虏替换失效人员。
-\n完成后可选一名缪诺成员，或一份约 [rewardValue] 银币价值的物资。本次据点有 [intelligenceChance] 概率由一名敌人携带“据点情报”。在俘虏交付前将本任务的情报带回地面基地，两种奖励选项都会额外附送约 [intelligenceRewardValue] 银币物资。情报可保留使用，揭示所属敌对派系的一处限时据点。
-\n未能在期限内带回足量俘虏、剩余人员不足、交接基地丢失或穿梭机接收失败，会导致任务失败。情报是可选目标，未取得情报不影响基础奖励。
-\n无头衔需求，需与缪诺聚落关系高于 +50。邀请将在 [offerDays] 天后过期。</li>
+        <li>questDescription->缪诺聚落想从敌对据点里抓捕几个俘虏，但没有多余人手，请求你协助缪诺聚落，请活捉任意 [captureCount] 名成年守军，不指定目标，只要求人数。
+\n若接受请求，据点位置会稍后发送给你。你有 [captureDays] 天时间从本据点带回足量俘虏。带回俘虏后，缪诺穿梭机将在 [arrivalDays] 天内抵达，并等待 [shuttleDays] 天。
+\n完成后，可以从一名缪诺或者约 [rewardValue] 的物资中选一项作为奖励。据点里的敌人有可能带着“据点情报”。在俘虏交付时交给缪诺聚落，两种奖励选项都会额外附送约 [intelligenceRewardValue] 银币物资。当然据点情报也可以留作自用，可以使用它定位到另一处据点
+\n未能在期限内带回足量俘虏、交接基地丢失或穿梭机接收失败，会导致任务失败。
+\n邀请将在 [offerDays] 天后过期。</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="MunoRaceLib.MunoQuests.QuestNode_MunoCapture" />
@@ -44,10 +44,11 @@
     <questDescriptionRules>
       <rulesStrings>
         <li>questDescription->一名受伤的缪诺突袭队员正在躲避敌人追击。缪诺军事管理员请求你提供庇护。
-\n接受后，一名成年队员将从地图边缘步行进入基地，作为可控制的临时客人。她拥有 [skillRange] 级射击和格斗技能，带有不妨碍步行入场的随机伤势及自己的装备，请及时救治。
-\n一波追兵将在 [arrivalDays] 天后抵达，强度随殖民地难度变化。击退本次全部追兵，并确保队员存活且留在基地，即可选择奖励。
-\n你可以让这名队员永久加入，保留其技能、伤势与装备；也可以选择约 [rewardValue] 银币价值的物资，先由穿梭机接走队员，再发放物资。接收穿梭机等待 [shuttleDays] 天。无论选择哪种奖励，任务最终完成时都增加 [goodwillReward] 点缪诺好感。
-\n队员死亡、被囚禁或奴役、离开基地，或交接失败，均会导致任务失败。无头衔需求，需与缪诺聚落关系高于 +50。邀请将在 [offerDays] 天后过期。</li>
+\n接受后，她会从地图边缘自己走进基地，暂时归你指挥。她拥有 [skillRange] 级射击和格斗技能，请及时救治。
+\n追兵将在 [arrivalDays] 天后抵达，击退追兵，并确保她存活且留在基地，即可完成委托。
+\n你可以让这名队员永久加入；也可以选择约 [rewardValue] 银币价值的物资，若选择物资奖励，会有缪诺穿梭机前往殖民地接走队员，再发放物资。
+\n接收穿梭机等待 [shuttleDays] 天。无论选择哪种奖励，委托最终完成时都增加 [goodwillReward] 点缪诺好感。
+\n注意：队员死亡、被囚禁或奴役、离开基地，或交接失败，会导致委托失败。邀请将在 [offerDays] 天后过期。</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="MunoRaceLib.MunoQuests.QuestNode_MunoProtect" />

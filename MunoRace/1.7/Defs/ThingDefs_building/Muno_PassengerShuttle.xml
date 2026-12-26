@@ -57,12 +57,12 @@
         <minFuelCost>50</minFuelCost>
         <skyfallerLeaving>Muno_PassengerShuttleLeaving</skyfallerLeaving>
         <worldObjectDef>Muno_TravelingShuttle</worldObjectDef>
-        <cooldownTicks>3750</cooldownTicks>
+        <cooldownTicks>2500</cooldownTicks>
         <fixedLaunchDistanceMax>62</fixedLaunchDistanceMax>
         <cooldownEndedMessage>{0}已可再次起飞。</cooldownEndedMessage>
       </li>
       <li Class="CompProperties_Transporter">
-        <massCapacity>500</massCapacity>
+        <massCapacity>1200</massCapacity>
         <max1PerGroup>true</max1PerGroup>
         <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
         <pawnLoadedSound>Shuttle_PawnLoaded</pawnLoadedSound>

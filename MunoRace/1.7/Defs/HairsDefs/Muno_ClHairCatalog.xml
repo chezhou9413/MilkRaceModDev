@@ -151,6 +151,114 @@
         </layers>
         <useHairColor>true</useHairColor>
       </li>
+      <li>
+        <hairId>MunoHair8</hairId>
+        <label>缪诺发型 8</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair8_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair8</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair9</hairId>
+        <label>缪诺发型 9</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair9_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair9</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair10</hairId>
+        <label>缪诺发型 10</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair10_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair10</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair11</hairId>
+        <label>缪诺发型 11</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair11_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair11</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback11</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair12</hairId>
+        <label>缪诺发型 12</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair12_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair12</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
+      <li>
+        <hairId>MunoHair13</hairId>
+        <label>缪诺发型 13</label>
+        <previewTexPath>AlienRace/MunoRace/hair/Hair13_south</previewTexPath>
+        <layers>
+          <li>
+            <bodyAddonName>MunoRace_hair</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hair/Hair13</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+          <li>
+            <bodyAddonName>MunoRace_hairBack</bodyAddonName>
+            <texPath>AlienRace/MunoRace/hairback/hairback</texPath>
+            <useHairColor>true</useHairColor>
+          </li>
+        </layers>
+        <useHairColor>true</useHairColor>
+      </li>
     </hairstyles>
   </ChezhouLib.LibDef.ClhairDef>
 </Defs>
