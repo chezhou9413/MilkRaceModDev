@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection.Emit;
 using HarmonyLib;
 using Verse;
 
@@ -8,21 +9,32 @@ namespace MunoRaceLib.Patch;
 [HarmonyPatch(typeof(VerbTracker), "CreateVerbTargetCommand")]
 internal static class Patch_TentacleWeaponCommand
 {
-    //保留原版的征召、战斗能力和装备限制。
+    //从机械体分支放行受控触手，保留原版或 Fortified 提供的控制权检查。
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
-        return new CodeMatcher(instructions)
-            .MatchStartForward(CodeMatch.Calls(AccessTools.Method(typeof(MechanitorUtility), nameof(MechanitorUtility.EverControllable))))
-            .ThrowIfInvalid("未找到武器指令中的机械体控制检查。")
-            .SetOperandAndAdvance(AccessTools.Method(typeof(Patch_TentacleWeaponCommand), nameof(CanControlWeapon)))
+        var matcher = new CodeMatcher(instructions).MatchEndForward(
+            CodeMatch.Calls(AccessTools.PropertyGetter(typeof(RaceProperties), nameof(RaceProperties.IsMechanoid))),
+            new CodeMatch(i => i.opcode == OpCodes.Brfalse || i.opcode == OpCodes.Brfalse_S));
+        if (matcher.IsInvalid)
+        {
+            Log.Warning("[缪诺] 未找到武器指令的机械体分支，未应用触手武器控制补丁。");
+            return matcher.InstructionEnumeration();
+        }
+
+        //沿用非机械体的跳转目标，继续检查战斗能力、征召状态和装备限制。
+        var nextCheck = matcher.Operand;
+        return matcher.Advance(1)
+            .Insert(new CodeInstruction(OpCodes.Ldarg_2),
+                CodeInstruction.Call(typeof(Patch_TentacleWeaponCommand), nameof(CanControlTentacle)),
+                new CodeInstruction(OpCodes.Brtrue, nextCheck))
             .InstructionEnumeration();
     }
 
     //触手沿用征召时的玩家控制权，不加入机械师编组。
-    private static bool CanControlWeapon(Pawn mech)
+    private static bool CanControlTentacle(Verb verb)
     {
-        return MechanitorUtility.EverControllable(mech)
-            || (Patch_MunoTentacleMechDraftable.IsPlayerTentacleMech(mech) && mech.IsColonyMechPlayerControlled && !mech.Downed);
+        Pawn mech = verb.CasterPawn;
+        return Patch_MunoTentacleMechDraftable.IsPlayerTentacleMech(mech) && mech.IsColonyMechPlayerControlled && !mech.Downed;
     }
 }
