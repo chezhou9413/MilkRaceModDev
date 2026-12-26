@@ -15,6 +15,12 @@ namespace MunoRaceLib.MunoQuests
         private bool raidStarted;
         private bool returning;
         private bool joined;
+#if RW_1_7
+        internal bool openingOffer;
+
+        //开局发出的求救邀请在接取后仍不受外交关系限制。
+        protected override bool RequiresPeace => !openingOffer;
+#endif
 
         //取得预先登记到原版任务缓存中的临时归属部件。
         private QuestPart_ExtraFaction LodgerPart => quest.PartsListForReading.OfType<QuestPart_ExtraFaction>().Single();
@@ -149,7 +155,7 @@ namespace MunoRaceLib.MunoQuests
             }
         }
 
-        //保存追兵列表、撤离选择和永久加入结果。
+        //保存邀请来源、追兵列表、撤离选择和永久加入结果。
         public override void ExposeData()
         {
             base.ExposeData();
@@ -157,6 +163,9 @@ namespace MunoRaceLib.MunoQuests
             Scribe_Values.Look(ref raidStarted, "raidStarted");
             Scribe_Values.Look(ref returning, "returning");
             Scribe_Values.Look(ref joined, "joined");
+#if RW_1_7
+            Scribe_Values.Look(ref openingOffer, "openingOffer");
+#endif
         }
     }
 }

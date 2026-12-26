@@ -42,27 +42,32 @@ namespace MunoRaceLib.MunoQuests
                 && faction.def.pawnGroupMakers.Any(group => group.kindDef == PawnGroupKindDefOf.Settlement);
         }
 
-        //检查生成邀请所需前提，调试只跳过头衔与自然难度限制。
+        //开局救援只检查任务能否执行，随机邀请还要满足外交与难度条件。
         public static bool CanOffer(string defName, Slate slate, out string reason)
         {
             reason = null;
             QuestScriptDef def = DefDatabase<QuestScriptDef>.GetNamed(defName);
+            Faction giver = Giver();
             if (HomeMap(slate) == null) reason = "没有有效的地面玩家基地。";
             else if (!ModsConfig.RoyaltyActive) reason = "缪诺军事支线需要皇权头衔和穿梭机。";
-            else if (Giver() == null || Giver().defeated || Giver().HostileTo(Faction.OfPlayer)) reason = "缪诺派系不存在、已覆灭或与玩家敌对。";
+            else if (giver == null || giver.defeated) reason = "缪诺派系不存在或已覆灭。";
             else if (!Find.FactionManager.AllFactions.Any(EligibleEnemy)) reason = "没有同时敌对玩家和缪诺的可用人类战斗派系。";
             else if (Find.QuestManager.QuestsListForReading.Any(q => q.root == def && !q.Historical)) reason = "已有同类邀请或进行中的任务。";
+#if RW_1_7
+            else if (defName == QuestNode_MunoProtect.DefName && slate.Get<bool>(QuestNode_MunoProtect.OpeningOfferKey)) return true;
+#endif
+            else if (giver.HostileTo(Faction.OfPlayer)) reason = "缪诺派系与玩家敌对。";
             else if (!slate.Get<bool>("munoDebug"))
             {
                 MunoQuestConfig config = def.GetModExtension<MunoQuestConfig>();
                 if (!Find.Storyteller.difficulty.allowViolentQuests) reason = "当前难度不允许战斗任务。";
-                // 测试用：暂时注释掉好感度门槛，测试完成后恢复。
-                // else if (Giver().GoodwillWith(Faction.OfPlayer) <= 50) reason = "需要与缪诺聚落关系高于 +50。";
+                //测试期间暂不检查好感度，测试结束后恢复下方条件。
+                //else if (giver.GoodwillWith(Faction.OfPlayer) <= 50) reason = "需要与缪诺聚落关系高于 +50。";
                 else if (!config.requiredTitle.NullOrEmpty())
                 {
                     RoyalTitleDef title = DefDatabase<RoyalTitleDef>.GetNamed(config.requiredTitle);
                     if (!PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Any(p =>
-                        p.royalty?.GetCurrentTitle(Giver()) is RoyalTitleDef current && current.seniority >= title.seniority))
+                        p.royalty?.GetCurrentTitle(giver) is RoyalTitleDef current && current.seniority >= title.seniority))
                         reason = "没有自由殖民者持有所需的缪诺头衔。";
                 }
             }

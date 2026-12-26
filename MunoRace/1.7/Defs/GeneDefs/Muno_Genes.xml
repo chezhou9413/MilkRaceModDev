@@ -4,7 +4,7 @@
   <GeneCategoryDef>
     <defName>Muno_GeneCategory</defName>
     <label>缪诺</label>
-    <displayPriorityInXenotype>515</displayPriorityInXenotype>
+    <displayPriorityInXenotype>515.125</displayPriorityInXenotype>
   </GeneCategoryDef>
 
   <GeneDef>

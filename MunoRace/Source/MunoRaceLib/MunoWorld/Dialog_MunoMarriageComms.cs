@@ -7,18 +7,22 @@ namespace MunoRaceLib.MunoWorld
 {
     //显示缪诺通讯首页、和亲事务和后勤料理试吃页面。
     [StaticConstructorOnStartup]
-    public class Dialog_MunoMarriageComms : MunoWindowBase
+    public partial class Dialog_MunoMarriageComms : MunoWindowBase
     {
+#if !RW_1_7
         private const float LeftPanelWidth = 300f;
         private const float PortraitHeight = 470f;
         private const string DefaultPortraitPath = "UI/MunoMarriagePortrait";
         private static readonly Texture2D MunoLogo = ContentFinder<Texture2D>.Get("UI/MunoLogo", true);
+#endif
 
         private readonly Pawn negotiator;
         private CommPage currentPage;
         private string replyText;
         private string currentPortraitTexPath;
+#if !RW_1_7
         private float pageOpenTime;
+#endif
         private bool logisticsCuisineReplied;
         private MunoLogisticsCuisineState logisticsCuisineState;
         private MunoTypewriterTextState typewriter = new MunoTypewriterTextState();
@@ -34,16 +38,19 @@ namespace MunoRaceLib.MunoWorld
             Reply
         }
 
-        /// <summary>
-        /// 构建一个绑定通讯发起者的和亲通讯窗口。
-        /// </summary>
+        //打开谈判者的聚落通讯首页。
         public Dialog_MunoMarriageComms(Pawn negotiator)
         {
             this.negotiator = negotiator;
+#if RW_1_7
+            doWindowBackground = false;
+#else
             pageOpenTime = Time.realtimeSinceStartup;
+#endif
             SetPage(CommPage.Greeting, MunoCommDialogueUtility.RandomGreetingLine());
         }
 
+#if !RW_1_7
         /// <summary>
         /// 返回和亲通讯窗口的固定尺寸。
         /// </summary>
@@ -123,10 +130,16 @@ namespace MunoRaceLib.MunoWorld
             GUI.color = oldColor;
         }
 
-        //首页按钮直接办理对应事务，问候文字不拦截第一次点击。
+        //绘制首页并处理本帧的选择。
         private void DrawGreetingPage(Rect rect)
         {
-            MunoCommMainMenuAction action = MunoCommMainMenuView.Draw(rect, "和亲事项管理人", pageOpenTime, typewriter);
+            HandleGreetingAction(MunoCommMainMenuView.Draw(rect, "和亲事项管理人", pageOpenTime, typewriter));
+        }
+#endif
+
+        //首页直接办理所选事务，问候文字不拦截第一次点击。
+        private void HandleGreetingAction(MunoCommMainMenuAction action)
+        {
             if (action == MunoCommMainMenuAction.None) return;
             typewriter.Complete();
             if (action == MunoCommMainMenuAction.OpenPopulationExchange)
@@ -182,7 +195,11 @@ namespace MunoRaceLib.MunoWorld
                 logisticsCuisineState = component.State;
             }
 
+#if RW_1_7
+            var action = DrawCuisineChoices(rect);
+#else
             MunoLogisticsCuisinePageView.PageAction action = MunoLogisticsCuisinePageView.Draw(rect, typewriter, logisticsCuisineState, logisticsCuisineReplied);
+#endif
             if (action == MunoLogisticsCuisinePageView.PageAction.None)
             {
                 return;
@@ -244,9 +261,7 @@ namespace MunoRaceLib.MunoWorld
             SetPage(CommPage.LogisticsCuisine, replyText);
         }
 
-        /// <summary>
-        /// 绘制和亲候选选择页面。
-        /// </summary>
+        //有和亲请求时显示候选人，否则显示管理员回复。
         private void DrawMarriageManagerPage(Rect rect)
         {
             if (!MunoMarriageDiplomacyService.TryGetOrCreateCandidates(out List<MunoMarriageCandidateRecord> candidates, out string failReason))
@@ -259,10 +274,18 @@ namespace MunoRaceLib.MunoWorld
                     typewriter.SetText(replyText);
                 }
 
+#if RW_1_7
+                DrawReplyPage(rect);
+#else
                 DrawReplyPage(rect, allowBack: true);
+#endif
                 return;
             }
 
+#if RW_1_7
+            DrawCandidates(rect, candidates);
+        }
+#else
             float footerHeight = 58f;
             float gap = 12f;
             Rect dialogueRect = new Rect(rect.x, rect.y, rect.width, 132f);
@@ -330,9 +353,8 @@ namespace MunoRaceLib.MunoWorld
             }
         }
 
-        /// <summary>
-        /// 尝试接受指定候选并进入回复页面。
-        /// </summary>
+#endif
+        //尝试接受指定候选并进入回复页面。
         private void AcceptCandidate(Pawn pawn)
         {
             if (MunoMarriageDiplomacyService.TryAcceptPrincess(negotiator, pawn, out string failReason))
@@ -347,9 +369,17 @@ namespace MunoRaceLib.MunoWorld
             SetPage(CommPage.Reply, replyText);
         }
 
-        /// <summary>
-        /// 绘制接受、拒绝或无请求后的回复页面。
-        /// </summary>
+        //拒绝本次请求后显示管理员的回复。
+        private void RejectMarriage()
+        {
+            MunoMarriageDiplomacyService.RejectCurrentRequest();
+            MunoCommDialogueResult rejectReply = MunoCommDialogueUtility.RandomRejectReplyLine();
+            replyText = rejectReply.text;
+            SetPage(CommPage.Reply, rejectReply);
+        }
+
+#if !RW_1_7
+        //绘制接受、拒绝或无请求后的回复页面。
         private void DrawReplyPage(Rect rect)
         {
             DrawReplyPage(rect, allowBack: false);
@@ -411,10 +441,7 @@ namespace MunoRaceLib.MunoWorld
                         return;
                     }
 
-                    MunoMarriageDiplomacyService.RejectCurrentRequest();
-                    MunoCommDialogueResult rejectReply = MunoCommDialogueUtility.RandomRejectReplyLine();
-                    replyText = rejectReply.text;
-                    SetPage(CommPage.Reply, rejectReply);
+                    RejectMarriage();
                     return;
                 }
             }
@@ -431,33 +458,33 @@ namespace MunoRaceLib.MunoWorld
             }
         }
 
+#endif
         //切换纯文本页面，料理试吃和反馈回复沿用后勤管理员立绘。
         private void SetPage(CommPage page, string dialogueText)
         {
             currentPage = page;
-            pageOpenTime = Time.realtimeSinceStartup;
 #if RW_1_7
             currentPortraitTexPath = page == CommPage.LogisticsCuisine ? MunoCommServiceMenu.LogisticsPortraitPath : null;
 #else
+            pageOpenTime = Time.realtimeSinceStartup;
             currentPortraitTexPath = null;
 #endif
             typewriter.SetText(dialogueText);
         }
 
-        /// <summary>
-        /// 切换通讯页面并应用文本自带的可选立绘覆盖。
-        /// </summary>
+        //切换通讯页面并应用对白自带的立绘。
         private void SetPage(CommPage page, MunoCommDialogueResult dialogue)
         {
             currentPage = page;
+#if !RW_1_7
             pageOpenTime = Time.realtimeSinceStartup;
+#endif
             currentPortraitTexPath = dialogue?.portraitTexPath;
             typewriter.SetText(dialogue?.text ?? string.Empty);
         }
 
-        /// <summary>
-        /// 绘制带打字机文本的深色对话框。
-        /// </summary>
+#if !RW_1_7
+        //绘制带打字机文本的深色对话框。
         private void DrawDialoguePanel(Rect rect)
         {
             MunoCommUIStyle.DrawPanel(rect);
@@ -480,9 +507,8 @@ namespace MunoRaceLib.MunoWorld
             GUI.color = oldColor;
         }
 
-        /// <summary>
-        /// 在文本尚未完整显示时立即展开全文，并返回是否已拦截本次操作。
-        /// </summary>
+#endif
+        //在文本尚未完整显示时立即展开全文，并拦截本次操作。
         private bool CompleteTextIfNeeded()
         {
             if (typewriter.Completed)
@@ -494,9 +520,8 @@ namespace MunoRaceLib.MunoWorld
             return true;
         }
 
-        /// <summary>
-        /// 在深色卡片中绘制浅色居中文本。
-        /// </summary>
+#if !RW_1_7
+        //在深色卡片中绘制浅色居中文本。
         private static void DrawLightTitle(Rect rect, string text, GameFont font)
         {
             GameFont oldFont = Text.Font;
@@ -510,5 +535,6 @@ namespace MunoRaceLib.MunoWorld
             Text.Anchor = oldAnchor;
             GUI.color = oldColor;
         }
+#endif
     }
 }

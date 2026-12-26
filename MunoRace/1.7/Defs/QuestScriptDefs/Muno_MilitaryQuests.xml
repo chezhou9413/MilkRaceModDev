@@ -4,7 +4,7 @@
     <defName>Muno_CaptureOutpost</defName>
     <rootSelectionWeight>1</rootSelectionWeight>
     <expireDaysRange>5</expireDaysRange>
-    <rootIncreasesPopulation>true</rootIncreasesPopulation>
+    <rootIncreasesPopulation>false</rootIncreasesPopulation>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
     <questNameRules>
       <rulesStrings><li>questName->缪诺委托：哨站活捉</li></rulesStrings>
@@ -35,6 +35,7 @@
   <QuestScriptDef>
     <defName>Muno_ProtectRaider</defName>
     <rootSelectionWeight>1</rootSelectionWeight>
+    <rootEarliestDay>9</rootEarliestDay>
     <expireDaysRange>5</expireDaysRange>
     <rootIncreasesPopulation>true</rootIncreasesPopulation>
     <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>

@@ -3,3 +3,7 @@
 !/MunoRace
 !/README.md
 .vs/
+/MunoRace/1.7/Source/MunoRaceLib/obj/
+/MunoRace/1.7/Source/MunoRaceLib/bin/
+/MunoRace/1.7/Assemblies/*.pdb
+/MunoRace/Tools/Build/RimUnity-export-report.json

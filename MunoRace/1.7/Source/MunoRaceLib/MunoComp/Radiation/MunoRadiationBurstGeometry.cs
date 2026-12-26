@@ -39,7 +39,7 @@ internal static class MunoRadiationBurstGeometry
             float weight = central ? 1f : 0.28f + (1f - Mathf.Abs(index - 8) / 8f) * 0.17f;
             writer.Ribbon(muzzle, end, central ? 0.82f : 0.42f, weight,
                 central ? 0f : 0.012f + Next(random) * 0.02f,
-                central ? 0.48f : 0.31f + Next(random) * 0.11f, Next(random) * 31f);
+                central ? 1.5f : 1f + Next(random) * 0.35f, Next(random) * 31f);
             if (blocked[index])
                 Impact(writer, end, geometry.Direction, rayEnds[index].magnitude / 220f, 0.6f, random);
         }
@@ -66,10 +66,10 @@ internal static class MunoRadiationBurstGeometry
         float delay, float scale, System.Random random)
     {
         float seed = Next(random) * 31f;
-        writer.Flash(position, scale * 1.15f, 1f, 0.75f, delay, 0.22f, seed);
+        writer.Flash(position, scale * 1.15f, 1f, 0.75f, delay, 0.4f, seed);
         Vector3 ground = position;
         ground.y = AltitudeLayer.MoteLow.AltitudeFor();
-        writer.Flash(ground, scale * 1.4f, 2f, 0.24f, delay + 0.025f, 0.43f, seed);
+        writer.Flash(ground, scale * 1.4f, 2f, 0.24f, delay + 0.025f, 1.55f, seed);
         Sparks(writer, position, forward, 4, delay + 0.025f, scale, random);
     }
 
@@ -83,7 +83,7 @@ internal static class MunoRadiationBurstGeometry
             Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * forward;
             Vector3 end = position + direction * (0.7f + Next(random) * 1.8f) * scale;
             writer.Ribbon(position, end, 0.035f + Next(random) * 0.025f, 0.48f,
-                delay + Next(random) * 0.07f, 0.18f + Next(random) * 0.24f, Next(random) * 31f, true);
+                delay + Next(random) * 0.07f, 0.55f + Next(random), Next(random) * 31f, true);
         }
     }
 

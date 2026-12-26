@@ -80,9 +80,8 @@ namespace MunoRaceLib.MunoComp
 
 #if RW_1_7
             HediffStage stage = Props.motionBoostHediff.stages[0];
-            float speed = stage.statFactors.GetStatFactorFromList(StatDefOf.MoveSpeed);
-            float dodge = stage.statOffsets.GetStatOffsetFromList(StatDefOf.MeleeDodgeChance);
-            string description = $"开启后持续消耗乳源质，移动速度提高至原来的 {speed.ToStringPercent()}，近战闪避增加 {dodge:0.##} 点。";
+            float moving = stage.capMods.Find(mod => mod.capacity == PawnCapacityDefOf.Moving).offset;
+            string description = $"开启后持续消耗乳源质，移动能力 +{moving.ToStringPercent()}。";
 #else
             string description = "开启后提升移动速度 +10% 与近战闪避率 +10%";
 #endif

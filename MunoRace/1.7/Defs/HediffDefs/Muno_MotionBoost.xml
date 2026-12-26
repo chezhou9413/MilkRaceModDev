@@ -3,19 +3,16 @@
   <HediffDef>
     <defName>Muno_MotionBoost</defName>
     <label>运动增强系统</label>
-    <description>动力甲将穿戴者的乳源质转化为电力，提高移动速度和近战闪避能力。乳源质耗尽后，系统停止运转。\n\n近战闪避加成以点数计算，实际闪避率由总点数换算。</description>
+    <description>动力甲将穿戴者的乳源质转化为电力，增强移动能力。乳源质耗尽后，系统停止运转。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <defaultLabelColor>(0.4, 0.8, 1.0)</defaultLabelColor>
     <stages>
       <li>
         <label>激活</label>
-        <statFactors>
-          <MoveSpeed>1.3</MoveSpeed>
-        </statFactors>
-        <statOffsets>
-          <MeleeDodgeChance>20</MeleeDodgeChance>
-        </statOffsets>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.3</offset></li>
+        </capMods>
       </li>
     </stages>
     <comps>

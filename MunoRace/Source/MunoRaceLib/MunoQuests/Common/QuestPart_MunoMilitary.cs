@@ -32,6 +32,12 @@ namespace MunoRaceLib.MunoQuests
         //返回完成附加目标后两种奖励选项都应包含的物资预算。
         public virtual float BonusRewardValue => 0f;
 
+        //常规委托要求玩家和缪诺保持非敌对关系。
+        protected virtual bool RequiresPeace => true;
+
+        //接取和执行期间使用相同的委托方条件。
+        private bool GiverAvailable => giver != null && !giver.defeated && (!RequiresPeace || !giver.HostileTo(Faction.OfPlayer));
+
         //显示任务当前阶段及指定人物。
         public override string DescriptionPart => progress + (subject == null ? "" : "\n指定人物：" + subject.LabelShortCap);
 
@@ -73,7 +79,7 @@ namespace MunoRaceLib.MunoQuests
             base.Enable(args);
             try
             {
-                if (!MunoQuestUtility.ValidHome(map) || giver.defeated || giver.HostileTo(Faction.OfPlayer))
+                if (!MunoQuestUtility.ValidHome(map) || !GiverAvailable)
                 {
                     Fail("接受时基地或缪诺派系已不可用。");
                     return;
@@ -96,7 +102,7 @@ namespace MunoRaceLib.MunoQuests
             try
             {
                 if (!MunoQuestUtility.ValidHome(map)) { Fail("任务基地已丢失。"); return; }
-                if (giver == null || giver.defeated || giver.HostileTo(Faction.OfPlayer)) { Fail("缪诺派系已无法继续委托。"); return; }
+                if (!GiverAvailable) { Fail("缪诺派系已无法继续委托。"); return; }
                 //离场信号在原版搬运容器前发出，延后一帧结算以避开容器转移过程。
                 if (pickup != null && pickup.Departed)
                 {

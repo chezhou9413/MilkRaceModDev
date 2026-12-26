@@ -8,8 +8,8 @@
       <frameInset>10</frameInset>
       <imageInset>14</imageInset>
       <imageOffsetX>0</imageOffsetX>
-      <imageOffsetY>-7</imageOffsetY>
-      <imageScale>1.1</imageScale>
+      <imageOffsetY>0</imageOffsetY>
+      <imageScale>1</imageScale>
       <cover>false</cover>
     </homePortrait>
     <marriagePortrait>
@@ -18,7 +18,7 @@
       <imageInset>8</imageInset>
       <imageOffsetX>0</imageOffsetX>
       <imageOffsetY>0</imageOffsetY>
-      <imageScale>1.08</imageScale>
+      <imageScale>1</imageScale>
       <cover>false</cover>
     </marriagePortrait>
   </MunoRaceLib.MunoWorld.MunoCommUIConfigDef>

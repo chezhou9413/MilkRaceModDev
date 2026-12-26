@@ -9,7 +9,6 @@ namespace MunoRaceLib.MunoWorld
     [StaticConstructorOnStartup]
     public class Dialog_MunoCommNodeTree : Dialog_NodeTree
     {
-        private static readonly Texture2D Logo = ContentFinder<Texture2D>.Get("UI/MunoLogo", true);
         private static readonly AccessTools.FieldRef<DiaOption, string> OptionText =
             AccessTools.FieldRefAccess<DiaOption, string>("text");
         private static readonly Action<DiaOption> ActivateOption =
@@ -17,9 +16,18 @@ namespace MunoRaceLib.MunoWorld
 
         private readonly string portraitPath;
         private readonly float interactiveAt;
+#if RW_1_7
+        private readonly MunoCommFrame frame = new();
+        private readonly MunoCommChoices<DiaOption> choices = new();
+        public override Vector2 InitialSize => MunoCommFrame.Size;
+        protected override float Margin => 0f;
+#else
+        private static readonly Texture2D Logo = ContentFinder<Texture2D>.Get("UI/MunoLogo", true);
         private DiaNode displayedNode;
         private Vector2 textScroll;
         private Vector2 optionScroll;
+        public override Vector2 InitialSize => new Vector2(1024f, 680f);
+#endif
 
         //设置管理员立绘、通讯音效及结局窗口的防误触延迟。
         public Dialog_MunoCommNodeTree(DiaNode root, string title,
@@ -28,15 +36,15 @@ namespace MunoRaceLib.MunoWorld
         {
             this.portraitPath = portraitPath;
             interactiveAt = Time.realtimeSinceStartup + (delayInteractivity ? 1f : 0f);
+#if RW_1_7
+            doWindowBackground = false;
+#endif
             doCloseX = false;
             doCloseButton = false;
             preventCameraMotion = false;
             closeOnCancel = !delayInteractivity;
             closeOnClickedOutside = !delayInteractivity;
         }
-
-        //与通讯终端保持相同的窗口尺寸。
-        public override Vector2 InitialSize => new Vector2(1024f, 680f);
 
         //为融入申请创建同样式的确认和取消选项。
         public static Dialog_MunoCommNodeTree CreateConfirmation(string text, Action confirm)
@@ -47,7 +55,26 @@ namespace MunoRaceLib.MunoWorld
             return new Dialog_MunoCommNodeTree(node, "缪诺聚落管理员");
         }
 
-        //为正文和选项分别留出滚动区域，退出绘制后才执行选中的事务。
+#if RW_1_7
+        //服务和确认页面保留原版节点的禁用原因、执行动作和防误触延迟。
+        public override void DoWindowContents(Rect inRect)
+        {
+            bool interactive = Time.realtimeSinceStartup >= interactiveAt;
+            string name = portraitPath == MunoCommServiceMenu.MilitaryPortraitPath ? "军事管理员"
+                : portraitPath == MunoCommServiceMenu.LogisticsPortraitPath ? "后勤管理员" : "聚落管理员";
+            if (frame.Draw(inRect, title, name, MunoCommUIConfigUtility.HomePortrait(), portraitPath, false))
+            {
+                if (interactive) Close();
+                return;
+            }
+
+            foreach (DiaOption option in curNode.options)
+                choices.Add(option, OptionText(option), option.disabled, option.disabledReason);
+            DiaOption selected = choices.Draw(frame.Content, curNode.text.Resolve(), interactive: interactive);
+            if (selected != null) ActivateOption(selected);
+        }
+#else
+        //绘制服务说明和选项，退出绘制后才执行选中的事务。
         public override void DoWindowContents(Rect inRect)
         {
             if (displayedNode != curNode)
@@ -163,5 +190,6 @@ namespace MunoRaceLib.MunoWorld
                 height += 4f + Text.CalcHeight(option.disabledReason, width - 16f);
             return height;
         }
+#endif
     }
 }
