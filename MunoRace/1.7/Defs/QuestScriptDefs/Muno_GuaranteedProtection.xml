@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <IncidentCategoryDef>
+    <defName>Muno_GuaranteedOnly</defName>
+    <needsParmsPoints>true</needsParmsPoints>
+  </IncidentCategoryDef>
+  <IncidentDef>
+    <defName>Muno_GuaranteedProtection</defName>
+    <label>缪诺委托：保护突袭队员</label>
+    <letterLabel>缪诺委托：保护突袭队员</letterLabel>
+    <category>Muno_GuaranteedOnly</category>
+    <targetTags>
+      <li>World</li>
+    </targetTags>
+    <workerClass>IncidentWorker_GiveQuest</workerClass>
+    <letterDef>NewQuest</letterDef>
+    <baseChance>1</baseChance>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <questScriptDef>Muno_ProtectRaider_Guaranteed</questScriptDef>
+  </IncidentDef>
+  <QuestScriptDef>
+    <defName>Muno_ProtectRaider_Guaranteed</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootEarliestDay>9</rootEarliestDay>
+    <expireDaysRange>5</expireDaysRange>
+    <rootIncreasesPopulation>true</rootIncreasesPopulation>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName-&gt;缪诺委托：保护突袭队员</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription-&gt;一名受伤的缪诺突袭队员正在躲避敌人追击。缪诺军事管理员请求你提供庇护。
+\n接受后，她会从地图边缘自己走进基地，暂时归你指挥。她拥有 [skillRange] 级射击和格斗技能，请及时救治。
+\n追兵将在 [arrivalDays] 天后抵达，击退追兵，并确保她存活且留在基地，即可完成委托。
+\n你可以让这名队员永久加入；也可以选择约 [rewardValue] 银币价值的物资，若选择物资奖励，会有缪诺穿梭机前往殖民地接走队员，再发放物资。
+\n接收穿梭机等待 [shuttleDays] 天。无论选择哪种奖励，委托最终完成时都增加 [goodwillReward] 点缪诺好感。
+\n注意：队员死亡、被囚禁或奴役、离开基地，或交接失败，会导致委托失败。邀请将在 [offerDays] 天后过期。</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="MunoRaceLib.MunoQuests.QuestNode_MunoProtect"/>
+    <modExtensions>
+      <li Class="MunoRaceLib.MunoQuests.MunoQuestConfig">
+        <goodwillReward>10</goodwillReward>
+        <arrivalDays>1~2</arrivalDays>
+        <shuttleDays>3</shuttleDays>
+        <rewardValue>2000</rewardValue>
+        <threatFactor>1</threatFactor>
+        <combatSkill>14~18</combatSkill>
+        <injuryCount>3~6</injuryCount>
+        <injuryDamage>3~6</injuryDamage>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>
