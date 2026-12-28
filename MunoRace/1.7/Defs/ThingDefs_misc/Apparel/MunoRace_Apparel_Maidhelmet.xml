@@ -22,12 +22,16 @@
 	<maskPath>Apparel/HeadApparel/Maidhelmet/MunoRace_Apparel_Maidhelmet_m</maskPath>
 	<drawSize>1.1</drawSize>    <!--物品渲染大小-->
 	</graphicData>
+	<costStuffCount>30</costStuffCount> <!--任意金属材料-->
+	<stuffCategories>
+	  <li>Metallic</li>
+	</stuffCategories>
 	<costList> <!--固定制作材料-->
-	  <Gold>2</Gold>
+	  <Cloth>30</Cloth>
    	</costList>
 	<statBases>  <!--工作量 防护 保温等-->   
 	<MaxHitPoints>350</MaxHitPoints>
-	<WorkToMake>60000</WorkToMake>
+	<WorkToMake>20000</WorkToMake>
 	<Mass>6</Mass>
 	<ArmorRating_Blunt>0.45</ArmorRating_Blunt> <!--写死钝击防护-->
     <ArmorRating_Sharp>0.80</ArmorRating_Sharp> <!--写死利器防护-->
@@ -41,7 +45,7 @@
 	   <SocialImpact>0.2</SocialImpact> <!--社交效果-->
     </equippedStatOffsets>
 	<thingCategories>
-	<li>Apparel</li>
+	<li>MunoRace_Clothing_ArmorHeadgear</li>
 	</thingCategories>
 	<apparel>
 	 <bodyPartGroups>

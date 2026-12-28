@@ -21,7 +21,7 @@
     </costList>
     <statBases>
       <MaxHitPoints>150</MaxHitPoints>
-      <WorkToMake>12000</WorkToMake>
+      <WorkToMake>8000</WorkToMake>
       <Mass>0.5</Mass>
       <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
@@ -35,7 +35,7 @@
       <SocialImpact>0.1</SocialImpact>
     </equippedStatOffsets>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_ArmorHeadgear</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

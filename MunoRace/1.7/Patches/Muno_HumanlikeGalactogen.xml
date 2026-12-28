@@ -6,7 +6,7 @@
         <xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
         <value>
           <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
-            <maxGalactogen>50</maxGalactogen>
+            <maxGalactogen>90</maxGalactogen>
             <minGalactogen>0</minGalactogen>
             <houseGalactogen>2</houseGalactogen>
             <GalactogenUIName>乳源质</GalactogenUIName>
@@ -19,7 +19,7 @@
         <xpath>Defs/ThingDef[defName!="Human" and defName!="MunoRace" and race/intelligence="Humanlike" and comps and not(comps/li[@Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen"])]/comps</xpath>
         <value>
           <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
-            <maxGalactogen>50</maxGalactogen>
+            <maxGalactogen>90</maxGalactogen>
             <minGalactogen>0</minGalactogen>
             <houseGalactogen>2</houseGalactogen>
             <GalactogenUIName>乳源质</GalactogenUIName>
@@ -32,7 +32,7 @@
         <xpath>Defs/AlienRace.ThingDef_AlienRace[defName!="MunoRace" and race/intelligence="Humanlike" and comps and not(comps/li[@Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen"])]/comps</xpath>
         <value>
           <li Class="MunoRaceLib.MunoComp.ThingCompProperties_Galactogen">
-            <maxGalactogen>50</maxGalactogen>
+            <maxGalactogen>90</maxGalactogen>
             <minGalactogen>0</minGalactogen>
             <houseGalactogen>2</houseGalactogen>
             <GalactogenUIName>乳源质</GalactogenUIName>

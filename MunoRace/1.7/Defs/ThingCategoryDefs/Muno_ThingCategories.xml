@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 缪诺服装总分类，挂在原版 Apparel 下。 -->
+  <ThingCategoryDef>
+    <defName>MunoRace_Clothing</defName>
+    <label>缪诺服装</label>
+    <parent>Apparel</parent>
+  </ThingCategoryDef>
+
+  <!-- 缪诺服装的子分类。 -->
+  <ThingCategoryDef>
+    <defName>MunoRace_Clothing_Armor</defName>
+    <label>缪诺护甲</label>
+    <parent>MunoRace_Clothing</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>MunoRace_Clothing_ArmorHeadgear</defName>
+    <label>缪诺头部护甲</label>
+    <parent>MunoRace_Clothing</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>MunoRace_Clothing_Headgear</defName>
+    <label>缪诺头饰</label>
+    <parent>MunoRace_Clothing</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>MunoRace_Clothing_Regular</defName>
+    <label>缪诺常服</label>
+    <parent>MunoRace_Clothing</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>MunoRace_Clothing_Utility</defName>
+    <label>缪诺功能装具</label>
+    <parent>MunoRace_Clothing</parent>
+  </ThingCategoryDef>
+</Defs>

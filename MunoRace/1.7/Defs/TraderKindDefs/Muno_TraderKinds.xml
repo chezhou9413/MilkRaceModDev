@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 缪诺特产商人：出售缪诺特有的材料、食品、药品、植入物和武器模块。 -->
+  <TraderKindDef>
+    <defName>MunoRace_MunoSpecialtyTrader</defName>
+    <label>缪诺特产商人</label>
+    <stockGenerators>
+      <!-- 交易货币 -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>800~1500</countRange>
+      </li>
+
+      <!-- 缪诺材料 -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_MunoMilk</thingDef>
+        <countRange>30~60</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_MunoWhey</thingDef>
+        <countRange>60~120</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_ConcentratedMulacte</thingDef>
+        <countRange>8~16</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_BiologicalMaterials</thingDef>
+        <countRange>20~50</countRange>
+      </li>
+
+      <!-- 缪诺食品与药品 -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_MilkTablets</thingDef>
+        <countRange>6~12</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_IceCream</thingDef>
+        <countRange>5~10</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_MolecularCuisine</thingDef>
+        <countRange>1~1</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_Potion</thingDef>
+        <countRange>2~6</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_MilkMedicine</thingDef>
+        <countRange>5~12</countRange>
+      </li>
+
+      <!-- 缪诺植入物与武器模块 -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_LactationChip</thingDef>
+        <countRange>1~1</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_Module_Coil</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_Module_ReturnSpring</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_Module_Battery</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_Disabler</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+
+      <!-- 收购：沿用原版外来者商人的常见收购规则 -->
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Art</tag>
+      </li>
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>ImplantEmpireCommon</tag>
+      </li>
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>ImplantEmpireRoyal</tag>
+      </li>
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>MusicalInstrument</tag>
+      </li>
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>UtilitySpecial</tag>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+</Defs>

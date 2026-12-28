@@ -22,7 +22,7 @@
     </stuffCategories>
     <statBases>
       <MaxHitPoints>90</MaxHitPoints>
-      <WorkToMake>7000</WorkToMake>
+      <WorkToMake>1200</WorkToMake>
       <Mass>0.6</Mass>
       <StuffEffectMultiplierArmor>0.05</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.1</StuffEffectMultiplierInsulation_Cold>
@@ -31,7 +31,7 @@
     </statBases>
     <generateCommonality>0.05</generateCommonality>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_Regular</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

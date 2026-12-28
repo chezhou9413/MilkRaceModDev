@@ -18,7 +18,7 @@
     <biostatCpx>1</biostatCpx>
     <biostatMet>1</biostatMet>
     <customEffectDescriptions>
-      <li>赋予跨种族通用的乳源质储腺能力（基础容量 50，基础恢复 2/时）。</li>
+      <li>赋予跨种族通用的乳源质储腺能力（基础容量 90，基础恢复 2/时）。</li>
       <li>允许使用乳源质强化药水、植入缪诺泌乳芯片以及产奶/浓浆提取。</li>
     </customEffectDescriptions>
   </GeneDef>

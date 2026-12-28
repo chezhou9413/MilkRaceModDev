@@ -42,7 +42,7 @@
       <displayPriority>219</displayPriority>
     </recipeMaker>
     <thingCategories>
-      <li>ApparelUtility</li>
+      <li>MunoRace_Clothing_Utility</li>
     </thingCategories>
     <apparel>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/FirefoamPack/FirefoamPack</wornGraphicPath>

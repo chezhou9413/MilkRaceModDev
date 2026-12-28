@@ -37,7 +37,7 @@
 	   <SocialImpact>0.2</SocialImpact> <!--社交效果-->
     </equippedStatOffsets>
 	<thingCategories>
-	<li>Apparel</li>
+	<li>MunoRace_Clothing_ArmorHeadgear</li>
 	</thingCategories>
 	<apparel>
 	 <bodyPartGroups>

@@ -23,7 +23,7 @@
     </stuffCategories>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>10000</WorkToMake>
+      <WorkToMake>1200</WorkToMake>
       <Mass>1.5</Mass>
       <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.2</StuffEffectMultiplierInsulation_Cold>
@@ -36,7 +36,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_Utility</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

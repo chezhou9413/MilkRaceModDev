@@ -28,7 +28,7 @@
    	</costList>
 	<statBases>  <!--工作量 防护 保温等-->   
 	<MaxHitPoints>350</MaxHitPoints>
-	<WorkToMake>60000</WorkToMake>
+	<WorkToMake>15750</WorkToMake>
 	<Mass>6</Mass>
 	<ArmorRating_Blunt>0.45</ArmorRating_Blunt> <!--写死钝击防护-->
     <ArmorRating_Sharp>0.96</ArmorRating_Sharp> <!--写死利器防护-->
@@ -42,7 +42,7 @@
 	   <SocialImpact>0.2</SocialImpact> <!--社交效果-->
     </equippedStatOffsets>
 	<thingCategories>
-	<li>Apparel</li>
+	<li>MunoRace_Clothing_ArmorHeadgear</li>
 	</thingCategories>
 	<apparel>
 	 <bodyPartGroups>

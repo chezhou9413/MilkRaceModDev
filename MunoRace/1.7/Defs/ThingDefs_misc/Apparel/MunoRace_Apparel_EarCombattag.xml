@@ -22,7 +22,7 @@
     </costList>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
-      <WorkToMake>2000</WorkToMake>
+      <WorkToMake>1200</WorkToMake>
       <Mass>0.05</Mass>
       <EquipDelay>1</EquipDelay>
     </statBases>
@@ -31,7 +31,7 @@
       <SocialImpact>0.05</SocialImpact>
     </equippedStatOffsets>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_Headgear</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

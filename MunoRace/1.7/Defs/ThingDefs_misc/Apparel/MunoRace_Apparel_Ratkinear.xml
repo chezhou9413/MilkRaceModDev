@@ -23,7 +23,7 @@
     </stuffCategories>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>
-      <WorkToMake>8000</WorkToMake>
+      <WorkToMake>1200</WorkToMake>
       <Mass>0.2</Mass>
       <StuffEffectMultiplierArmor>0.08</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.1</StuffEffectMultiplierInsulation_Cold>
@@ -35,7 +35,7 @@
       <SocialImpact>0.1</SocialImpact>
     </equippedStatOffsets>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_Headgear</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

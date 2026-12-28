@@ -11,7 +11,7 @@ namespace MunoRaceLib.MunoComp
     //定义乳源质组件的基础容量、恢复速度与界面文本配置。
     public class ThingCompProperties_Galactogen : CompProperties
     {
-        public float maxGalactogen = 50f;
+        public float maxGalactogen = 90f;
         public float minGalactogen = 0f;
         public float houseGalactogen = 2f;
         public string GalactogenUIName;
@@ -29,7 +29,7 @@ namespace MunoRaceLib.MunoComp
     {
         private const float GalactogenPerNutrition = 100f;
 
-        public float MaxGalactogen = 50f;
+        public float MaxGalactogen = 90f;
         public float MinGalactogen = 0f;
         public float HouseGalactogen = 2f;
         public float CurrentGalactogen;
@@ -217,7 +217,7 @@ namespace MunoRaceLib.MunoComp
         public override void PostExposeData()
         {
             base.PostExposeData();
-            Scribe_Values.Look(ref MaxGalactogen, "MaxGalactogen", 50f);
+            Scribe_Values.Look(ref MaxGalactogen, "MaxGalactogen", 90f);
             Scribe_Values.Look(ref MinGalactogen, "MinGalactogen", 0f);
             Scribe_Values.Look(ref HouseGalactogen, "HouseGalactogen", 2f);
             Scribe_Values.Look(ref CurrentGalactogen, "CurrentGalactogen", 0f);

@@ -41,7 +41,7 @@
 	   <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset> <!--压制奴隶系数 可以不填 直接+百分比-->
     </equippedStatOffsets>
 	<thingCategories> <!--分类--> 
-	<li>Apparel</li>
+	<li>MunoRace_Clothing_Armor</li>
 	</thingCategories>
 	<apparel>
 	 <bodyPartGroups> <!--覆盖部位--> 

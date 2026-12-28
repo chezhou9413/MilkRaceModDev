@@ -30,7 +30,7 @@
       <EquipDelay>2</EquipDelay>
     </statBases>
     <thingCategories>
-      <li>ApparelUtility</li>
+      <li>MunoRace_Clothing_Utility</li>
     </thingCategories>
     <apparel>
       <wornGraphicPath>Apparel/GalactogenTank/MunoRace_Apparel_GalactogenTank</wornGraphicPath>

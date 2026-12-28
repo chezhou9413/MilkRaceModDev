@@ -34,7 +34,7 @@
     </statBases>
     <generateCommonality>0.03</generateCommonality>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_Armor</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

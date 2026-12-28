@@ -43,7 +43,7 @@
       <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.68</VacuumResistance>
     </equippedStatOffsets>
     <thingCategories>
-      <li>Apparel</li>
+      <li>MunoRace_Clothing_ArmorHeadgear</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>

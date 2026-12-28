@@ -42,7 +42,7 @@
     </recipeMaker>
     <tickerType>Normal</tickerType>
     <thingCategories>
-      <li>ApparelUtility</li>
+      <li>MunoRace_Clothing_Utility</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>

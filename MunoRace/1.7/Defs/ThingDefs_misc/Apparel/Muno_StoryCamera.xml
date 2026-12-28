@@ -17,7 +17,7 @@
       <drawSize>0.65</drawSize>
     </graphicData>
     <statBases><MaxHitPoints>180</MaxHitPoints><Mass>1.5</Mass><EquipDelay>2</EquipDelay><WorkToMake>4000</WorkToMake><MarketValue>180</MarketValue></statBases>
-    <thingCategories><li>Apparel</li></thingCategories>
+    <thingCategories><li>MunoRace_Clothing_Utility</li></thingCategories>
     <generateCommonality>0</generateCommonality>
     <costList><Steel>40</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
     <recipeMaker><recipeUsers><li>TableMachining</li></recipeUsers><researchPrerequisite>Machining</researchPrerequisite><skillRequirements><Crafting>3</Crafting></skillRequirements></recipeMaker>

@@ -23,10 +23,13 @@
 	<maskPath>Apparel/MaidArmour/MunoRace_Apparel_MaidArmour_m</maskPath>
 			<drawSize>1.1</drawSize>			<!--物品渲染大小-->
 		</graphicData>
+		<costStuffCount>100</costStuffCount>			<!--任意金属材料-->
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
 		<costList>			<!--固定制作材料-->
-			<ComponentSpacer>1</ComponentSpacer>
-			<Plasteel>100</Plasteel>
-			<MunoRace_BiologicalMaterials>30</MunoRace_BiologicalMaterials>
+			<Cloth>80</Cloth>
+			<ComponentIndustrial>1</ComponentIndustrial>
 		</costList>
 		<statBases>			<!--工作量 防护 保温等-->
 			<MaxHitPoints>150</MaxHitPoints>
@@ -45,7 +48,7 @@
 			<SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>			<!--压制奴隶系数 可以不填 直接+百分比-->
 		</equippedStatOffsets>
 		<thingCategories>			<!--分类-->
-			<li>Apparel</li>
+			<li>MunoRace_Clothing_Armor</li>
 		</thingCategories>
 		<apparel>
 			<bodyPartGroups>				<!--覆盖部位-->

@@ -26,7 +26,7 @@
     </stuffCategories>
 	<statBases>  <!--工作量 防护 保温等-->   
 	 <MaxHitPoints>110</MaxHitPoints>
-	 <WorkToMake>20000</WorkToMake> <!--工作量-->   
+	 <WorkToMake>1200</WorkToMake> <!--工作量-->   
 	 <Mass>0.5</Mass>
       <StuffEffectMultiplierArmor>0.08</StuffEffectMultiplierArmor> <!--对护甲的材料系数-->
 	  <StuffEffectMultiplierInsulation_Cold>0.1</StuffEffectMultiplierInsulation_Cold> <!--对寒冷的材料系数-->     
@@ -38,7 +38,7 @@
 	   <SocialImpact>0.2</SocialImpact> <!--社交效果-->
     </equippedStatOffsets>
 	<thingCategories>
-	<li>Apparel</li>
+	<li>MunoRace_Clothing_Headgear</li>
 	</thingCategories>
 	<apparel>
 	 <bodyPartGroups>

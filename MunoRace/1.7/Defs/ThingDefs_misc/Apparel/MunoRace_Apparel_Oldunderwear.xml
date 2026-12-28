@@ -26,7 +26,7 @@
     </stuffCategories>
 	<statBases>  <!--工作量 防护 保温等-->   
 	 <MaxHitPoints>100</MaxHitPoints>
-	 <WorkToMake>10000</WorkToMake> <!--工作量-->   
+	 <WorkToMake>1200</WorkToMake> <!--工作量-->   
 	 <Mass>1.5</Mass>
       <StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor> <!--对护甲的材料系数-->
 	  <StuffEffectMultiplierInsulation_Cold>0.1</StuffEffectMultiplierInsulation_Cold> <!--对寒冷的材料系数-->     
@@ -39,7 +39,7 @@
 	   <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset> <!--压制奴隶系数 可以不填 直接+百分比-->
     </equippedStatOffsets>
 	<thingCategories> <!--分类--> 
-	<li>Apparel</li>
+	<li>MunoRace_Clothing_Regular</li>
 	</thingCategories>
 	<apparel>
 	 <bodyPartGroups> <!--覆盖部位--> 
