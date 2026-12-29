@@ -24,4 +24,29 @@
     </comps>
   </HediffDef>
 
+  <HediffDef>
+    <defName>Muno_CombatSatiety</defName>
+    <label>战斗奶片饱腹</label>
+    <description>战斗奶片持续供给能量，维持饱腹并缓解战斗压力。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.8,0.42)</defaultLabelColor>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <hungerRateFactor>0</hungerRateFactor>
+        <statOffsets>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <!-- 每小时 2500 刻，重复食用刷新剩余时间。 -->
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
 </Defs>
