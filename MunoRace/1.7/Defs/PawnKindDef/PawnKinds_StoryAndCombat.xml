@@ -48,6 +48,18 @@
     <weaponMoney>2500</weaponMoney>
   </PawnKindDef>
 
+  <!-- 许可派出的轻装队沿用突击守卫的武器和训练，不改变常规袭击编队。 -->
+  <PawnKindDef ParentName="MunoRace_AssaultGuardBase">
+    <defName>MunoRace_MaidRaider</defName>
+    <label>缪诺突袭队员</label>
+    <labelPlural>缪诺突袭队员</labelPlural>
+    <apparelRequired Inherit="False">
+      <li>MunoRace_Apparel_Battlelining</li>
+      <li>MunoRace_Apparel_MaidArmours</li>
+      <li>MunoRace_Apparel_Maidhelmet</li>
+    </apparelRequired>
+  </PawnKindDef>
+
   <PawnKindDef ParentName="MunoRace_AssaultGuardBase">
     <defName>MunoRace_HeavyGuard</defName>
     <label>缪诺重装守卫</label>

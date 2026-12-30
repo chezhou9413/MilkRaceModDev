@@ -2,7 +2,7 @@
 <Defs>
 
 <!-- 强化药水 -->
-  <ThingDef ParentName="ResourceBase">
+  <ThingDef ParentName="ResourceBase" Name="Muno_PotionBase">
     <defName>MunoRace_Potion</defName>
     <label>强化药水</label>
     <description>可以强化缪诺乳源质储量，积累速度的药水，药水效果随着使用次数逐渐递增，多次使用后会出现副作用。</description>
@@ -48,6 +48,35 @@
     </comps>
   </ThingDef>
 
-
-
+  <ThingDef ParentName="Muno_PotionBase">
+    <defName>MunoRace_RegressionPotion</defName>
+    <label>乳源质退化药水</label>
+    <description>降低一级乳源质增幅，超出新溢出上限的乳源质会流失。最低一级增幅会被完全消除。失控触手甲剥离期间无法使用。</description>
+    <graphicData>
+      <color>(120,205,255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <WorkToMake>900</WorkToMake>
+    </statBases>
+    <costList Inherit="False">
+      <Neutroamine>2</Neutroamine>
+      <MunoRace_MilkMedicine>1</MunoRace_MilkMedicine>
+    </costList>
+    <recipeMaker>
+      <displayPriority>2202</displayPriority>
+    </recipeMaker>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>服用乳源质退化药水</useLabel>
+        <useDuration>100</useDuration>
+      </li>
+      <li Class="MunoRaceLib.MunoComp.CompProperties_ReduceGalactogen">
+        <stagesToRemove>1</stagesToRemove>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
 </Defs>

@@ -2,7 +2,7 @@
 <Defs>
 
 
-  <ThingDef ParentName="ResourceBase">
+  <ThingDef ParentName="ResourceBase" Name="Muno_MilkTabletsBase">
     <defName>MunoRace_MilkTablets</defName>
     <label>缪诺乳奶片</label>
     <description>按照缪诺中流传的配方制作的缓释压缩奶片，能量异常充足，能够人食用者较长时间内无需进食</description>
@@ -25,9 +25,6 @@
       <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
       <WorkToMake>1200</WorkToMake>
     </statBases>
-    <comps>
-      <li Class="CompProperties_Forbiddable" />
-    </comps>
     <ingestible>
       <preferability>DesperateOnly</preferability>
       <foodType>Processed</foodType>
@@ -58,4 +55,37 @@
     </recipeMaker>
   </ThingDef>
 
+  <ThingDef ParentName="Muno_MilkTabletsBase">
+    <defName>MunoRace_CombatMilkTablets</defName>
+    <label>缪诺高级战斗奶片</label>
+    <description>用乳源质浓浆和缪诺乳药液强化的单兵口粮。食用后立即恢复20%休息度，接下来12小时内饱食度不会自然下降，精神崩溃阈值降低5个百分点。</description>
+    <graphicData>
+      <color>(255,193,100)</color>
+    </graphicData>
+    <statBases>
+      <Nutrition>2</Nutrition>
+      <MarketValue>100</MarketValue>
+      <WorkToMake>1800</WorkToMake>
+    </statBases>
+    <ingestible>
+      <outcomeDoers Inherit="False">
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>Muno_CombatSatiety</hediffDef>
+          <severity>1</severity>
+        </li>
+        <li Class="MunoRaceLib.MunoComp.IngestionOutcomeDoer_OffsetNeedPercent">
+          <need>Rest</need>
+          <offset>0.2</offset>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <costList Inherit="False">
+      <MunoRace_MilkTablets>1</MunoRace_MilkTablets>
+      <MunoRace_MilkMedicine>1</MunoRace_MilkMedicine>
+      <MunoRace_ConcentratedMulacte>10</MunoRace_ConcentratedMulacte>
+    </costList>
+    <recipeMaker>
+      <displayPriority>311</displayPriority>
+    </recipeMaker>
+  </ThingDef>
 </Defs>

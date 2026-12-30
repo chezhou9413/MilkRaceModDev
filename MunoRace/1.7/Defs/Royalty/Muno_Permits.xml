@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 许可点用于解锁，冷却结束后免费调用，提前调用才消耗荣誉。 -->
+  <RoyalTitlePermitDef Name="Muno_PermitBase" Abstract="True">
+    <faction>MunoColony_Faction</faction>
+    <permitPointCost>1</permitPointCost>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef Name="Muno_SupplyBase" ParentName="Muno_PermitBase" Abstract="True">
+    <workerClass>RoyalTitlePermitWorker_DropResources</workerClass>
+    <usableOnWorldMap>true</usableOnWorldMap>
+    <cooldownDays>45</cooldownDays>
+    <royalAid>
+      <targetingRange>39.9</targetingRange>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <!-- 原版许可升级后替代前一级，补给内容由当前许可决定。 -->
+  <RoyalTitlePermitDef ParentName="Muno_SupplyBase">
+    <defName>Muno_FoodDrop</defName>
+    <label>缪诺食品补给</label>
+    <description>请求缪诺聚落空投500份缪诺乳和100份缪诺雪糕。远行队也能接收补给。</description>
+    <minTitle>Muno_Assistant</minTitle>
+    <uiPosition>(0,0)</uiPosition>
+    <royalAid>
+      <favorCost>4</favorCost>
+      <itemsToDrop>
+        <MunoRace_MunoMilk>500</MunoRace_MunoMilk>
+        <MunoRace_IceCream>100</MunoRace_IceCream>
+      </itemsToDrop>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef ParentName="Muno_SupplyBase">
+    <defName>Muno_MedicineDrop</defName>
+    <label>缪诺药物补给</label>
+    <description>将食品补给升级为药物补给。每次空投25包缪诺乳药液和5瓶强化药水。</description>
+    <minTitle>Muno_SeniorAssistant</minTitle>
+    <prerequisite>Muno_FoodDrop</prerequisite>
+    <uiPosition>(1,0)</uiPosition>
+    <royalAid>
+      <favorCost>6</favorCost>
+      <itemsToDrop>
+        <MunoRace_MilkMedicine>25</MunoRace_MilkMedicine>
+        <MunoRace_Potion>5</MunoRace_Potion>
+      </itemsToDrop>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef ParentName="Muno_SupplyBase">
+    <defName>Muno_CombatFoodDrop</defName>
+    <label>缪诺战斗食品补给</label>
+    <description>将药物补给升级为战斗食品补给。每次空投20份缪诺乳奶片。</description>
+    <minTitle>Muno_ImportantCollaborator</minTitle>
+    <prerequisite>Muno_MedicineDrop</prerequisite>
+    <uiPosition>(2,0)</uiPosition>
+    <royalAid>
+      <favorCost>8</favorCost>
+      <itemsToDrop>
+        <MunoRace_MilkTablets>20</MunoRace_MilkTablets>
+      </itemsToDrop>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef Name="Muno_MilitaryPermitBase" ParentName="Muno_PermitBase" Abstract="True">
+    <layerBlacklist>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Orbit</li>
+    </layerBlacklist>
+  </RoyalTitlePermitDef>
+
+  <!-- 横轴为玩家所有基地的总财富，纵轴为基础人数以外的增援人数。 -->
+  <RoyalTitlePermitDef ParentName="Muno_MilitaryPermitBase">
+    <defName>Muno_CallRaiders</defName>
+    <label>缪诺突袭队增援</label>
+    <description>呼叫配备女仆装甲和女仆头盔的突袭队前来支援。聚落根据你的殖民地财富派出3至8名队员。</description>
+    <workerClass>MunoRaceLib.MunoPermits.PermitWorker_Reinforcements</workerClass>
+    <minTitle>Muno_Assistant</minTitle>
+    <uiPosition>(0,1)</uiPosition>
+    <cooldownDays>40</cooldownDays>
+    <royalAid Class="MunoRaceLib.MunoPermits.MunoRoyalAid">
+      <favorCost>4</favorCost>
+      <targetingRange>39.9</targetingRange>
+      <pawnKindDef>MunoRace_MaidRaider</pawnKindDef>
+      <pawnCount>3</pawnCount>
+      <additionalPawnsByWealth>
+        <points>
+          <li>(0,0)</li>
+          <li>(100000,1)</li>
+          <li>(300000,3)</li>
+          <li>(600000,5)</li>
+        </points>
+      </additionalPawnsByWealth>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef ParentName="Muno_MilitaryPermitBase">
+    <defName>Muno_CallHeavyRaiders</defName>
+    <label>缪诺重装突袭队增援</label>
+    <description>将突袭队升级为重装突袭队。每支队伍统一配备重型动力甲或触手甲，根据殖民地财富派出3至6名队员。</description>
+    <workerClass>MunoRaceLib.MunoPermits.PermitWorker_Reinforcements</workerClass>
+    <minTitle>Muno_ImportantCollaborator</minTitle>
+    <prerequisite>Muno_CallRaiders</prerequisite>
+    <uiPosition>(1,1)</uiPosition>
+    <cooldownDays>60</cooldownDays>
+    <royalAid Class="MunoRaceLib.MunoPermits.MunoRoyalAid">
+      <favorCost>8</favorCost>
+      <targetingRange>39.9</targetingRange>
+      <overrideAcceptableTemperatureRange>-80~50</overrideAcceptableTemperatureRange>
+      <pawnKindDef>MunoRace_HeavyGuard</pawnKindDef>
+      <alternatePawnKind>MunoRace_AssaultGuard</alternatePawnKind>
+      <alternateChance>0.5</alternateChance>
+      <pawnCount>3</pawnCount>
+      <additionalPawnsByWealth>
+        <points>
+          <li>(0,0)</li>
+          <li>(100000,1)</li>
+          <li>(300000,2)</li>
+          <li>(600000,3)</li>
+        </points>
+      </additionalPawnsByWealth>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <!-- 以下三个许可独立解锁。光束半径和火焰伤害由原版轨道能量光束决定。 -->
+  <RoyalTitlePermitDef ParentName="Muno_MilitaryPermitBase">
+    <defName>Muno_OrbitalLaser</defName>
+    <label>缪诺轨道激光打击</label>
+    <description>请求缪诺聚落用轨道能量光束照射指定地点。光束会在半径15格内引燃地面并灼烧目标，友军也会受伤。</description>
+    <workerClass>MunoRaceLib.MunoPermits.PermitWorker_OrbitalLaser</workerClass>
+    <minTitle>Muno_JuniorCollaborator</minTitle>
+    <uiPosition>(0,2)</uiPosition>
+    <cooldownDays>60</cooldownDays>
+    <royalAid Class="MunoRaceLib.MunoPermits.MunoRoyalAid">
+      <favorCost>10</favorCost>
+      <targetingRange>44.9</targetingRange>
+      <beamDurationTicks>600</beamDurationTicks>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef ParentName="Muno_PermitBase">
+    <defName>Muno_CallShuttle</defName>
+    <label>缪诺穿梭机接送</label>
+    <description>派遣一架缪诺穿梭机接送人员、动物和货物，航程为70个世界格。完成运输后穿梭机返回聚落。远行队也能呼叫接送。</description>
+    <workerClass>MunoRaceLib.MunoPermits.PermitWorker_Shuttle</workerClass>
+    <minTitle>Muno_SeniorAssistant</minTitle>
+    <uiPosition>(0,3)</uiPosition>
+    <cooldownDays>40</cooldownDays>
+    <usableOnWorldMap>true</usableOnWorldMap>
+    <royalAid Class="MunoRaceLib.MunoPermits.MunoRoyalAid">
+      <favorCost>8</favorCost>
+      <targetingRange>44.9</targetingRange>
+      <targetingRequireLOS>false</targetingRequireLOS>
+      <shipDef>Muno_Ship_Shuttle</shipDef>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef ParentName="Muno_PermitBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>Muno_GrantShuttle</defName>
+    <label>获赠缪诺穿梭机</label>
+    <description>请求缪诺聚落交付一架归殖民地所有的民用穿梭机。机上备有100单位化合燃料，后续由殖民地自行补给。</description>
+    <workerClass>MunoRaceLib.MunoPermits.PermitWorker_Shuttle</workerClass>
+    <minTitle>Muno_SeniorCollaborator</minTitle>
+    <uiPosition>(0,4)</uiPosition>
+    <cooldownDays>120</cooldownDays>
+    <royalAid Class="MunoRaceLib.MunoPermits.MunoRoyalAid">
+      <favorCost>20</favorCost>
+      <targetingRange>44.9</targetingRange>
+      <targetingRequireLOS>false</targetingRequireLOS>
+      <shipDef>Muno_Ship_PassengerShuttle</shipDef>
+      <initialFuel>100</initialFuel>
+    </royalAid>
+  </RoyalTitlePermitDef>
+</Defs>
