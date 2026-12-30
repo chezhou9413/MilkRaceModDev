@@ -6,6 +6,7 @@
         <xpath>/Defs/JoyGiverDef[defName="EatChocolate"]/thingDefs</xpath>
         <value>
             <li>MunoRace_IceCream</li>
+            <li>MunoRace_MilkChocolate</li>
         </value>
     </Operation>
 

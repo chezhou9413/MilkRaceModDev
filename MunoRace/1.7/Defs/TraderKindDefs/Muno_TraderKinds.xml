@@ -39,6 +39,10 @@
         <countRange>5~10</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
+        <thingDef>MunoRace_MilkChocolate</thingDef>
+        <countRange>4~8</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
         <thingDef>MunoRace_MolecularCuisine</thingDef>
         <countRange>1~1</countRange>
       </li>

@@ -1492,7 +1492,7 @@
       <li>Ultratech</li>
     </weaponClasses>
     <statBases>
-      <WorkToMake>90000</WorkToMake>
+      <WorkToMake>40000</WorkToMake>
       <Mass>13</Mass>
       <AccuracyTouch>0.72</AccuracyTouch>
       <AccuracyShort>0.78</AccuracyShort>
@@ -1659,7 +1659,7 @@
       <li>Ultratech</li>
     </weaponClasses>
     <statBases>
-      <WorkToMake>120000</WorkToMake>
+      <WorkToMake>60000</WorkToMake>
       <Mass>13</Mass>
       <AccuracyTouch>0.68</AccuracyTouch>
       <AccuracyShort>0.85</AccuracyShort>
@@ -1825,7 +1825,7 @@
       <li>Ultratech</li>
     </weaponClasses>
     <statBases>
-      <WorkToMake>90000</WorkToMake>
+      <WorkToMake>30000</WorkToMake>
       <Mass>1.8</Mass>
       <AccuracyTouch>0.89</AccuracyTouch>
       <AccuracyShort>0.92</AccuracyShort>
@@ -1936,7 +1936,7 @@
       <li>Ultratech</li>
     </weaponClasses>
     <statBases>
-      <WorkToMake>90000</WorkToMake>
+      <WorkToMake>60000</WorkToMake>
       <Mass>13</Mass>
       <AccuracyTouch>0.72</AccuracyTouch>
       <AccuracyShort>0.78</AccuracyShort>

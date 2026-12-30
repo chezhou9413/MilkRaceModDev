@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 缪诺乳巧克力：用缪诺乳和巧克力在灶台制作。 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>MunoRace_MilkChocolate</defName>
+    <label>缪诺乳巧克力</label>
+    <description>以缪诺乳和可可混合调制而成的缪诺乳巧克力。入口浓郁丝滑，独特的复合甜味在口腔扩散，能带来媲美奢侈美食的满足感。</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Item/Resource/MunoRace_MilkChocolate</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.88</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>15</MarketValue>
+      <Mass>0.08</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>8</DeteriorationRate>
+      <Nutrition>0.2</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+      <WorkToMake>400</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+    <ingestible>
+      <preferability>DesperateOnly</preferability>
+      <foodType>Processed</foodType>
+      <joy>0.2</joy>
+      <joyKind>Gluttonous</joyKind>
+      <tasteThought>AteLavishMeal</tasteThought>
+      <maxNumToIngestAtOnce>4</maxNumToIngestAtOnce>
+      <defaultNumToIngestAtOnce>4</defaultNumToIngestAtOnce>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <thingCategories>
+      <li>Foods</li>
+    </thingCategories>
+    <costList>
+      <MunoRace_MunoMilk>5</MunoRace_MunoMilk>
+      <Chocolate>1</Chocolate>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Muno_MilkFood</researchPrerequisite>
+      <workSkill>Cooking</workSkill>
+      <recipeUsers>
+        <li>ElectricStove</li>
+        <li>FueledStove</li>
+      </recipeUsers>
+      <displayPriority>301</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 缪诺儿童连衣裙 -->
+  <ThingDef ParentName="ChildApparelMakeableBase">
+    <defName>MunoRace_Apparel_ChildrenDress</defName>
+    <label>缪诺儿童连衣裙</label>
+    <description>为缪诺的孩子们裁制的连衣裙。裙摆蓬松，领口系着青绿色的饰结，轻便又合身。</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Apparel/ChildrenDress/MunoRace_Apparel_ChildrenDress</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Apparel/ChildrenDress/MunoRace_Apparel_ChildrenDress_m</maskPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costStuffCount>30</costStuffCount>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <WorkToMake>2000</WorkToMake>
+      <Mass>0.2</Mass>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.22</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.1</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>MunoRace_Clothing_Children</li>
+    </thingCategories>
+    <tradeTags Inherit="False">
+      <li>BasicClothing</li>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/ChildrenDress/MunoRace_Apparel_ChildrenDress</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>Muno_ApparelBasic</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>MunoRace_WorkBench</li>
+      </recipeUsers>
+      <displayPriority>213</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 缪诺儿童大衣 -->
+  <ThingDef ParentName="ChildApparelMakeableBase">
+    <defName>MunoRace_Apparel_ChildrenOvercoat</defName>
+    <label>缪诺儿童大衣</label>
+    <description>为缪诺的孩子们裁制的保暖大衣。厚实的绒毛领口和袖口能挡住风雪，适合在寒冷地区穿着。</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Apparel/ChildrenOvercoat/MunoRace_Apparel_ChildrenOvercoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Apparel/ChildrenOvercoat/MunoRace_Apparel_ChildrenOvercoat_m</maskPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costStuffCount>40</costStuffCount>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>6400</WorkToMake>
+      <Mass>1</Mass>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>1.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>MunoRace_Clothing_Children</li>
+    </thingCategories>
+    <tradeTags Inherit="False">
+      <li>BasicClothing</li>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/ChildrenOvercoat/MunoRace_Apparel_ChildrenOvercoat</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers Inherit="False">
+        <li>Shell</li>
+      </layers>
+      <anyTechLevelCanUseForWarmth>true</anyTechLevelCanUseForWarmth>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>Muno_ApparelBasic</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>MunoRace_WorkBench</li>
+      </recipeUsers>
+      <displayPriority>214</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="ChezhouLib.comp.ApparelAddBodyAddonCompProperties">
+        <targetRaces>
+          <li>MunoRace</li>
+        </targetRaces>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

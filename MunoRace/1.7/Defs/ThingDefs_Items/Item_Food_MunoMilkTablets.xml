@@ -58,9 +58,10 @@
   <ThingDef ParentName="Muno_MilkTabletsBase">
     <defName>MunoRace_CombatMilkTablets</defName>
     <label>缪诺高级战斗奶片</label>
-    <description>用乳源质浓浆和缪诺乳药液强化的单兵口粮。食用后立即恢复20%休息度，接下来12小时内饱食度不会自然下降，精神崩溃阈值降低5个百分点。</description>
+    <description>用乳源质浓浆和缪诺乳药液强化的战斗用的缓释压缩奶片。内含的成分能消除疲劳，能量异常充足，能够人食用者较长时间内无需进食，还有镇定的功效。</description>
     <graphicData>
-      <color>(255,193,100)</color>
+    <texPath>Item/Resource/MunoRace_CombatMilkTablets</texPath>
+    <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
       <Nutrition>2</Nutrition>

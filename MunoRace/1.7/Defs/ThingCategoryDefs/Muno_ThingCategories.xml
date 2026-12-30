@@ -33,6 +33,12 @@
   </ThingCategoryDef>
 
   <ThingCategoryDef>
+    <defName>MunoRace_Clothing_Children</defName>
+    <label>缪诺童装</label>
+    <parent>MunoRace_Clothing</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
     <defName>MunoRace_Clothing_Utility</defName>
     <label>缪诺功能装具</label>
     <parent>MunoRace_Clothing</parent>
