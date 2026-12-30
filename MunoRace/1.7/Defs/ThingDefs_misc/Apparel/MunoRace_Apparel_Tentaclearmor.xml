@@ -48,6 +48,10 @@
 	<thingCategories> <!--分类--> 
 	<li>MunoRace_Clothing_Armor</li>
 	</thingCategories>
+	<tradeTags>
+	  <li>Armor</li>
+	  <li>HiTechArmor</li>
+	</tradeTags>
 	<apparel>
 	 <bodyPartGroups> <!--覆盖部位--> 
 	    <li>Torso</li>
@@ -92,9 +96,6 @@
       </li>            
   </comps>
 	
-	<!-- <tradeTags>
-      <li>BasicClothing</li>
-    </tradeTags> --> <!--贸易标签-->
 	</ThingDef>
     
 </Defs>

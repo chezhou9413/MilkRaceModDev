@@ -2,8 +2,8 @@
 <Defs>
   <StorytellerDef ParentName="BaseStoryteller">
     <defName>Muno_Storyteller_War</defName>
-    <label>测试 1</label>
-    <description>将兰迪的随机与卡桑德拉的危机节奏直接拼在一起的战狂叙事者。兰迪的随机事件池保留的同时运转卡桑德拉的威胁周期，危机将会接连不断，访客、委托和其他随机事件也会更加密集。</description>
+    <label>格兰西尔</label>
+    <description>作为突袭队骨干队员，跟随缪诺船队抵达过数不清的星球，执行了数不清的任务，格兰西尔快节奏的亲历了各种各样的事件，她的快节奏故事中既有随机中也有规律，二者会混合着出现，危机将会接连不断，访客、委托和其他随机事件也会更加密集。</description>
     <portraitLarge>UI/Storytellers/Muno_Storyteller_WarLarge</portraitLarge>
     <portraitTiny>UI/Storytellers/Muno_Storyteller_WarTiny</portraitTiny>
     <listOrder>50</listOrder>
@@ -259,8 +259,8 @@
   </StorytellerDef>
   <StorytellerDef ParentName="BaseStoryteller">
     <defName>Muno_Storyteller_Peace</defName>
-    <label>测试 2</label>
-    <description>温和版加强兰迪的和平叙事者。随机事件更频繁，日常事件、商队访客和自然委托更多，威胁类事件与袭击更少。\n\n从第 15 天起，每 15 天会保底收到一次「保护突袭队员」邀请。</description>
+    <label>西里尔</label>
+    <description>作为和亲公主，西里尔能极为优雅的处理社交关系，也有能力面对混乱的边缘世界出现的各种变数、各种琐事，而西里尔心里深处也没有忘记同化计划赋予的职责，她积极的推动边缘世界与缪诺聚落的融合，她的故事里主旋律是相对和平的，随机事件更频繁，日常事件、商队访客和自然委托更多，与缪诺聚落的接触更多，威胁类事件与袭击更少。</description>
     <portraitLarge>UI/Storytellers/Muno_Storyteller_PeaceLarge</portraitLarge>
     <portraitTiny>UI/Storytellers/Muno_Storyteller_PeaceTiny</portraitTiny>
     <listOrder>60</listOrder>

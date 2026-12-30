@@ -155,7 +155,14 @@
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_ConcentratedMulacte</thingDef><countRange>8~16</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_BiologicalMaterials</thingDef><countRange>20~50</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_MilkTablets</thingDef><countRange>6~12</countRange></li>
-<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_IceCream</thingDef><countRange>5~10</countRange></li></stockGenerators>
+<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_IceCream</thingDef><countRange>5~10</countRange></li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Clothing</tag>
+        </li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Armor</tag>
+        </li>
+      </stockGenerators>
   </TraderKindDef>
   <!-- 缪诺战斗补给商队：沿用原版战斗补给货单，并增加缪诺药品和武器模块。 -->
   <TraderKindDef>
@@ -248,7 +255,14 @@
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_Coil</thingDef><countRange>1~2</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_ReturnSpring</thingDef><countRange>1~3</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_Battery</thingDef><countRange>1~2</countRange></li>
-<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Disabler</thingDef><countRange>0~1</countRange></li></stockGenerators>
+<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Disabler</thingDef><countRange>0~1</countRange></li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Clothing</tag>
+        </li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Armor</tag>
+        </li>
+      </stockGenerators>
   </TraderKindDef>
   <!-- 缪诺奇物商队：沿用原版奇物货单，并增加缪诺的药品、植入物和武器模块。 -->
   <TraderKindDef>
@@ -445,7 +459,14 @@
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_Coil</thingDef><countRange>1~2</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_ReturnSpring</thingDef><countRange>1~3</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_Battery</thingDef><countRange>1~2</countRange></li>
-<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Disabler</thingDef><countRange>0~1</countRange></li></stockGenerators>
+<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Disabler</thingDef><countRange>0~1</countRange></li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Clothing</tag>
+        </li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Armor</tag>
+        </li>
+      </stockGenerators>
   </TraderKindDef>
   <!-- 缪诺来访贸易者：沿用原版来访贸易者货单，并携带少量缪诺特产。 -->
   <TraderKindDef>
@@ -532,7 +553,14 @@
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_IceCream</thingDef><countRange>2~4</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Potion</thingDef><countRange>1~2</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_MilkMedicine</thingDef><countRange>1~3</countRange></li>
-<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_ReturnSpring</thingDef><countRange>0~1</countRange></li></stockGenerators>
+<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_ReturnSpring</thingDef><countRange>0~1</countRange></li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Clothing</tag>
+        </li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Armor</tag>
+        </li>
+      </stockGenerators>
   </TraderKindDef>
   <!-- 缪诺据点商人：沿用原版据点商人货单，并增加缪诺的各类材料和物品。 -->
   <TraderKindDef>
@@ -873,6 +901,13 @@
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_Coil</thingDef><countRange>1~2</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_ReturnSpring</thingDef><countRange>1~3</countRange></li>
 <li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Module_Battery</thingDef><countRange>1~2</countRange></li>
-<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Disabler</thingDef><countRange>0~1</countRange></li></stockGenerators>
+<li Class="StockGenerator_SingleDef"><thingDef>MunoRace_Disabler</thingDef><countRange>0~1</countRange></li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Clothing</tag>
+        </li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Armor</tag>
+        </li>
+      </stockGenerators>
   </TraderKindDef>
 </Defs>

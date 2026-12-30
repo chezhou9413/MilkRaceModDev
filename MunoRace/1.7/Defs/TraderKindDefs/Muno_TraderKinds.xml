@@ -90,6 +90,13 @@
       <li Class="StockGenerator_BuyTradeTag">
         <tag>UtilitySpecial</tag>
       </li>
-    </stockGenerators>
+    
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Clothing</tag>
+        </li>
+        <li Class="StockGenerator_BuyTradeTag">
+          <tag>Armor</tag>
+        </li>
+      </stockGenerators>
   </TraderKindDef>
 </Defs>

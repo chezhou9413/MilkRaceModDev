@@ -16,9 +16,9 @@
       </li>
     </stages>
     <comps>
-      <!-- 3 天 = 3 × 60000 tick -->
+      <!-- 12 小时 = 30000 tick（60000 tick = 1 天） -->
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>180000</disappearsAfterTicks>
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>

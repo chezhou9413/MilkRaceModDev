@@ -43,6 +43,10 @@
 	<thingCategories>
 	<li>MunoRace_Clothing_ArmorHeadgear</li>
 	</thingCategories>
+	<tradeTags>
+	  <li>Armor</li>
+	  <li>HiTechArmor</li>
+	</tradeTags>
 	<apparel>
 	 <bodyPartGroups>
       <li>UpperHead</li>  
@@ -125,9 +129,6 @@
       </li>            
     </comps>
 	
-	<!-- <tradeTags>
-      <li>BasicClothing</li>
-    </tradeTags> --> <!--贸易标签-->
 	</ThingDef>
     
 </Defs>

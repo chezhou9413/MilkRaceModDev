@@ -41,6 +41,10 @@
 	<thingCategories> <!--分类--> 
 	<li>MunoRace_Clothing_Regular</li>
 	</thingCategories>
+	<tradeTags>
+	  <li>BasicClothing</li>
+	  <li>Clothing</li>
+	</tradeTags>
 	<apparel>
 	 <bodyPartGroups> <!--覆盖部位--> 
 	  <li>Torso</li>
@@ -75,9 +79,6 @@
       </li>            
   </comps>
 	
-	<!-- <tradeTags>
-      <li>BasicClothing</li>
-    </tradeTags> --> <!--贸易标签-->
 	</ThingDef>
     
 </Defs>

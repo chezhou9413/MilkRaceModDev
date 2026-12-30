@@ -38,6 +38,9 @@
     <thingCategories>
       <li>MunoRace_Clothing_Utility</li>
     </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
     <apparel>
       <bodyPartGroups>
         <li>Torso</li>
