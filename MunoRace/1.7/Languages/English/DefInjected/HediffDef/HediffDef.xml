@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_AcidBurn.description>Tissue damage caused by strongly acidic gel.</Muno_AcidBurn.description>
+  <Muno_AcidBurn.label>Acid burn</Muno_AcidBurn.label>
+  <Muno_AcidBurn.labelNoun>Acid burn</Muno_AcidBurn.labelNoun>
+  <Muno_AcidGelCoating.description>Coated in strongly acidic gel, taking acid burn damage, with movement and sight impaired.</Muno_AcidGelCoating.description>
+  <Muno_AcidGelCoating.label>Acid gel coating</Muno_AcidGelCoating.label>
+  <Muno_CombatSatiety.description>Combat milk tablets continuously supply energy, stave off hunger, and ease combat stress.</Muno_CombatSatiety.description>
+  <Muno_CombatSatiety.label>Combat milk-tablet satiety</Muno_CombatSatiety.label>
+  <Muno_ElectricParalysis.description>Paralysis caused by electric shocks; the target collapses after repeated shocks.</Muno_ElectricParalysis.description>
+  <Muno_ElectricParalysis.label>Electric shock paralysis</Muno_ElectricParalysis.label>
+  <Muno_ElectricParalysis.stages.0.label>Mild paralysis</Muno_ElectricParalysis.stages.0.label>
+  <Muno_ElectricParalysis.stages.1.label>Moderate paralysis</Muno_ElectricParalysis.stages.1.label>
+  <Muno_ElectricParalysis.stages.2.label>Severe paralysis</Muno_ElectricParalysis.stages.2.label>
+  <Muno_ElectricParalysis.stages.3.label>Complete paralysis</Muno_ElectricParalysis.stages.3.label>
+  <Muno_GalactogenEnhancement.description>Increases a Muno's galactogen capacity and recovery rate. Higher Enhancement stages carry some side effects.</Muno_GalactogenEnhancement.description>
+  <Muno_GalactogenEnhancement.label>Galactogen Enhancement</Muno_GalactogenEnhancement.label>
+  <Muno_GalactogenEnhancement.stages.0.label>Trace Enhancement</Muno_GalactogenEnhancement.stages.0.label>
+  <Muno_GalactogenEnhancement.stages.1.label>Standard Enhancement</Muno_GalactogenEnhancement.stages.1.label>
+  <Muno_GalactogenEnhancement.stages.2.label>Abundant Enhancement</Muno_GalactogenEnhancement.stages.2.label>
+  <Muno_GalactogenEnhancement.stages.3.label>Massive Enhancement</Muno_GalactogenEnhancement.stages.3.label>
+  <Muno_GalactogenEnhancement.stages.4.label>Extreme Enhancement</Muno_GalactogenEnhancement.stages.4.label>
+  <Muno_GalactogenGlandBase.description>A special gland that synthesizes and stores galactogen. It automatically accumulates galactogen and breaks down stored galactogen when hungry to maintain energy.</Muno_GalactogenGlandBase.description>
+  <Muno_GalactogenGlandBase.label>Galactogen storage gland</Muno_GalactogenGlandBase.label>
+  <Muno_GelSlowdown.description>Compound gel coats the body, significantly restricting the target's movement.</Muno_GelSlowdown.description>
+  <Muno_GelSlowdown.label>Compound gel coating</Muno_GelSlowdown.label>
+  <Muno_GelSlowdown.stages.0.label>Coated</Muno_GelSlowdown.stages.0.label>
+  <Muno_IceCreamMood.description>The sweetness and coolness of Muno ice cream lift the mood.</Muno_IceCreamMood.description>
+  <Muno_IceCreamMood.label>Ice cream sweetness</Muno_IceCreamMood.label>
+  <Muno_LactationChipImplant.description>Under the chip's influence, a Muno's hormone levels become abnormal. The rate of galactogen synthesis and galactogen capacity are both increased, with some side effects for the Muno.</Muno_LactationChipImplant.description>
+  <Muno_LactationChipImplant.label>Muno lactation chip</Muno_LactationChipImplant.label>
+  <Muno_LactationChipImplant.labelNoun>a Muno lactation chip</Muno_LactationChipImplant.labelNoun>
+  <Muno_MedicalFoamCoating.description>Covered in foam that stops bleeding and relieves pain, though the bleeding is only stopped temporarily.</Muno_MedicalFoamCoating.description>
+  <Muno_MedicalFoamCoating.label>Medical foam coating</Muno_MedicalFoamCoating.label>
+  <Muno_MilkMedicine.description>Under the effect of Muno milk medicine, the natural healing rate for all illnesses is increased.</Muno_MilkMedicine.description>
+  <Muno_MilkMedicine.label>Muno milk medicine conditioning</Muno_MilkMedicine.label>
+  <Muno_MilkTabletSatiety.description>Special Muno milk tablets slowly release nutrients in the body, allowing a person to go without eating for a long time.</Muno_MilkTabletSatiety.description>
+  <Muno_MilkTabletSatiety.label>Milk-tablet satiety</Muno_MilkTabletSatiety.label>
+  <Muno_MolecularCuisineConsciousnessDown.description>This mysterious molecular cuisine causes a short-term adverse effect.</Muno_MolecularCuisineConsciousnessDown.description>
+  <Muno_MolecularCuisineConsciousnessDown.label>Molecular cuisine adverse reaction</Muno_MolecularCuisineConsciousnessDown.label>
+  <Muno_MolecularCuisineConsciousnessPermanent.description>This mysterious molecular cuisine causes permanent neural activation.</Muno_MolecularCuisineConsciousnessPermanent.description>
+  <Muno_MolecularCuisineConsciousnessPermanent.label>Permanent molecular cuisine neural activation</Muno_MolecularCuisineConsciousnessPermanent.label>
+  <Muno_MolecularCuisineConsciousnessUp.description>This mysterious molecular cuisine causes a short-term neural activation response in the eater.</Muno_MolecularCuisineConsciousnessUp.description>
+  <Muno_MolecularCuisineConsciousnessUp.label>Molecular cuisine neural activation</Muno_MolecularCuisineConsciousnessUp.label>
+  <Muno_MotionBoost.description>Power armor converts the wearer's galactogen into electricity to enhance mobility. The system shuts down once galactogen is depleted.</Muno_MotionBoost.description>
+  <Muno_MotionBoost.label>Motion enhancement system</Muno_MotionBoost.label>
+  <Muno_MotionBoost.stages.0.label>Active</Muno_MotionBoost.stages.0.label>
+  <Muno_StrongGelCoating.description>Coated in highly adhesive strong gel; hard to escape from, and sight is also affected.</Muno_StrongGelCoating.description>
+  <Muno_StrongGelCoating.label>Strong gel coating</Muno_StrongGelCoating.label>
+  <Muno_TentacleBioLiningActive.description>Activating the galactogen-powered bio-lining enhances its protective ability and releases a chemical that puts the wearer into an excited state.</Muno_TentacleBioLiningActive.description>
+  <Muno_TentacleBioLiningActive.label>Bio-lining activated</Muno_TentacleBioLiningActive.label>
+  <Muno_TentacleBioLiningPassive.description>Activating the galactogen-powered bio-lining enhances its protective ability and releases a more dangerous chemical that puts the wearer into an excited state.</Muno_TentacleBioLiningPassive.description>
+  <Muno_TentacleBioLiningPassive.label>Bio-lining activated (uncontrolled)</Muno_TentacleBioLiningPassive.label>
+  <Muno_TentacleMinionLifetime.description>This lesser entity has limited internal energy and can only remain active for a short time.</Muno_TentacleMinionLifetime.description>
+  <Muno_TentacleMinionLifetime.label>Lesser entity</Muno_TentacleMinionLifetime.label>
+  <Muno_TentacleNerveActive.description>Frenzied living tentacle tissue that strengthens the wearer's nervous system but causes some irreversible side effects.</Muno_TentacleNerveActive.description>
+  <Muno_TentacleNerveActive.label>Activated tentacle nerves (frenzied)</Muno_TentacleNerveActive.label>
+  <Muno_TentacleNervePassive.description>Galactogen-powered living tentacle tissue strengthens the wearer's nervous system. When available galactogen is depleted, the enhancement stops.</Muno_TentacleNervePassive.description>
+  <Muno_TentacleNervePassive.label>Activated tentacle nerves</Muno_TentacleNervePassive.label>
+  <Muno_TentacleWithdrawal.description>Severe side effects from removing the uncontrolled tentacle armor after dependence has developed. The wearer's nervous system cannot adapt to the loss, and galactogen synthesis also runs out of control, forcing an Extreme Enhancement state.</Muno_TentacleWithdrawal.description>
+  <Muno_TentacleWithdrawal.label>Uncontrolled tentacle armor removal</Muno_TentacleWithdrawal.label>
+</LanguageData>

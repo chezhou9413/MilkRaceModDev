@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_GalactogenGelShot.description>Consumes 1 concentrated galactogen to charge the internal synthesis mechanism, then fires a burst of gel shots at the designated target, coating any units in the blast area with gel.</Muno_GalactogenGelShot.description>
+  <Muno_GalactogenGelShot.label>compound gel shot</Muno_GalactogenGelShot.label>
+  <Muno_LaserCannonRadiation.description>Consumes 1 concentrated galactogen and radiates high-energy thermal radiation in a cone ahead. Be sure to mind the positions of allies to avoid unexpected consequences.</Muno_LaserCannonRadiation.description>
+  <Muno_LaserCannonRadiation.label>Radiation emission</Muno_LaserCannonRadiation.label>
+  <Muno_LaserSweep_LR.description>Consumes 1 laser-enhanced galactogen slurry, activates the laser module, and performs a sweeping laser shot across the designated area.</Muno_LaserSweep_LR.description>
+  <Muno_LaserSweep_LR.label>laser-enhanced sweep</Muno_LaserSweep_LR.label>
+  <Muno_LaserSweep_LSR.description>Consumes 1 laser-enhanced galactogen slurry, activates the laser module, and performs a sweeping laser shot across the designated area.</Muno_LaserSweep_LSR.description>
+  <Muno_LaserSweep_LSR.label>laser-enhanced sweep</Muno_LaserSweep_LSR.label>
+  <Muno_StrategicGrenadeShot.description>Attacks the target with the grenade launcher of a Muno strategic rifle. Loading consumes steel.</Muno_StrategicGrenadeShot.description>
+  <Muno_StrategicGrenadeShot.label>fire strategic grenade</Muno_StrategicGrenadeShot.label>
+</LanguageData>

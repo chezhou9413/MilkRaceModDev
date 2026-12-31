@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_CallHeavyRaiders.description>Upgrades the raid corps to a heavy raid corps. Each squad is uniformly equipped with heavy power armor or tentacle armor; 3 to 6 raiders are dispatched depending on colony wealth.</Muno_CallHeavyRaiders.description>
+  <Muno_CallHeavyRaiders.label>Muno heavy raid corps reinforcements</Muno_CallHeavyRaiders.label>
+  <Muno_CallRaiders.description>Calls in a raid corps equipped with maid armor and maid helmets for support. The colony dispatches 3 to 8 raiders depending on your colony's wealth.</Muno_CallRaiders.description>
+  <Muno_CallRaiders.label>Muno raid corps reinforcements</Muno_CallRaiders.label>
+  <Muno_CallShuttle.description>Dispatches a Muno shuttle to transport people, animals, and goods, with a range of 70 world tiles. After completing transport, the shuttle returns to its settlement. Caravans can also call for transport.</Muno_CallShuttle.description>
+  <Muno_CallShuttle.label>Muno shuttle transport</Muno_CallShuttle.label>
+  <Muno_CombatFoodDrop.description>Upgrades the medicine supply to a combat food supply. Each airdrop delivers 20 Muno milk tablets.</Muno_CombatFoodDrop.description>
+  <Muno_CombatFoodDrop.label>Muno combat food supply</Muno_CombatFoodDrop.label>
+  <Muno_FoodDrop.description>Requests the Muno Colony to airdrop 500 units of Muno milk and 100 units of Muno ice cream. Caravans can also receive the supply drop.</Muno_FoodDrop.description>
+  <Muno_FoodDrop.label>Muno food supply</Muno_FoodDrop.label>
+  <Muno_GrantShuttle.description>Requests the Muno Colony to deliver a civilian shuttle owned by the colony. It comes with 100 units of chemfuel; subsequent refueling is the colony's responsibility.</Muno_GrantShuttle.description>
+  <Muno_GrantShuttle.label>Gift of a Muno shuttle</Muno_GrantShuttle.label>
+  <Muno_MedicineDrop.description>Upgrades the food supply to a medicine supply. Each airdrop delivers 25 packs of Muno milk medicine and 5 enhancement potions.</Muno_MedicineDrop.description>
+  <Muno_MedicineDrop.label>Muno medicine supply</Muno_MedicineDrop.label>
+  <Muno_OrbitalLaser.description>Requests the Muno Colony to strike a designated location with an orbital energy beam. The beam ignites the ground and scorches targets within a radius of 15 tiles; friendly units will also be hurt.</Muno_OrbitalLaser.description>
+  <Muno_OrbitalLaser.label>Muno orbital laser strike</Muno_OrbitalLaser.label>
+</LanguageData>

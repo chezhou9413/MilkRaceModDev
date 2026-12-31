@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_Assistant.description>This title is awarded to those who, after proving their value, go further to assist the Munos in carrying out various tasks.</Muno_Assistant.description>
+  <Muno_Assistant.label>Assistant</Muno_Assistant.label>
+  <Muno_ImportantCollaborator.description>This title is awarded to those who play an important role in cooperating with the Munos and make valuable contributions to them.</Muno_ImportantCollaborator.description>
+  <Muno_ImportantCollaborator.label>Important collaborator</Muno_ImportantCollaborator.label>
+  <Muno_JuniorAssistant.description>This title is awarded to those who perform some simple assistance work for the Munos on the Rim.</Muno_JuniorAssistant.description>
+  <Muno_JuniorAssistant.label>Junior assistant</Muno_JuniorAssistant.label>
+  <Muno_JuniorCollaborator.description>When the Munos trust someone, they formally begin mutually beneficial cooperation with that person, who then receives this title.</Muno_JuniorCollaborator.description>
+  <Muno_JuniorCollaborator.label>Junior collaborator</Muno_JuniorCollaborator.label>
+  <Muno_SeniorAssistant.description>This title is awarded to those who carry out a series of assistance tasks and earn the Munos' initial trust.</Muno_SeniorAssistant.description>
+  <Muno_SeniorAssistant.label>Senior assistant</Muno_SeniorAssistant.label>
+  <Muno_SeniorCollaborator.description>This title is awarded to those who establish a deep cooperative relationship with the Munos and excel in multiple important projects.</Muno_SeniorCollaborator.description>
+  <Muno_SeniorCollaborator.label>Full collaborator</Muno_SeniorCollaborator.label>
+</LanguageData>

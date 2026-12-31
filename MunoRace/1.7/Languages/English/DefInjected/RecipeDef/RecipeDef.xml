@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <InstallMunoLactationChip.description>Implant a Muno lactation chip into a torso with a galactogen storage gland.</InstallMunoLactationChip.description>
+  <InstallMunoLactationChip.jobString>Implanting a Muno lactation chip.</InstallMunoLactationChip.jobString>
+  <InstallMunoLactationChip.label>Install Muno lactation chip</InstallMunoLactationChip.label>
+  <Muno_CultivateBiologicalMaterials.description>Use whey as a culture medium, adding concentrated galactogen and neutroamine to cultivate biomass material fitted with a safety mechanism. Each batch consumes 20 units of whey, 1 unit of concentrated galactogen, and 1 neutroamine, and yields 10 units of material.</Muno_CultivateBiologicalMaterials.description>
+  <Muno_CultivateBiologicalMaterials.jobString>Cultivating Muno biomass material.</Muno_CultivateBiologicalMaterials.jobString>
+  <Muno_CultivateBiologicalMaterials.label>Cultivate Muno biomass material</Muno_CultivateBiologicalMaterials.label>
+  <RemoveMunoLactationChip.description>Remove a Muno lactation chip from a torso.</RemoveMunoLactationChip.description>
+  <RemoveMunoLactationChip.jobString>Removing a Muno lactation chip.</RemoveMunoLactationChip.jobString>
+  <RemoveMunoLactationChip.label>Remove Muno lactation chip</RemoveMunoLactationChip.label>
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_RefuelGalactogenArmor.gerund>loading galactogen slurry</Muno_RefuelGalactogenArmor.gerund>
+  <Muno_RefuelGalactogenArmor.label>Load galactogen slurry</Muno_RefuelGalactogenArmor.label>
+  <Muno_RefuelGalactogenArmor.verb>load</Muno_RefuelGalactogenArmor.verb>
+  <Muno_RefuelGalactogenWeapon.gerund>loading weapons with galactogen slurry</Muno_RefuelGalactogenWeapon.gerund>
+  <Muno_RefuelGalactogenWeapon.label>Load weapons with galactogen slurry</Muno_RefuelGalactogenWeapon.label>
+  <Muno_RefuelGalactogenWeapon.verb>load</Muno_RefuelGalactogenWeapon.verb>
+  <Muno_ReloadStrategicGrenade.gerund>loading strategic grenades</Muno_ReloadStrategicGrenade.gerund>
+  <Muno_ReloadStrategicGrenade.label>Load strategic grenades</Muno_ReloadStrategicGrenade.label>
+  <Muno_ReloadStrategicGrenade.verb>load</Muno_ReloadStrategicGrenade.verb>
+</LanguageData>

@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <MunoGirl_ABS01.baseDesc>[PAWN_nameDef], an adult Muno.\nGrowing up in a Muno Colony and going through a period of training, [PAWN_pronoun] eventually became a raider.</MunoGirl_ABS01.baseDesc>
+  <MunoGirl_ABS01.title>Raider</MunoGirl_ABS01.title>
+  <MunoGirl_ABS01.titleShort>Raider</MunoGirl_ABS01.titleShort>
+  <MunoGirl_ABS02.baseDesc>Converting all kinds of people into Munos is a systematic undertaking. [PAWN_pronoun] was responsible for the behavioral calibration of each Muno reservist in the conversion factory. Put simply, [PAWN_nameDef] was a trainer.</MunoGirl_ABS02.baseDesc>
+  <MunoGirl_ABS02.title>Behavioral Calibration Specialist</MunoGirl_ABS02.title>
+  <MunoGirl_ABS02.titleShort>Behavioral Calibration Specialist</MunoGirl_ABS02.titleShort>
+  <MunoGirl_ABS03.baseDesc>[PAWN_nameDef]'s conversion was judged substandard. Under protocol, [PAWN_pronoun] might have been thrown into a warehouse to become livestock that would never see the sun again, but [PAWN_pronoun] eventually managed to escape.</MunoGirl_ABS03.baseDesc>
+  <MunoGirl_ABS03.title>Failed Convert</MunoGirl_ABS03.title>
+  <MunoGirl_ABS03.titleShort>Failed Convert</MunoGirl_ABS03.titleShort>
+  <MunoGirl_ABS04.baseDesc>[PAWN_nameDef] was once a member of the raid corps, but after a hard-fought assault the raid corps retreated in defeat. Left behind during the withdrawal, [PAWN_pronoun] was eventually captured by the enemy\nand reduced to a sex slave and a milk-producing machine.</MunoGirl_ABS04.baseDesc>
+  <MunoGirl_ABS04.title>Lone Muno</MunoGirl_ABS04.title>
+  <MunoGirl_ABS04.titleShort>Lone Muno</MunoGirl_ABS04.titleShort>
+  <MunoGirl_ABS05.baseDesc>[PAWN_nameDef] was once a renowned officer, but she was careless during a certain operation and was ambushed by the enemy. The raid corps was wiped out, and the few survivors were sold into slavery by the furious enemy.\n[PAWN_pronoun] was one of them.</MunoGirl_ABS05.baseDesc>
+  <MunoGirl_ABS05.title>Disgraced Officer</MunoGirl_ABS05.title>
+  <MunoGirl_ABS05.titleShort>Disgraced Officer</MunoGirl_ABS05.titleShort>
+  <MunoGirl_ABS06.baseDesc>[PAWN_nameDef] believed that the existence and ideology of the Muno as a people were a mistake. She began organizing like-minded Munos and left the Muno Colony with them, heading for the Rim.</MunoGirl_ABS06.baseDesc>
+  <MunoGirl_ABS06.title>Defector Muno</MunoGirl_ABS06.title>
+  <MunoGirl_ABS06.titleShort>Defector Muno</MunoGirl_ABS06.titleShort>
+  <MunoGirl_ABS07.baseDesc>[PAWN_nameDef] is a researcher devoted to the study of medicines. In order to test her drugs, she did many cruel things to her test subjects.</MunoGirl_ABS07.baseDesc>
+  <MunoGirl_ABS07.title>Medicine Researcher</MunoGirl_ABS07.title>
+  <MunoGirl_ABS07.titleShort>Medicine Researcher</MunoGirl_ABS07.titleShort>
+  <MunoGirl_ABS08.baseDesc>[PAWN_nameDef] underwent Muno conversion, but [PAWN_pronoun] was not considered one of the Munos and was instead handed over to a medicine research institute as a test subject. Her body, subjected to such abuse, has developed severe mental problems and hormonal disorders.</MunoGirl_ABS08.baseDesc>
+  <MunoGirl_ABS08.title>Medicine Test Subject</MunoGirl_ABS08.title>
+  <MunoGirl_ABS08.titleShort>Medicine Test Subject</MunoGirl_ABS08.titleShort>
+  <MunoGirl_ABS09.baseDesc>[PAWN_nameDef] was a dedicated civil servant in a small country before conversion. After being converted into a Muno, [PAWN_pronoun] was appointed to continue clerical work, becoming a corporate drone cooped up in an office cubicle every day.</MunoGirl_ABS09.baseDesc>
+  <MunoGirl_ABS09.title>Civil Official</MunoGirl_ABS09.title>
+  <MunoGirl_ABS09.titleShort>Civil Servant</MunoGirl_ABS09.titleShort>
+  <MunoGirl_ABS10.baseDesc>[PAWN_nameDef] is a peace officer responsible for maintaining public security. [PAWN_pronoun]'s daily work consists of patrolling every corner of town, spotting potential workplace safety hazards, arresting converts who try to escape, and cracking down on any attempt to betray the Muno Colony.</MunoGirl_ABS10.baseDesc>
+  <MunoGirl_ABS10.title>Peace Officer</MunoGirl_ABS10.title>
+  <MunoGirl_ABS10.titleShort>Peace Officer</MunoGirl_ABS10.titleShort>
+  <MunoGirl_ABS11.baseDesc>As a member of the raid corps, [PAWN_nameDef] is mainly responsible for reconnaissance before abductions. [PAWN_pronoun] infiltrates the area around a target outpost to observe its building layout and defenses, so that the raid corps can breach it as quickly as possible and carry off as many targets as possible.</MunoGirl_ABS11.baseDesc>
+  <MunoGirl_ABS11.title>Scout</MunoGirl_ABS11.title>
+  <MunoGirl_ABS11.titleShort>Scout</MunoGirl_ABS11.titleShort>
+  <MunoGirl_ABS12.baseDesc>[PAWN_nameDef] has roamed abroad for many years, not because [PAWN_pronoun] does not fit in with the Munos, but because [PAWN_nameDef] specializes in gathering intelligence on other settlements and races, identifying suitable assimilation targets and preventing enemy attacks. The only trouble is that her appearance is rather too conspicuous, so [PAWN_pronoun]'s intelligence work sometimes requires special methods.</MunoGirl_ABS12.baseDesc>
+  <MunoGirl_ABS12.title>Muno Spy</MunoGirl_ABS12.title>
+  <MunoGirl_ABS12.titleShort>Spy</MunoGirl_ABS12.titleShort>
+  <MunoGirl_ABS13.baseDesc>[PAWN_nameDef] is an expert in high-voltage and low-voltage electrical systems, working door to door to repair wiring and install broadband. Sometimes [PAWN_pronoun] borrows a client's power cable to give [PAWN_possessive] own body a shock, relieving the urges [PAWN_pronoun] cannot vent after long stretches of nonstop work.</MunoGirl_ABS13.baseDesc>
+  <MunoGirl_ABS13.title>Muno Electrician</MunoGirl_ABS13.title>
+  <MunoGirl_ABS13.titleShort>Electrician</MunoGirl_ABS13.titleShort>
+  <MunoGirl_ABS14.baseDesc>[PAWN_nameDef] quickly found work at a ranch after reaching adulthood. Every day [PAWN_pronoun] eats carefully prepared nutritional meals, with new dishes each day, and entertainment is not neglected either. All [PAWN_pronoun] has to do is show up at set times each day to have [PAWN_possessive] Muno milk extracted.</MunoGirl_ABS14.baseDesc>
+  <MunoGirl_ABS14.title>Ranch Milk Muno</MunoGirl_ABS14.title>
+  <MunoGirl_ABS14.titleShort>Ranch Muno</MunoGirl_ABS14.titleShort>
+  <MunoGirl_ABS15.baseDesc>[PAWN_nameDef] was supposed to spend a very long time at the ranch, but for reasons unknown [PAWN_possessive] output gradually declined, and [PAWN_pronoun] was eventually dismissed. [PAWN_pronoun] had to start looking for another way to make a living.</MunoGirl_ABS15.baseDesc>
+  <MunoGirl_ABS15.title>Dismissed Milk Muno</MunoGirl_ABS15.title>
+  <MunoGirl_ABS15.titleShort>Dismissed Muno</MunoGirl_ABS15.titleShort>
+  <MunoGirl_ABS16.baseDesc>[PAWN_nameDef] is extraordinarily gifted. Even among the Munos, [PAWN_possessive] output is astonishingly high. [PAWN_pronoun] received many commendations at the ranch and won admiring looks from other Munos.</MunoGirl_ABS16.baseDesc>
+  <MunoGirl_ABS16.title>Ranch Milk Champion</MunoGirl_ABS16.title>
+  <MunoGirl_ABS16.titleShort>Milk Champion</MunoGirl_ABS16.titleShort>
+  <MunoGirl_ABS17.baseDesc>[PAWN_nameDef] was previously the operations manager of a Muno ranch, putting considerable effort into keeping it running. Thanks to [PAWN_possessive] hard work, the ranch was managed smoothly.</MunoGirl_ABS17.baseDesc>
+  <MunoGirl_ABS17.title>Ranch Manager</MunoGirl_ABS17.title>
+  <MunoGirl_ABS17.titleShort>Ranch Manager</MunoGirl_ABS17.titleShort>
+  <MunoGirl_ABS18.baseDesc>[PAWN_nameDef] was once an employee at a Muno ranch, caring for the other Munos and handling many odd jobs. Even so, [PAWN_pronoun] enjoyed the work and built good relationships with the other Munos at the ranch.</MunoGirl_ABS18.baseDesc>
+  <MunoGirl_ABS18.title>Ranch Worker</MunoGirl_ABS18.title>
+  <MunoGirl_ABS18.titleShort>Ranch Worker</MunoGirl_ABS18.titleShort>
+  <MunoGirl_ABS19.baseDesc>[PAWN_nameDef] once lived carefree on a ranch on some world, until one day [PAWN_pronoun] was abducted by pirates. [PAWN_pronoun] tried to resist, but the pirates forcibly subdued [PAWN_possessive], and [PAWN_pronoun] spent a miserable time among the pirate band.</MunoGirl_ABS19.baseDesc>
+  <MunoGirl_ABS19.title>Abducted Ranch Muno</MunoGirl_ABS19.title>
+  <MunoGirl_ABS19.titleShort>Abducted Muno</MunoGirl_ABS19.titleShort>
+  <MunoGirl_ABS20.baseDesc>[PAWN_nameDef] fought for many years in the Rim, grew tired of it, and chose to return to a Muno ranch on [PAWN_possessive] homeworld to work as a milk Muno and settle into a quiet retirement.</MunoGirl_ABS20.baseDesc>
+  <MunoGirl_ABS20.title>Former Soldier Muno</MunoGirl_ABS20.title>
+  <MunoGirl_ABS20.titleShort>Former Soldier Muno</MunoGirl_ABS20.titleShort>
+  <MunoGirl_ABS21.baseDesc>[PAWN_nameDef] is a toy designer renowned among the Munos. Those who own [PAWN_possessive] toys praise them as magnificent, vigorous, and powerful. That's right: [PAWN_nameDef]'s toys are not meant for children.</MunoGirl_ABS21.baseDesc>
+  <MunoGirl_ABS21.title>Muno Toy Designer</MunoGirl_ABS21.title>
+  <MunoGirl_ABS21.titleShort>Toy Designer</MunoGirl_ABS21.titleShort>
+  <MunoGirl_ABS22.baseDesc>[PAWN_nameDef] has extensive medical knowledge and practical experience, working diligently in a hospital to treat the Munos who come in for care. [PAWN_possessive] conscientiousness and superb medical skill have brought [PAWN_possessive] great renown.</MunoGirl_ABS22.baseDesc>
+  <MunoGirl_ABS22.title>Muno Doctor</MunoGirl_ABS22.title>
+  <MunoGirl_ABS22.titleShort>Doctor</MunoGirl_ABS22.titleShort>
+  <MunoGirl_ABS23.baseDesc>[PAWN_nameDef] is an experienced starship pilot who can quickly plot safe routes, with a flawless flying record.</MunoGirl_ABS23.baseDesc>
+  <MunoGirl_ABS23.title>Muno Starship Pilot</MunoGirl_ABS23.title>
+  <MunoGirl_ABS23.titleShort>Starship Pilot</MunoGirl_ABS23.titleShort>
+  <MunoGirl_ABS24.baseDesc>[PAWN_nameDef] was previously a professional lingerie designer whose designs always sold well. One secret to that success: [PAWN_pronoun] would personally wear-test every single design for a few days.</MunoGirl_ABS24.baseDesc>
+  <MunoGirl_ABS24.title>Muno Lingerie Designer</MunoGirl_ABS24.title>
+  <MunoGirl_ABS24.titleShort>Lingerie Designer</MunoGirl_ABS24.titleShort>
+  <MunoGirl_ABS25.baseDesc>Becoming a marriage princess is an honor for a Muno, and many compete for it. [PAWN_nameDef] was one of those who lost out.</MunoGirl_ABS25.baseDesc>
+  <MunoGirl_ABS25.title>Rejected Marriage Princess</MunoGirl_ABS25.title>
+  <MunoGirl_ABS25.titleShort>Rejected Marriage Princess</MunoGirl_ABS25.titleShort>
+  <MunoGirl_ABS26.baseDesc>[PAWN_nameDef] is a marriage princess who traveled to a settlement in the Rim to seek a marriage alliance, but various things happened afterward, and [PAWN_pronoun] was forced to leave.</MunoGirl_ABS26.baseDesc>
+  <MunoGirl_ABS26.title>Marriage Princess</MunoGirl_ABS26.title>
+  <MunoGirl_ABS26.titleShort>Marriage Princess</MunoGirl_ABS26.titleShort>
+  <MunoGirl_ABS27.baseDesc>After many years of fighting, [PAWN_nameDef] grew tired of it all. Upon retiring, [PAWN_nameDef] came to the Rim and started a farm, planning to raise a family and live a quiet life.</MunoGirl_ABS27.baseDesc>
+  <MunoGirl_ABS27.title>Retired Raider</MunoGirl_ABS27.title>
+  <MunoGirl_ABS27.titleShort>Retired Raider</MunoGirl_ABS27.titleShort>
+  <MunoGirl_ABS28.baseDesc>[PAWN_nameDef] is the spiritual leader of a band of defector Munos. [PAWN_pronoun] has leveled sharp criticism at the mainstream ideology of Muno society. A considerable number of defector Munos have gathered at [PAWN_possessive] side, and the bounty on [PAWN_possessive] head is high.</MunoGirl_ABS28.baseDesc>
+  <MunoGirl_ABS28.title>Spiritual Leader of the Defector Munos</MunoGirl_ABS28.title>
+  <MunoGirl_ABS28.titleShort>Spiritual Leader</MunoGirl_ABS28.titleShort>
+  <MunoGirl_ABS29.baseDesc>[PAWN_nameDef] is a skilled technician in a conversion factory, responsible for all kinds of conversion work, turning one abductee after another into a "perfect Muno".</MunoGirl_ABS29.baseDesc>
+  <MunoGirl_ABS29.title>Genetic Conversion Technician</MunoGirl_ABS29.title>
+  <MunoGirl_ABS29.titleShort>Conversion Technician</MunoGirl_ABS29.titleShort>
+  <MunoGirl_ABS30.baseDesc>[PAWN_nameDef] is devoted to studying the various applications of galactogen, seeking to convert it more efficiently into useful materials.</MunoGirl_ABS30.baseDesc>
+  <MunoGirl_ABS30.title>Galactogen Researcher</MunoGirl_ABS30.title>
+  <MunoGirl_ABS30.titleShort>Galactogen Researcher</MunoGirl_ABS30.titleShort>
+  <MunoGirl_ABS31.baseDesc>[PAWN_nameDef] was once an experienced soldier. After defecting from Muno society, [PAWN_pronoun] took part in all kinds of activities for various defector organizations, showing no mercy to former comrades.</MunoGirl_ABS31.baseDesc>
+  <MunoGirl_ABS31.title>Defector Muno Soldier</MunoGirl_ABS31.title>
+  <MunoGirl_ABS31.titleShort>Defector Muno Soldier</MunoGirl_ABS31.titleShort>
+  <MunoGirl_CBS01.baseDesc>[PAWN_nameDef], a young Muno.\nA child living in an ordinary small town.</MunoGirl_CBS01.baseDesc>
+  <MunoGirl_CBS01.title>Muno of an Ordinary Town</MunoGirl_CBS01.title>
+  <MunoGirl_CBS01.titleShort>Ordinary Muno</MunoGirl_CBS01.titleShort>
+  <MunoGirl_CBS02.baseDesc>[PAWN_nameDef] comes from a band of defectors.\nWhen [PAWN_pronoun] was still too young to understand, a group of adults took [PAWN_possessive] away from the Muno Colony, and for a long time [PAWN_pronoun] lived a life of wandering.</MunoGirl_CBS02.baseDesc>
+  <MunoGirl_CBS02.title>Wandering Little Muno</MunoGirl_CBS02.title>
+  <MunoGirl_CBS02.titleShort>Wandering Little Muno</MunoGirl_CBS02.titleShort>
+  <MunoGirl_CBS03.baseDesc>[PAWN_nameDef] has always been fiercely competitive.\nIn [PAWN_possessive] childhood memories, [PAWN_pronoun] was constantly working to outdo others of the same age, and [PAWN_pronoun] loved every moment of it.</MunoGirl_CBS03.baseDesc>
+  <MunoGirl_CBS03.title>Combative Little Muno</MunoGirl_CBS03.title>
+  <MunoGirl_CBS03.titleShort>Combative Muno</MunoGirl_CBS03.titleShort>
+  <MunoGirl_CBS04.baseDesc>[PAWN_nameDef] grew up faster than most, a few years ahead of [PAWN_possessive] peers. This made it hard to make friends, and [PAWN_pronoun] spent nearly all of [PAWN_possessive] childhood alone.</MunoGirl_CBS04.baseDesc>
+  <MunoGirl_CBS04.title>Precocious Muno</MunoGirl_CBS04.title>
+  <MunoGirl_CBS04.titleShort>Precocious Muno</MunoGirl_CBS04.titleShort>
+  <MunoGirl_CBS05.baseDesc>[PAWN_nameDef] was once a child star in the Muno core worlds, but one day [PAWN_pronoun] suddenly announced [PAWN_possessive] retirement, breaking the hearts of many fans.</MunoGirl_CBS05.baseDesc>
+  <MunoGirl_CBS05.title>Former Child Star</MunoGirl_CBS05.title>
+  <MunoGirl_CBS05.titleShort>Former Child Star</MunoGirl_CBS05.titleShort>
+  <MunoGirl_CBS06.baseDesc>[PAWN_nameDef] went to work in a Muno conversion factory early on. The factory was full of abducted people of every description, and while working there [PAWN_pronoun] learned some interesting stories.</MunoGirl_CBS06.baseDesc>
+  <MunoGirl_CBS06.title>Conversion Factory Apprentice</MunoGirl_CBS06.title>
+  <MunoGirl_CBS06.titleShort>Conversion Factory Apprentice</MunoGirl_CBS06.titleShort>
+  <MunoGirl_CBS07.baseDesc>[PAWN_nameDef] is remarkably bright and eager to learn all kinds of novel things. Among [PAWN_nameDef]'s peers, no one knows more than [PAWN_pronoun] does about how to convert and specialize an abducted individual.</MunoGirl_CBS07.baseDesc>
+  <MunoGirl_CBS07.title>Studious Little Muno</MunoGirl_CBS07.title>
+  <MunoGirl_CBS07.titleShort>Studious Child</MunoGirl_CBS07.titleShort>
+  <MunoGirl_CBS08.baseDesc>[PAWN_nameDef] was locked up in a secret Muno research facility shortly after birth. [PAWN_nameDef] was used as a test subject for experiments with all kinds of chemicals and drugs, and sometimes to test mind-control devices, and as a result [PAWN_pronoun] has suffered from health problems caused by long-term experimentation since childhood.</MunoGirl_CBS08.baseDesc>
+  <MunoGirl_CBS08.title>Little Test Subject</MunoGirl_CBS08.title>
+  <MunoGirl_CBS08.titleShort>Little Test Subject</MunoGirl_CBS08.titleShort>
+  <MunoGirl_CBS09.baseDesc>[PAWN_nameDef] grew up in a vast farming town, and from an early age had to help the adults in the endless fields. Fortunately, the farm never lacked food, which let [PAWN_nameDef] enjoy a childhood rich both in spirit and in stomach.</MunoGirl_CBS09.baseDesc>
+  <MunoGirl_CBS09.title>Little Farmhand</MunoGirl_CBS09.title>
+  <MunoGirl_CBS09.titleShort>Little Farmhand</MunoGirl_CBS09.titleShort>
+  <MunoGirl_CBS10.baseDesc>[PAWN_nameDef] was an ordinary resident of a medieval Ratkin kingdom before conversion. After conversion, [PAWN_nameDef] gained unprecedented height and cup size.</MunoGirl_CBS10.baseDesc>
+  <MunoGirl_CBS10.title>Former Ratkin</MunoGirl_CBS10.title>
+  <MunoGirl_CBS10.titleShort>Former Ratkin</MunoGirl_CBS10.titleShort>
+  <MunoGirl_CBS11.baseDesc>[PAWN_nameDef] is naturally gifted and was selected to attend a Muno preparatory technical school, learning to research and manufacture all kinds of Muno equipment. [PAWN_nameDef] found great enjoyment in the many unique technological creations and thoroughly enjoyed the "pleasure" of secretly "using" that equipment.</MunoGirl_CBS11.baseDesc>
+  <MunoGirl_CBS11.title>Preparatory Technician</MunoGirl_CBS11.title>
+  <MunoGirl_CBS11.titleShort>Preparatory Technician</MunoGirl_CBS11.titleShort>
+  <MunoGirl_CBS12.baseDesc>[PAWN_nameDef]'s intelligence is not especially high, and [PAWN_pronoun] lacks the strength and endurance to make up for it. This cost [PAWN_nameDef] the chance to join the raid corps or the technical reserve, leaving [PAWN_nameDef] to wait to grow up and be assigned a role.</MunoGirl_CBS12.baseDesc>
+  <MunoGirl_CBS12.title>Slow Wit</MunoGirl_CBS12.title>
+  <MunoGirl_CBS12.titleShort>Slow Wit</MunoGirl_CBS12.titleShort>
+  <MunoGirl_CBS13.baseDesc>[PAWN_nameDef] was originally a child of a tribe living in the wilderness. After the Muno raid corps flattened every tent of the tribe, [PAWN_nameDef] was taken away and converted, though this also gave [PAWN_nameDef] a chance to encounter all kinds of novel things [PAWN_pronoun] would never otherwise have had the opportunity to experience.</MunoGirl_CBS13.baseDesc>
+  <MunoGirl_CBS13.title>Tribesperson</MunoGirl_CBS13.title>
+  <MunoGirl_CBS13.titleShort>Tribal</MunoGirl_CBS13.titleShort>
+  <MunoGirl_CBS14.baseDesc>[PAWN_nameDef] was prone to illness from childhood. Despite repeated trips to the hospital for treatment and recuperation, [PAWN_possessive] naturally frail constitution never improved. This meant [PAWN_nameDef] could not play or train like other young Munos and instead spent long hours reading in libraries and archives, though fortunately this also spared [PAWN_nameDef] from being abandoned or sent away to be treated with strange drugs.</MunoGirl_CBS14.baseDesc>
+  <MunoGirl_CBS14.title>Sickly Little Muno</MunoGirl_CBS14.title>
+  <MunoGirl_CBS14.titleShort>Sickly Little Muno</MunoGirl_CBS14.titleShort>
+  <MunoGirl_CBS15.baseDesc>[PAWN_nameDef]'s innate fitness and strength are outstanding, far beyond other Munos of [PAWN_possessive] age. To burn off the extra energy and vigor [PAWN_pronoun] has every day, [PAWN_pronoun] fell in love with exercising on the machines at the gym, and daily workouts made [PAWN_possessive] physique improve by leaps and bounds.</MunoGirl_CBS15.baseDesc>
+  <MunoGirl_CBS15.title>Little Fitness Enthusiast</MunoGirl_CBS15.title>
+  <MunoGirl_CBS15.titleShort>Little Fitness Enthusiast</MunoGirl_CBS15.titleShort>
+  <MunoGirl_CBS16.baseDesc>Adult Munos continuously produce breast milk, and as a child [PAWN_nameDef] was responsible for going door to door each day to collect the surplus.</MunoGirl_CBS16.baseDesc>
+  <MunoGirl_CBS16.title>Milk Collection Child</MunoGirl_CBS16.title>
+  <MunoGirl_CBS16.titleShort>Milk Collection Child</MunoGirl_CBS16.titleShort>
+  <MunoGirl_CBS17.baseDesc>[PAWN_nameDef] grew up hearing stories of marriage princesses. To become the marriage princess of [PAWN_possessive] dreams, [PAWN_pronoun] began studying hard, and demanding lessons in etiquette, dance, and rhetoric filled [PAWN_possessive] childhood.</MunoGirl_CBS17.baseDesc>
+  <MunoGirl_CBS17.title>Marriage Princess Candidate</MunoGirl_CBS17.title>
+  <MunoGirl_CBS17.titleShort>Marriage Princess Candidate</MunoGirl_CBS17.titleShort>
+  <MunoGirl_CBS18.baseDesc>[PAWN_nameDef], influenced by the people around [PAWN_possessive], became captivated by the blue-haired goddess of myth and legend, whose eyes shine with cross-shaped light and who bears a halo and wings.</MunoGirl_CBS18.baseDesc>
+  <MunoGirl_CBS18.title>Muno Enamored with Myth</MunoGirl_CBS18.title>
+  <MunoGirl_CBS18.titleShort>Muno Enamored with Myth</MunoGirl_CBS18.titleShort>
+  <MunoGirl_CBS19.baseDesc>[PAWN_nameDef]'s parents were members of the raid corps. Throughout [PAWN_possessive] childhood they were always away on missions, so [PAWN_pronoun] often pestered the raiders at the base to teach [PAWN_possessive] how to handle guns, and thus became familiar with the workings of all kinds of weapons early on.</MunoGirl_CBS19.baseDesc>
+  <MunoGirl_CBS19.title>Child of the Military Base</MunoGirl_CBS19.title>
+  <MunoGirl_CBS19.titleShort>Child of the Military Base</MunoGirl_CBS19.titleShort>
+  <Muno_ColonyAdulthood.baseDesc>[PAWN_nameDef] came of age in this colony and began to take on [PAWN_possessive] responsibilities. [PAWN_possessive] future is still being written.</Muno_ColonyAdulthood.baseDesc>
+  <Muno_ColonyAdulthood.title>Muno Colonist</Muno_ColonyAdulthood.title>
+  <Muno_ColonyAdulthood.titleShort>Colonist</Muno_ColonyAdulthood.titleShort>
+  <Muno_ColonyChildhood.baseDesc>[PAWN_nameDef] spent [PAWN_possessive] childhood in this colony, living alongside its residents and gradually becoming familiar with daily life here.</Muno_ColonyChildhood.baseDesc>
+  <Muno_ColonyChildhood.title>Muno Raised in the Colony</Muno_ColonyChildhood.title>
+  <Muno_ColonyChildhood.titleShort>Colony Child</Muno_ColonyChildhood.titleShort>
+</LanguageData>

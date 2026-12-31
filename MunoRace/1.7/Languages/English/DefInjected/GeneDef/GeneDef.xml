@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <MunoGene_GalactogenGland.customEffectDescriptions.0>Grants a galactogen storage gland that works across species (base capacity 90, base recovery 2/hour).</MunoGene_GalactogenGland.customEffectDescriptions.0>
+  <MunoGene_GalactogenGland.customEffectDescriptions.1>Allows the use of galactogen enhancement potions, implantation of a Muno lactation chip, and milk production/galactogen slurry extraction.</MunoGene_GalactogenGland.customEffectDescriptions.1>
+  <MunoGene_GalactogenGland.description>This gene gives the carrier a special gland structure for synthesizing and storing galactogen, allowing natural galactogen accumulation, substituting galactogen for food when hungry, and permitting galactogen enhancement potions, lactation chip implantation, and synergy with related extraction equipment.</MunoGene_GalactogenGland.description>
+  <MunoGene_GalactogenGland.label>galactogen gland</MunoGene_GalactogenGland.label>
+  <MunoGene_MunoFeatures.customEffectDescriptions.0>Grows Muno-style cow horns and cow ears, which are inherited across species as endogenous genes.</MunoGene_MunoFeatures.customEffectDescriptions.0>
+  <MunoGene_MunoFeatures.description>Individuals carrying this gene develop the signature Muno cow horns and ears.</MunoGene_MunoFeatures.description>
+  <MunoGene_MunoFeatures.label>Muno features</MunoGene_MunoFeatures.label>
+  <MunoGene_MunoPhysique.customEffectDescriptions.0>Carriers of other races take on Muno body shape and facial features.</MunoGene_MunoPhysique.customEffectDescriptions.0>
+  <MunoGene_MunoPhysique.description>Individuals with this gene have the Muno race's characteristic voluptuous build and highly resilient physiology: their appearance closely matches the Muno body type and face, they take less damage, their melee power and toxin resistance are increased, and they are highly attractive when nude.</MunoGene_MunoPhysique.description>
+  <MunoGene_MunoPhysique.label>Muno physique</MunoGene_MunoPhysique.label>
+  <MunoGene_PlantNutrition.customEffectDescriptions.0>Can eat hay directly to satisfy hunger.</MunoGene_PlantNutrition.customEffectDescriptions.0>
+  <MunoGene_PlantNutrition.customEffectDescriptions.1>Food from plants and vegetarian dishes provides ×180% nutrition.</MunoGene_PlantNutrition.customEffectDescriptions.1>
+  <MunoGene_PlantNutrition.customEffectDescriptions.2>Food from meat and corpses provides ×90% nutrition.</MunoGene_PlantNutrition.customEffectDescriptions.2>
+  <MunoGene_PlantNutrition.description>A specialized digestive system lets carriers chew hay directly and efficiently extract nutrients from plants and vegetarian dishes, although meat is absorbed with slightly lower efficiency.</MunoGene_PlantNutrition.description>
+  <MunoGene_PlantNutrition.label>plant nutrition adaptation</MunoGene_PlantNutrition.label>
+</LanguageData>

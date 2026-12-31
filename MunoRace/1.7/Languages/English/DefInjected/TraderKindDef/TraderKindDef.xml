@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <MunoRace_Base_Standard.label>Muno outpost trader</MunoRace_Base_Standard.label>
+  <MunoRace_Caravan_BulkGoods.label>Muno bulk goods caravan</MunoRace_Caravan_BulkGoods.label>
+  <MunoRace_Caravan_CombatSupplier.label>Muno combat supplier caravan</MunoRace_Caravan_CombatSupplier.label>
+  <MunoRace_Caravan_Exotic.label>Muno exotic goods caravan</MunoRace_Caravan_Exotic.label>
+  <MunoRace_MunoSpecialtyTrader.label>Muno specialty trader</MunoRace_MunoSpecialtyTrader.label>
+  <MunoRace_Visitor_Standard.label>Muno visiting trader</MunoRace_Visitor_Standard.label>
+</LanguageData>

@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Apparel_Gun_MunoHG.comps.CompApparelReloadable.chargeNoun>healing round</Apparel_Gun_MunoHG.comps.CompApparelReloadable.chargeNoun>
+  <Apparel_Gun_MunoHG.description>A portable healing gun with a built-in nanoconverter that automatically converts concentrated galactogen into a healing agent for emergency treatment.</Apparel_Gun_MunoHG.description>
+  <Apparel_Gun_MunoHG.label>Muno healing gun</Apparel_Gun_MunoHG.label>
+  <Bullet_MunoAC.label>cowgirl autocannon shell</Bullet_MunoAC.label>
+  <Bullet_MunoAC_Gel.label>compound gel round</Bullet_MunoAC_Gel.label>
+  <Bullet_MunoAR.label>Muno assault rifle round</Bullet_MunoAR.label>
+  <Bullet_MunoAcidGel.label>acid gel droplet</Bullet_MunoAcidGel.label>
+  <Bullet_MunoHMG.label>cowgirl heavy machine gun round</Bullet_MunoHMG.label>
+  <Bullet_MunoHPP.label>Muno high-power pistol round</Bullet_MunoHPP.label>
+  <Bullet_MunoHealGun.label>Muno healing round</Bullet_MunoHealGun.label>
+  <Bullet_MunoLC.label>cowgirl laser</Bullet_MunoLC.label>
+  <Bullet_MunoLMG.label>Muno light machine gun round</Bullet_MunoLMG.label>
+  <Bullet_MunoLPO.label>cowgirl laser</Bullet_MunoLPO.label>
+  <Bullet_MunoLR.label>cowgirl laser</Bullet_MunoLR.label>
+  <Bullet_MunoLSR.label>cowgirl laser</Bullet_MunoLSR.label>
+  <Bullet_MunoMGL.label>cowgirl grenade</Bullet_MunoMGL.label>
+  <Bullet_MunoMP.label>cowgirl electromagnetic pistol round</Bullet_MunoMP.label>
+  <Bullet_MunoMedicalFoam.label>medical foam droplet</Bullet_MunoMedicalFoam.label>
+  <Bullet_MunoPO.label>cowgirl pistol round</Bullet_MunoPO.label>
+  <Bullet_MunoRAMR.label>tungsten-core electromagnetic round</Bullet_MunoRAMR.label>
+  <Bullet_MunoRGL.label>cowgirl rocket grenade</Bullet_MunoRGL.label>
+  <Bullet_MunoSR.label>Muno strategic rifle round</Bullet_MunoSR.label>
+  <Bullet_MunoSR_Grenade.label>Muno strategic grenade</Bullet_MunoSR_Grenade.label>
+  <Bullet_MunoStrongGel.label>strong gel droplet</Bullet_MunoStrongGel.label>
+  <Bullet_Muno_PR.label>small-caliber practice round</Bullet_Muno_PR.label>
+  <Bullet_SR.label>full-power round</Bullet_SR.label>
+  <Bullet_SSR.label>small-caliber sniper round</Bullet_SSR.label>
+  <Gun_MunoAC.comps.Comp_GalactogenStorageWeapon.slotLabel>gel shot slurry tank</Gun_MunoAC.comps.Comp_GalactogenStorageWeapon.slotLabel>
+  <Gun_MunoAC.description>A large-caliber twin-barrel machine gun that delivers greater firepower and offers exceptional ammunition flexibility. Its only drawback is that it is very bulky.</Gun_MunoAC.description>
+  <Gun_MunoAC.label>Muno autocannon</Gun_MunoAC.label>
+  <Gun_MunoAR.description>A medium-caliber electromagnetic assault rifle. For Munos, its recoil is manageable, and it offers higher accuracy and armor penetration, at the cost of being fairly expensive.</Gun_MunoAR.description>
+  <Gun_MunoAR.label>Muno assault rifle</Gun_MunoAR.label>
+  <Gun_MunoCR.description>A rifle that can be mass-produced, chambered for full-power rifle rounds. It delivers considerable firepower but has poor accuracy, and apart from a string of serial numbers, the gun bears no markings whatsoever. In fact, these rifles serve an auxiliary assimilation program for the Muno Colony, supplying the Rim to increase instability and create opportunities for it to intervene.</Gun_MunoCR.description>
+  <Gun_MunoCR.label>Muno cheap rifle</Gun_MunoCR.label>
+  <Gun_MunoHMG.description>A large-caliber heavy machine gun that combines high power with high armor penetration, but it is very bulky.</Gun_MunoHMG.description>
+  <Gun_MunoHMG.label>Muno heavy machine gun</Gun_MunoHMG.label>
+  <Gun_MunoHPP.description>A compact large-caliber high-power pistol with immense stopping power, but disappointing accuracy.</Gun_MunoHPP.description>
+  <Gun_MunoHPP.label>Muno high-power pistol</Gun_MunoHPP.label>
+  <Gun_MunoLC.comps.Comp_GalactogenStorageWeapon.slotLabel>radiation galactogen slurry tank</Gun_MunoLC.comps.Comp_GalactogenStorageWeapon.slotLabel>
+  <Gun_MunoLC.description>A laser cannon that fires gamma laser beams. Its power is extremely high, making it suitable against larger organic targets, but it is likewise unsuitable against high-density structures.</Gun_MunoLC.description>
+  <Gun_MunoLC.label>Muno laser cannon</Gun_MunoLC.label>
+  <Gun_MunoLMG.description>A light machine gun commonly used among Munos. Its reliable construction and simple operation have led to widespread use. It fires small-caliber rifle rounds and has good lethality and adequate penetration.</Gun_MunoLMG.description>
+  <Gun_MunoLMG.label>Muno assault light machine gun</Gun_MunoLMG.label>
+  <Gun_MunoLPO.description>A pistol that fires gamma laser beams. Its power is relatively low because of its size, but it is compact and easy to handle, making it suitable for those who cannot aim well.</Gun_MunoLPO.description>
+  <Gun_MunoLPO.label>Muno laser pistol</Gun_MunoLPO.label>
+  <Gun_MunoLR.comps.Comp_GalactogenStorageWeapon.slotLabel>laser-enhanced galactogen slurry tank</Gun_MunoLR.comps.Comp_GalactogenStorageWeapon.slotLabel>
+  <Gun_MunoLR.description>A rifle that fires gamma laser beams. It can penetrate almost all armor and is highly effective against a wide range of organic targets, but its damage against high-density structures is limited.</Gun_MunoLR.description>
+  <Gun_MunoLR.label>Muno laser rifle</Gun_MunoLR.label>
+  <Gun_MunoLR.verbs.1.label>laser-enhanced sweep</Gun_MunoLR.verbs.1.label>
+  <Gun_MunoLSR.comps.Comp_GalactogenStorageWeapon.slotLabel>laser-enhanced galactogen slurry tank</Gun_MunoLSR.comps.Comp_GalactogenStorageWeapon.slotLabel>
+  <Gun_MunoLSR.description>Since physical ammunition is full of instability, why not use lasers? That is how this laser sniper rifle came to be.</Gun_MunoLSR.description>
+  <Gun_MunoLSR.label>Muno laser sniper rifle</Gun_MunoLSR.label>
+  <Gun_MunoLSR.verbs.1.label>laser-enhanced sweep</Gun_MunoLSR.verbs.1.label>
+  <Gun_MunoMGL.description>A magazine-fed grenade launcher. Although its grenades are relatively small in caliber, its rate of fire makes up for their limited per-shot lethality.</Gun_MunoMGL.description>
+  <Gun_MunoMGL.label>Muno grenade launcher</Gun_MunoMGL.label>
+  <Gun_MunoMP.description>A small-caliber machine pistol with an extremely fast rate of fire; it can empty its magazine in 1 second, but the extreme fire rate reduces handling and accuracy.</Gun_MunoMP.description>
+  <Gun_MunoMP.label>Muno machine pistol</Gun_MunoMP.label>
+  <Gun_MunoMultilauncher.comps.Comp_GalactogenStorageWeapon.slotLabel>launcher galactogen slurry tank</Gun_MunoMultilauncher.comps.Comp_GalactogenStorageWeapon.slotLabel>
+  <Gun_MunoMultilauncher.description>A launcher that uses nanomachines to instantly convert loaded concentrated galactogen into strong gel, acid gel, or medical foam, then sprays it out. It relies on manually compressed air, so its range is limited.</Gun_MunoMultilauncher.description>
+  <Gun_MunoMultilauncher.label>Muno multipurpose launcher</Gun_MunoMultilauncher.label>
+  <Gun_MunoMultilauncher.tools.0.label>grip</Gun_MunoMultilauncher.tools.0.label>
+  <Gun_MunoMultilauncher.verbs.0.label>spray coating</Gun_MunoMultilauncher.verbs.0.label>
+  <Gun_MunoPO.description>A small-caliber electromagnetic pistol. For a pistol, its armor penetration is quite good, but the lethality of its ammunition is lacking.</Gun_MunoPO.description>
+  <Gun_MunoPO.label>Muno pistol</Gun_MunoPO.label>
+  <Gun_MunoRAMR.description>An electromagnetic anti-materiel rifle that fires high-velocity tungsten-core projectiles, with exceptionally high armor penetration and devastating single-shot damage. However, it is extremely heavy, requires a long charge-up before firing, and is nearly impossible to aim at close range.</Gun_MunoRAMR.description>
+  <Gun_MunoRAMR.label>Muno electromagnetic anti-materiel rifle</Gun_MunoRAMR.label>
+  <Gun_MunoRGL.description>A magazine-fed rocket grenade launcher. Its unique ammunition design maintains its power while reducing the weapon's weight and improving its handling.</Gun_MunoRGL.description>
+  <Gun_MunoRGL.label>Muno rocket grenade launcher</Gun_MunoRGL.label>
+  <Gun_MunoSR.description>A combined rifle built from an older rifle and a grenade launcher. It offers unique combined firepower, but is fairly bulky and heavy.</Gun_MunoSR.description>
+  <Gun_MunoSR.label>Muno strategic rifle</Gun_MunoSR.label>
+  <Gun_MunoSR.verbs.1.label>fire strategic grenade</Gun_MunoSR.verbs.1.label>
+  <Gun_MunoTG.description>A short-range weapon symbiotic with a tentacle creature. The muscle bundles around its barrel contract rapidly, firing hardened spikes at the enemy. Once separated from its host, the gun quickly disintegrates.</Gun_MunoTG.description>
+  <Gun_MunoTG.label>muscle-powered gun</Gun_MunoTG.label>
+  <Gun_Muno_PR.description>A light rifle designed specifically for shooting practice. It uses small-caliber ammunition, has low recoil, and is easy to control. Although its power is limited, its accuracy is reliable, making it an ideal choice for novices learning to use firearms.</Gun_Muno_PR.description>
+  <Gun_Muno_PR.label>Muno practice rifle</Gun_Muno_PR.label>
+  <Gun_SR.description>A military-spec semi-automatic designated marksman rifle paired with full-power ammunition and a high-magnification electronic optic. It retains accuracy while providing semi-automatic fire, making it a firearm in the Muno arsenal that balances rate of fire and accuracy.</Gun_SR.description>
+  <Gun_SR.label>Muno designated marksman rifle</Gun_SR.label>
+  <Gun_SSR.description>A designated marksman weapon created by simply improving the practice rifle and fitting it with a telescopic sight. Its simple, reliable construction makes it suitable for soldiers with some shooting experience to perform precision strikes at medium and long range.</Gun_SSR.description>
+  <Gun_SSR.label>Muno simple marksman rifle</Gun_SSR.label>
+  <Human.comps.ThingComp_Galactogen.GalactogenUIDes>Used to display the amount of galactogen.</Human.comps.ThingComp_Galactogen.GalactogenUIDes>
+  <Human.comps.ThingComp_Galactogen.GalactogenUIName>Galactogen</Human.comps.ThingComp_Galactogen.GalactogenUIName>
+  <Mote_MunoRadiationConeEffect.label>Muno radiation burst</Mote_MunoRadiationConeEffect.label>
+  <MunoRace_Apparel_Battlelining.description>An underlayer typically worn with power armor. It saves Munos the trouble of extracting Muno milk and carrying galactogen, while providing some protection.</MunoRace_Apparel_Battlelining.description>
+  <MunoRace_Apparel_Battlelining.label>Extraction underlayer</MunoRace_Apparel_Battlelining.label>
+  <MunoRace_Apparel_Bulletproofvest.description>A bulletproof vest made of layered ceramic inserts and laminated fiber fabric. Its chest area is reinforced to effectively protect the thoracic region.</MunoRace_Apparel_Bulletproofvest.description>
+  <MunoRace_Apparel_Bulletproofvest.label>Muno bulletproof vest</MunoRace_Apparel_Bulletproofvest.label>
+  <MunoRace_Apparel_Bunny.description>A reverse bunny suit that shows off the wearer's figure when worn.</MunoRace_Apparel_Bunny.description>
+  <MunoRace_Apparel_Bunny.label>Muno reverse bunny suit</MunoRace_Apparel_Bunny.label>
+  <MunoRace_Apparel_Businesssuit.description>A business suit suited to commercial work that makes the wearer look professional.</MunoRace_Apparel_Businesssuit.description>
+  <MunoRace_Apparel_Businesssuit.label>Muno business suit</MunoRace_Apparel_Businesssuit.label>
+  <MunoRace_Apparel_Cheongsam.description>A thin qipao that accentuates the wearer's figure.</MunoRace_Apparel_Cheongsam.description>
+  <MunoRace_Apparel_Cheongsam.label>Muno qipao</MunoRace_Apparel_Cheongsam.label>
+  <MunoRace_Apparel_CheongsamShort.description>A modified qipao whose cut differs greatly from the traditional qipao, with the most change around the chest, exposing more than the traditional version.</MunoRace_Apparel_CheongsamShort.description>
+  <MunoRace_Apparel_CheongsamShort.label>Muno modified qipao</MunoRace_Apparel_CheongsamShort.label>
+  <MunoRace_Apparel_ChildrenDress.description>A dress tailored for Muno children. Its skirt is fluffy and a teal bow is tied at the collar; it is light and well-fitting.</MunoRace_Apparel_ChildrenDress.description>
+  <MunoRace_Apparel_ChildrenDress.label>Muno children's dress</MunoRace_Apparel_ChildrenDress.label>
+  <MunoRace_Apparel_ChildrenOvercoat.description>A warm coat tailored for Muno children. Its thick, fluffy collar and cuffs keep out wind and snow, making it suitable for cold regions.</MunoRace_Apparel_ChildrenOvercoat.description>
+  <MunoRace_Apparel_ChildrenOvercoat.label>Muno children's overcoat</MunoRace_Apparel_ChildrenOvercoat.label>
+  <MunoRace_Apparel_ComfortLingerie.description>Loose-fitting, easy-to-wear underwear widely used by Munos.</MunoRace_Apparel_ComfortLingerie.description>
+  <MunoRace_Apparel_ComfortLingerie.label>Muno comfort lingerie</MunoRace_Apparel_ComfortLingerie.label>
+  <MunoRace_Apparel_Cookingapron.description>A simple apron that makes cooking more hygienic—at least visually.</MunoRace_Apparel_Cookingapron.description>
+  <MunoRace_Apparel_Cookingapron.label>Muno cooking apron</MunoRace_Apparel_Cookingapron.label>
+  <MunoRace_Apparel_Dancedress.description>A red dance dress adorned with gold chains that looks beautiful when worn for dancing.</MunoRace_Apparel_Dancedress.description>
+  <MunoRace_Apparel_Dancedress.label>Muno red dance dress</MunoRace_Apparel_Dancedress.label>
+  <MunoRace_Apparel_DeepVSwimsuit.description>A one-piece swimsuit with a deep V cut that can also be worn as underwear. Munos are not shy about showing their bodies, and this style is quite common at settlement pools and beaches.</MunoRace_Apparel_DeepVSwimsuit.description>
+  <MunoRace_Apparel_DeepVSwimsuit.label>Muno deep V swimsuit</MunoRace_Apparel_DeepVSwimsuit.label>
+  <MunoRace_Apparel_EarCombattag.description>A small tag clipped to the ear. Munos believe these red ear tags bring good luck and serve as protective charms. Muno combat personnel always wear them, and over time they have become a distinctive mark.</MunoRace_Apparel_EarCombattag.description>
+  <MunoRace_Apparel_EarCombattag.label>Muno combat ear tag</MunoRace_Apparel_EarCombattag.label>
+  <MunoRace_Apparel_EarMarkednesstag.description>A small tag fastened to the ear. Its color and pattern carry meaning, and it is a common piece of jewelry among Munos. This version is more conspicuous and is used to mark identity on certain occasions.</MunoRace_Apparel_EarMarkednesstag.description>
+  <MunoRace_Apparel_EarMarkednesstag.label>Muno conspicuous ear tag</MunoRace_Apparel_EarMarkednesstag.label>
+  <MunoRace_Apparel_Eartag.description>A small tag clipped to the ear. Its colors and patterns carry meaning, and it is a common piece of jewelry among Munos.</MunoRace_Apparel_Eartag.description>
+  <MunoRace_Apparel_Eartag.label>Muno ear tag</MunoRace_Apparel_Eartag.label>
+  <MunoRace_Apparel_FirefoamPack.comps.Comp_MunoFirefoamPack.chargeNoun>firefoam</MunoRace_Apparel_FirefoamPack.comps.Comp_MunoFirefoamPack.chargeNoun>
+  <MunoRace_Apparel_FirefoamPack.description>A dual-feed firefighting backpack developed by the Munos that can be loaded with Muno whey or chemfuel to generate firefoam. Only one ingredient can be selected at a time; they cannot be mixed. To change the loaded ingredient, you must first use up or empty the current ingredient before switching modes.</MunoRace_Apparel_FirefoamPack.description>
+  <MunoRace_Apparel_FirefoamPack.label>Muno firefoam pack</MunoRace_Apparel_FirefoamPack.label>
+  <MunoRace_Apparel_FirefoamPack.verbs.0.label>release firefoam</MunoRace_Apparel_FirefoamPack.verbs.0.label>
+  <MunoRace_Apparel_GalactogenTank.comps.Comp_GalactogenStorageArmor.slotLabel>galactogen storage tank</MunoRace_Apparel_GalactogenTank.comps.Comp_GalactogenStorageArmor.slotLabel>
+  <MunoRace_Apparel_GalactogenTank.description>A storage tank worn at the waist that holds 3 portions of concentrated galactogen. When a weapon's or armor's own reservoir runs dry, the tank automatically continues supplying it.</MunoRace_Apparel_GalactogenTank.description>
+  <MunoRace_Apparel_GalactogenTank.label>galactogen storage tank</MunoRace_Apparel_GalactogenTank.label>
+  <MunoRace_Apparel_Godveil.description>A one-way semi-transparent veil with a floating halo. It offers only basic protection. Munos believe that wearing this veil lets them dress up as the gods of myth and legend.</MunoRace_Apparel_Godveil.description>
+  <MunoRace_Apparel_Godveil.label>god veil</MunoRace_Apparel_Godveil.label>
+  <MunoRace_Apparel_Goldfoilunderwear.description>Gold-foil underwear made from gold. It is gorgeous, exquisite and expensive, but not breathable.</MunoRace_Apparel_Goldfoilunderwear.description>
+  <MunoRace_Apparel_Goldfoilunderwear.label>gold foil underwear</MunoRace_Apparel_Goldfoilunderwear.label>
+  <MunoRace_Apparel_HeavyHelmet.description>A full-coverage combat helmet used by the Munos, specially fitted with a Muno horn-compatible module, offering comprehensive head protection.</MunoRace_Apparel_HeavyHelmet.description>
+  <MunoRace_Apparel_HeavyHelmet.label>Muno heavy helmet</MunoRace_Apparel_HeavyHelmet.label>
+  <MunoRace_Apparel_Heavyarmor.comps.Comp_GalactogenStorageArmor.slotLabel>armor galactogen slurry tank</MunoRace_Apparel_Heavyarmor.comps.Comp_GalactogenStorageArmor.slotLabel>
+  <MunoRace_Apparel_Heavyarmor.description>Heavy power armor integrating multiple functions that let the wearer operate in a variety of environments and enhance the wearer's mobility.</MunoRace_Apparel_Heavyarmor.description>
+  <MunoRace_Apparel_Heavyarmor.label>heavy power armor</MunoRace_Apparel_Heavyarmor.label>
+  <MunoRace_Apparel_LightHelmet.description>A lightweight general-purpose power armor helmet offering full-enclosure protection, with a built-in HUD system to assist the wearer.</MunoRace_Apparel_LightHelmet.description>
+  <MunoRace_Apparel_LightHelmet.label>Muno light helmet</MunoRace_Apparel_LightHelmet.label>
+  <MunoRace_Apparel_Longdress.description>A simple long dress that is easy to wear.</MunoRace_Apparel_Longdress.description>
+  <MunoRace_Apparel_Longdress.label>Muno long dress</MunoRace_Apparel_Longdress.label>
+  <MunoRace_Apparel_MaidArmours.description>A light armor set designed to resemble a maid outfit. It lacks some of the auxiliary functions of regular Muno power armor, but it is beautiful and practical, and is very popular among Munos.</MunoRace_Apparel_MaidArmours.description>
+  <MunoRace_Apparel_MaidArmours.label>maid armor</MunoRace_Apparel_MaidArmours.label>
+  <MunoRace_Apparel_MaidDress.description>A one-piece maid dress that makes the wearer look very much like a maid.</MunoRace_Apparel_MaidDress.description>
+  <MunoRace_Apparel_MaidDress.label>maid dress</MunoRace_Apparel_MaidDress.label>
+  <MunoRace_Apparel_MaidDressOld.description>A maid dress style popular in the early days of the Muno Colony. Its cut is plainer than the current version, and the proportions of apron and frills are more traditional. Even today, some still prefer this old-fashioned look.</MunoRace_Apparel_MaidDressOld.description>
+  <MunoRace_Apparel_MaidDressOld.label>traditional-style maid dress</MunoRace_Apparel_MaidDressOld.label>
+  <MunoRace_Apparel_MaidHeaddress.description>A decorative headdress; it looks lovely when worn as a set.</MunoRace_Apparel_MaidHeaddress.description>
+  <MunoRace_Apparel_MaidHeaddress.label>Muno maid headdress</MunoRace_Apparel_MaidHeaddress.label>
+  <MunoRace_Apparel_Maidhelmet.description>A lightweight helmet with maid decorations, offering basic protection and a beautiful look.</MunoRace_Apparel_Maidhelmet.description>
+  <MunoRace_Apparel_Maidhelmet.label>Muno maid helmet</MunoRace_Apparel_Maidhelmet.label>
+  <MunoRace_Apparel_Mechanicalcommander.description>Equipment for a mechanitor to operate mechanoids. It provides more bandwidth and control groups, as well as decent protection.</MunoRace_Apparel_Mechanicalcommander.description>
+  <MunoRace_Apparel_Mechanicalcommander.label>Muno mechanical commander</MunoRace_Apparel_Mechanicalcommander.label>
+  <MunoRace_Apparel_Mechanicalremote.description>Lightweight equipment for a mechanitor to operate mechanoids. It provides more bandwidth and control groups, but almost no protection.</MunoRace_Apparel_Mechanicalremote.description>
+  <MunoRace_Apparel_Mechanicalremote.label>Muno mechanical remote</MunoRace_Apparel_Mechanicalremote.label>
+  <MunoRace_Apparel_Milker.description>A lightweight milker that can be worn with various outfits. Its extraction amount can be set, and it automatically extracts Muno milk or concentrated galactogen.</MunoRace_Apparel_Milker.description>
+  <MunoRace_Apparel_Milker.label>milker</MunoRace_Apparel_Milker.label>
+  <MunoRace_Apparel_Milkleotard.description>A high-cut bodysuit with a cow pattern that showcases the wearer's figure.</MunoRace_Apparel_Milkleotard.description>
+  <MunoRace_Apparel_Milkleotard.label>cow-print high-cut bodysuit</MunoRace_Apparel_Milkleotard.label>
+  <MunoRace_Apparel_Oldunderwear.description>An old-style undergarment common among Munos. Its style is outdated, yet it is always supplied to the fleet in large quantities, making one wonder whether some kind of profitable deal is behind it.</MunoRace_Apparel_Oldunderwear.description>
+  <MunoRace_Apparel_Oldunderwear.label>Muno old-style underwear</MunoRace_Apparel_Oldunderwear.label>
+  <MunoRace_Apparel_Ratkinear.description>A pair of rat-ear-shaped headbands. Once worn, you have four ears. Munos think this is cute and often wear them paired with other clothes.</MunoRace_Apparel_Ratkinear.description>
+  <MunoRace_Apparel_Ratkinear.label>Muno rat-ear accessory</MunoRace_Apparel_Ratkinear.label>
+  <MunoRace_Apparel_Sexuallingerie.description>Carefully designed lingerie that skillfully combines several fabrics, regarded as greatly strengthening the bond between couples.</MunoRace_Apparel_Sexuallingerie.description>
+  <MunoRace_Apparel_Sexuallingerie.label>sexy lingerie</MunoRace_Apparel_Sexuallingerie.label>
+  <MunoRace_Apparel_SheerLingerie.description>A lingerie set with a sheer bodice that is full of allure.</MunoRace_Apparel_SheerLingerie.description>
+  <MunoRace_Apparel_SheerLingerie.label>Muno sheer lingerie</MunoRace_Apparel_SheerLingerie.label>
+  <MunoRace_Apparel_Slavesuit.description>A simple milker offering an inexpensive option.</MunoRace_Apparel_Slavesuit.description>
+  <MunoRace_Apparel_Slavesuit.label>simple milker</MunoRace_Apparel_Slavesuit.label>
+  <MunoRace_Apparel_SportsBra.description>A supportive sports bra suitable for all kinds of strenuous exercise that stays out of the way when running or fighting.</MunoRace_Apparel_SportsBra.description>
+  <MunoRace_Apparel_SportsBra.label>Muno sports bra</MunoRace_Apparel_SportsBra.label>
+  <MunoRace_Apparel_Sweater.description>A warm sweater that can be worn in the middle layer for better insulation.</MunoRace_Apparel_Sweater.description>
+  <MunoRace_Apparel_Sweater.label>Muno sweater</MunoRace_Apparel_Sweater.label>
+  <MunoRace_Apparel_Swimsuit.description>A swimsuit made from ribbons and leather straps, popular among Munos and considered to display the wearer's physical beauty well.</MunoRace_Apparel_Swimsuit.description>
+  <MunoRace_Apparel_Swimsuit.label>Muno ribbon swimsuit</MunoRace_Apparel_Swimsuit.label>
+  <MunoRace_Apparel_Tentaclearmor.comps.Comp_GalactogenStorageArmor.slotLabel>armor galactogen slurry tank</MunoRace_Apparel_Tentaclearmor.comps.Comp_GalactogenStorageArmor.slotLabel>
+  <MunoRace_Apparel_Tentaclearmor.description>Power armor made with some mysterious living material. It can assist the wearer, but wearing it for prolonged periods causes dependency.</MunoRace_Apparel_Tentaclearmor.description>
+  <MunoRace_Apparel_Tentaclearmor.label>tentacle power armor</MunoRace_Apparel_Tentaclearmor.label>
+  <MunoRace_Apparel_Tentaclefrenzyarmor.comps.Comp_GalactogenStorageArmor.slotLabel>armor galactogen slurry tank</MunoRace_Apparel_Tentaclefrenzyarmor.comps.Comp_GalactogenStorageArmor.slotLabel>
+  <MunoRace_Apparel_Tentaclefrenzyarmor.description>A product of living materials such as tentacle armor being accidentally stimulated into frenzy. The living material gradually takes control of the wearer's body and mind; if it is not removed in time, the wearer will gradually lose their mind.\n\nThe armor itself has a built-in extraction function, so there is no need to wear an extraction underlayer separately. It can switch between Muno milk and concentrated galactogen modes, and the extraction threshold and per-extraction amount can be set. Automatically extracted galactogen slurry first fills the armor's 1-slot galactogen slurry tank, and the remainder is stored in the storage tank and then the backpack.</MunoRace_Apparel_Tentaclefrenzyarmor.description>
+  <MunoRace_Apparel_Tentaclefrenzyarmor.label>frenzied tentacle armor</MunoRace_Apparel_Tentaclefrenzyarmor.label>
+  <MunoRace_Apparel_TentaclefrenzyarmorHead.description>The part of the frenzied tentacle armor that wraps around the user's head. Through some kind of neural link, it allows a user whose facial features are covered to still perceive their surroundings—provided the user is still conscious.</MunoRace_Apparel_TentaclefrenzyarmorHead.description>
+  <MunoRace_Apparel_TentaclefrenzyarmorHead.label>frenzied tentacle armor head</MunoRace_Apparel_TentaclefrenzyarmorHead.label>
+  <MunoRace_Apparel_Vacuumsuit.description>A bodysuit molded in one piece from a layer of dense elastic membrane. It fits so closely that seams are almost invisible, retains body heat, and blocks fine particles. It does not impede movement when worn and is suitable as a base layer under armor.</MunoRace_Apparel_Vacuumsuit.description>
+  <MunoRace_Apparel_Vacuumsuit.label>Muno vacuum bodysuit</MunoRace_Apparel_Vacuumsuit.label>
+  <MunoRace_Apparel_Weddingdress.description>A meticulously crafted wedding dress with soft fabric and precious metal accents, remarkably beautiful.</MunoRace_Apparel_Weddingdress.description>
+  <MunoRace_Apparel_Weddingdress.label>Muno wedding dress</MunoRace_Apparel_Weddingdress.label>
+  <MunoRace_Apparel_Weddingveil.description>A decorative headdress; it looks lovely when worn as a set.</MunoRace_Apparel_Weddingveil.description>
+  <MunoRace_Apparel_Weddingveil.label>Muno wedding veil</MunoRace_Apparel_Weddingveil.label>
+  <MunoRace_BiologicalMaterials.description>A biomass material cultivated from special stem cells, mainly used to make artificial muscles, protective suit base materials, and biomechanical machines. A safety mechanism is implanted at the cellular level, so there is basically no need to worry about it going out of control. It can be cultured at the Muno multipurpose bench and used to manufacture Muno power armor and maid armor.</MunoRace_BiologicalMaterials.description>
+  <MunoRace_BiologicalMaterials.label>Muno biomass material</MunoRace_BiologicalMaterials.label>
+  <MunoRace_Centrifuge.comps.CompRefuelable.fuelGizmoLabel>Muno milk to separate</MunoRace_Centrifuge.comps.CompRefuelable.fuelGizmoLabel>
+  <MunoRace_Centrifuge.comps.CompRefuelable.fuelLabel>Muno milk to separate</MunoRace_Centrifuge.comps.CompRefuelable.fuelLabel>
+  <MunoRace_Centrifuge.comps.CompRefuelable.outOfFuelMessage>Requires Muno milk</MunoRace_Centrifuge.comps.CompRefuelable.outOfFuelMessage>
+  <MunoRace_Centrifuge.description>Surplus Muno milk can be placed in the centrifuge to separate and concentrate its galactogen, yielding concentrated galactogen and Muno whey.</MunoRace_Centrifuge.description>
+  <MunoRace_Centrifuge.label>Muno milk centrifuge</MunoRace_Centrifuge.label>
+  <MunoRace_CombatMilkTablets.description>A sustained-release compressed milk tablet for combat, fortified with concentrated galactogen and Muno milk medicine. Its ingredients relieve fatigue and provide an exceptional supply of energy, allowing the eater to go without food for a long period; it also has a calming effect.</MunoRace_CombatMilkTablets.description>
+  <MunoRace_CombatMilkTablets.label>Muno advanced combat milk tablets</MunoRace_CombatMilkTablets.label>
+  <MunoRace_ConcentratedMulacte.description>Highly concentrated galactogen. A viscous liquid that provides considerable bioenergy and can be used for many purposes.</MunoRace_ConcentratedMulacte.description>
+  <MunoRace_ConcentratedMulacte.label>concentrated galactogen</MunoRace_ConcentratedMulacte.label>
+  <MunoRace_Disabler.comps.CompUsable.useLabel>Remove tentacle power armor restrictions</MunoRace_Disabler.comps.CompUsable.useLabel>
+  <MunoRace_Disabler.description>A small chip that can be inserted into a Muno universal port. It emits a special electrical signal that causes the internal safety mechanisms of biomass material cells to malfunction and further guides the biomass material to mutate, allowing it to become some form of creature. It is believed to have been made by hackers from the Rim.</MunoRace_Disabler.description>
+  <MunoRace_Disabler.label>restriction remover</MunoRace_Disabler.label>
+  <MunoRace_Generator.description>A device that converts the bioenergy of galactogen into electricity, suitable for emergency use.</MunoRace_Generator.description>
+  <MunoRace_Generator.label>galactogen generator</MunoRace_Generator.label>
+  <MunoRace_IceCream.description>Ice cream made with Muno milk as its main ingredient, rich and smooth with a full milky aroma. Eating it lifts one's spirits.</MunoRace_IceCream.description>
+  <MunoRace_IceCream.label>Muno ice cream</MunoRace_IceCream.label>
+  <MunoRace_LactationChip.description>An advanced implant chip that regulates the Muno galactogen cycle. Once implanted, it increases galactogen production and capacity by 50%.</MunoRace_LactationChip.description>
+  <MunoRace_LactationChip.label>Muno lactation chip</MunoRace_LactationChip.label>
+  <MunoRace_MachineTool.description>A general-purpose machining bench of Muno manufacture, suitable for small colonies producing Muno-pattern firearms, melee weapons, and tactical equipment.</MunoRace_MachineTool.description>
+  <MunoRace_MachineTool.label>Muno machining bench</MunoRace_MachineTool.label>
+  <MunoRace_MeleeAxe.description>A standard-issue one-handed battle axe of the Muno military. A mass-produced standardized weapon with both chopping and armor-breaking capabilities, it is a reliable melee weapon on the battlefield and a common practical tool in settlements.</MunoRace_MeleeAxe.description>
+  <MunoRace_MeleeAxe.label>Muno standard-issue axe</MunoRace_MeleeAxe.label>
+  <MunoRace_MeleeBaton.description>A standard-issue baton used by law enforcement in Muno settlements. An industrially mass-produced standardized weapon, its attached electrodes can effectively shock and incapacitate targets. It is common equipment for patrols and riot control and is also used on Muno ranches.</MunoRace_MeleeBaton.description>
+  <MunoRace_MeleeBaton.label>Muno baton</MunoRace_MeleeBaton.label>
+  <MunoRace_MeleeCaptureFork.description>A long-handled electric capture fork used by law enforcement and containment personnel in Muno settlements. It is designed with an electric shock head and clamps that can effectively subdue targets.</MunoRace_MeleeCaptureFork.description>
+  <MunoRace_MeleeCaptureFork.label>Muno electric capture fork</MunoRace_MeleeCaptureFork.label>
+  <MunoRace_MeleeCaptureFork.tools.0.label>shaft</MunoRace_MeleeCaptureFork.tools.0.label>
+  <MunoRace_MeleeCaptureFork.tools.1.label>electrode fork head</MunoRace_MeleeCaptureFork.tools.1.label>
+  <MunoRace_MeleeEnergySword.description>A high-end energy sword crafted by the Muno military industry. Its blade is held together by a containment field, making it light and sharp with an extremely fast swing. Each slash is slightly weaker than a monosword's, but its faster attack rate lets it hold its own in melee.</MunoRace_MeleeEnergySword.description>
+  <MunoRace_MeleeEnergySword.label>Muno energy sword</MunoRace_MeleeEnergySword.label>
+  <MunoRace_MeleeSword.description>A standard-issue one-handed sword of the Muno military. A mass-produced standardized weapon, it is standard equipment for Muno warriors in close combat and is also often carried by officers as a personal sword.</MunoRace_MeleeSword.description>
+  <MunoRace_MeleeSword.label>Muno standard-issue sword</MunoRace_MeleeSword.label>
+  <MunoRace_MilkChocolate.description>Muno milk chocolate made by blending Muno milk with cocoa. It is rich and silky on the tongue, with a unique complex sweetness that spreads through the mouth, delivering satisfaction comparable to luxury cuisine.</MunoRace_MilkChocolate.description>
+  <MunoRace_MilkChocolate.label>Muno milk chocolate</MunoRace_MilkChocolate.label>
+  <MunoRace_MilkMedicine.description>A liquid medicine based on Muno milk. It effectively boosts immunity to fight infection and is also effective against some difficult and complicated illnesses.</MunoRace_MilkMedicine.description>
+  <MunoRace_MilkMedicine.label>Muno milk medicine</MunoRace_MilkMedicine.label>
+  <MunoRace_MilkTablets.description>Sustained-release compressed milk tablets made according to a recipe circulated among Munos. Exceptionally rich in energy, they can keep the eater from needing food for a relatively long time.</MunoRace_MilkTablets.description>
+  <MunoRace_MilkTablets.label>Muno milk tablets</MunoRace_MilkTablets.label>
+  <MunoRace_Module_Battery.comps.CompUsable.useLabel>Install on current primary weapon</MunoRace_Module_Battery.comps.CompUsable.useLabel>
+  <MunoRace_Module_Battery.description>A high-discharge battery pack designed specifically for Muno laser weapons. Once installed, it simultaneously increases a laser weapon's per-shot damage (×125%) and armor penetration (×125%). Only one upgrade module can be installed on each weapon at a time.</MunoRace_Module_Battery.description>
+  <MunoRace_Module_Battery.label>high-output battery module</MunoRace_Module_Battery.label>
+  <MunoRace_Module_Battery.modExtensions.0.shortTag>high-output battery</MunoRace_Module_Battery.modExtensions.0.shortTag>
+  <MunoRace_Module_Coil.comps.CompUsable.useLabel>Install on current primary weapon</MunoRace_Module_Coil.comps.CompUsable.useLabel>
+  <MunoRace_Module_Coil.description>A high-voltage accelerator coil used to upgrade Muno electromagnetic firearms. Once installed, it increases an electromagnetic weapon's per-shot damage (×125%), but the increased charging load lengthens the interval between shots (×125%). Only one upgrade module can be installed on each weapon at a time.</MunoRace_Module_Coil.description>
+  <MunoRace_Module_Coil.label>electromagnetic coil module</MunoRace_Module_Coil.label>
+  <MunoRace_Module_Coil.modExtensions.0.shortTag>electromagnetic coil</MunoRace_Module_Coil.modExtensions.0.shortTag>
+  <MunoRace_Module_ReturnSpring.comps.CompUsable.useLabel>Install on current primary weapon</MunoRace_Module_ReturnSpring.comps.CompUsable.useLabel>
+  <MunoRace_Module_ReturnSpring.description>A high-tension bolt return spring assembly compatible with Muno ballistic and electromagnetic firearms. Once installed, it significantly increases fire rate and shortens the interval between shots and bursts (×75%), but the higher recoil tempo reduces shooting accuracy (×85%). Only one upgrade module can be installed on each weapon at a time.</MunoRace_Module_ReturnSpring.description>
+  <MunoRace_Module_ReturnSpring.label>reinforced return spring module</MunoRace_Module_ReturnSpring.label>
+  <MunoRace_Module_ReturnSpring.modExtensions.0.shortTag>return spring</MunoRace_Module_ReturnSpring.modExtensions.0.shortTag>
+  <MunoRace_MolecularCuisine.description>An experimental dish made by the Muno logistics managers. Its appearance is almost unbelievably refined, and both its taste and effects are still being tested.</MunoRace_MolecularCuisine.description>
+  <MunoRace_MolecularCuisine.label>molecular cuisine</MunoRace_MolecularCuisine.label>
+  <MunoRace_MunoMilk.description>An edible liquid obtained from Munos. Drinking it cures food poisoning, and with Muno technology it can be used for many purposes.</MunoRace_MunoMilk.description>
+  <MunoRace_MunoMilk.label>Muno milk</MunoRace_MunoMilk.label>
+  <MunoRace_MunoWhey.description>The product left after galactogen is separated from Muno milk. It has lost most of its nutrients, but remains edible and can be used to cultivate Muno biomass material.</MunoRace_MunoWhey.description>
+  <MunoRace_MunoWhey.label>Muno whey</MunoRace_MunoWhey.label>
+  <MunoRace_PortableSolarPanel.description>A foldable Muno solar panel for transport, using thin-film photovoltaics and a lightweight frame. Once unfolded, it draws power from sunlight; once removed, it can be rolled up and carried away. It is suitable for temporary camps and field operations.</MunoRace_PortableSolarPanel.description>
+  <MunoRace_PortableSolarPanel.label>Muno portable solar panel</MunoRace_PortableSolarPanel.label>
+  <MunoRace_Potion.comps.CompUsable.useLabel>take enhancement potion</MunoRace_Potion.comps.CompUsable.useLabel>
+  <MunoRace_Potion.description>A potion that enhances a Muno's galactogen storage and accumulation speed. Its effect increases gradually with each use, and side effects appear after multiple uses.</MunoRace_Potion.description>
+  <MunoRace_Potion.label>galactogen gland enhancement potion</MunoRace_Potion.label>
+  <MunoRace_RegressionPotion.comps.CompUsable.useLabel>take regression potion</MunoRace_RegressionPotion.comps.CompUsable.useLabel>
+  <MunoRace_RegressionPotion.description>A kind of Muno regret potion. It lowers Galactogen Enhancement by one stage, and galactogen exceeding the new overflow limit is lost. The lowest Enhancement stage is removed completely.</MunoRace_RegressionPotion.description>
+  <MunoRace_RegressionPotion.label>galactogen gland regression potion</MunoRace_RegressionPotion.label>
+  <MunoRace_WorkBench.description>A multipurpose bench capable of crafting all kinds of apparel and mechanical items.</MunoRace_WorkBench.description>
+  <MunoRace_WorkBench.label>Muno multipurpose bench</MunoRace_WorkBench.label>
+  <Muno_Filth_Galactogen.label>galactogen splatter</Muno_Filth_Galactogen.label>
+  <Muno_Mech_Tentacles.description>A tentacle creature spawned by frenzied tentacle armor from galactogen and active material, bearing a sharp whip blade and a muscle-powered gun. Its internal energy supply is limited, and it self-destructs after a time away from its parent.</Muno_Mech_Tentacles.description>
+  <Muno_Mech_Tentacles.label>tentacle creature</Muno_Mech_Tentacles.label>
+  <Muno_Mech_Tentacles.tools.0.label>tentacle scythe blade</Muno_Mech_Tentacles.tools.0.label>
+  <Muno_OutpostIntelligence.comps.CompUsable.useLabel>decode outpost intelligence</Muno_OutpostIntelligence.comps.CompUsable.useLabel>
+  <Muno_OutpostIntelligence.description>Outpost data obtained from enemies. It can be handed to the Munos for an extra reward. It can also be decoded; doing so reveals a time-limited outpost belonging to its faction, and the intelligence is consumed once successfully revealed.</Muno_OutpostIntelligence.description>
+  <Muno_OutpostIntelligence.label>outpost intelligence</Muno_OutpostIntelligence.label>
+  <Muno_PassengerShuttle.comps.CompLaunchable.cooldownEndedMessage>{0} is ready to launch again.</Muno_PassengerShuttle.comps.CompLaunchable.cooldownEndedMessage>
+  <Muno_PassengerShuttle.comps.CompRefuelable.fuelGizmoLabel>chemfuel</Muno_PassengerShuttle.comps.CompRefuelable.fuelGizmoLabel>
+  <Muno_PassengerShuttle.comps.CompRefuelable.fuelLabel>chemfuel</Muno_PassengerShuttle.comps.CompRefuelable.fuelLabel>
+  <Muno_PassengerShuttle.description>The civilian model of the Muno shuttle, powered by chemfuel. It can carry passengers and cargo to and from various places and can also fly to destinations in orbit.</Muno_PassengerShuttle.description>
+  <Muno_PassengerShuttle.label>Muno shuttle</Muno_PassengerShuttle.label>
+  <Muno_PassengerShuttleIncoming.label>Muno shuttle (landing)</Muno_PassengerShuttleIncoming.label>
+  <Muno_PassengerShuttleLeaving.label>Muno shuttle (taking off)</Muno_PassengerShuttleLeaving.label>
+  <Muno_RecordingTape.description>A data storage medium that records the daily lives of colonists, capable of storing 500PB of ultra-high-definition footage. It can be uploaded to non-hostile Muno Colonies via the recording upload station, and each recording can be exchanged with Muno TV™ for a random set of supplies.</Muno_RecordingTape.description>
+  <Muno_RecordingTape.label>survival recording tape</Muno_RecordingTape.label>
+  <Muno_Shuttle.description>A shuttle sent by the Muno Colony to transport personnel and supplies. The cockpit only accepts authorization from the dispatching party, and once loading is complete, a Muno pilot brings it back to the colony.</Muno_Shuttle.description>
+  <Muno_Shuttle.label>Muno transport shuttle</Muno_Shuttle.label>
+  <Muno_ShuttleIncoming.label>Muno shuttle (landing)</Muno_ShuttleIncoming.label>
+  <Muno_ShuttleLeaving.label>Muno shuttle (taking off)</Muno_ShuttleLeaving.label>
+  <Muno_StoryCamera.apparel.renderNodeProperties.0.debugLabel>camera mount and framing motion</Muno_StoryCamera.apparel.renderNodeProperties.0.debugLabel>
+  <Muno_StoryCamera.description>A camera worn via a separate mount, which does not affect the wearer's combat or work. Once worn, it periodically raises the camera automatically to film nearby colonists and saves the complete footage as recording tape. Using the recording upload station allows the tape to be uploaded to Muno TV™ and yields a random reward.</Muno_StoryCamera.description>
+  <Muno_StoryCamera.label>survival challenge camera</Muno_StoryCamera.label>
+  <Muno_TopRecordingTape.description>A high-ratings survival footage tape packed with many exciting scenes. It can be uploaded to non-hostile Muno Colonies via the recording upload station, and each top-tier recording can be exchanged with Muno TV™ for one high-value random set of supplies.</Muno_TopRecordingTape.description>
+  <Muno_TopRecordingTape.label>top-tier recording tape</Muno_TopRecordingTape.label>
+  <Muno_UploadStation.description>An upload station with its own nuclear battery. It requires no power and can upload survival recordings to the Muno production crew and claim random supplies. No power-output port could be found on its casing; the nuclear battery is destroyed the instant the casing is opened.</Muno_UploadStation.description>
+  <Muno_UploadStation.label>recording upload station</Muno_UploadStation.label>
+</LanguageData>

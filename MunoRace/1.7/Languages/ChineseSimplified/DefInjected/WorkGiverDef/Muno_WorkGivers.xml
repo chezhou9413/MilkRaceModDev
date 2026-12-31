@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: make apparel -->
+  <Muno_DoBillsMakeApparel.label>制作衣物</Muno_DoBillsMakeApparel.label>
+  <!-- EN: tailor at -->
+  <Muno_DoBillsMakeApparel.verb>制作</Muno_DoBillsMakeApparel.verb>
+  <!-- EN: tailoring at -->
+  <Muno_DoBillsMakeApparel.gerund>制作于</Muno_DoBillsMakeApparel.gerund>
+
+  <!-- EN: make weapons -->
+  <Muno_DoBillsMakeWeapons.label>锻造武器</Muno_DoBillsMakeWeapons.label>
+  <!-- EN: smith at -->
+  <Muno_DoBillsMakeWeapons.verb>锻造</Muno_DoBillsMakeWeapons.verb>
+  <!-- EN: smithing at -->
+  <Muno_DoBillsMakeWeapons.gerund>锻造于</Muno_DoBillsMakeWeapons.gerund>
+
+</LanguageData>

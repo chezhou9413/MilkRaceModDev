@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_GalactogenCapacityFactor.description>Multiplier on final galactogen capacity.</Muno_GalactogenCapacityFactor.description>
+  <Muno_GalactogenCapacityFactor.label>Galactogen capacity multiplier</Muno_GalactogenCapacityFactor.label>
+  <Muno_GalactogenRecovery.description>Amount of galactogen recovered per hour.</Muno_GalactogenRecovery.description>
+  <Muno_GalactogenRecovery.label>Galactogen recovery rate</Muno_GalactogenRecovery.label>
+  <Muno_GalactogenRecoveryFactor.description>Multiplier on final galactogen recovered per hour.</Muno_GalactogenRecoveryFactor.description>
+  <Muno_GalactogenRecoveryFactor.label>Galactogen production multiplier</Muno_GalactogenRecoveryFactor.label>
+  <Muno_MaxGalactogen.description>Maximum capacity for storing galactogen.</Muno_MaxGalactogen.description>
+  <Muno_MaxGalactogen.label>Galactogen capacity</Muno_MaxGalactogen.label>
+</LanguageData>

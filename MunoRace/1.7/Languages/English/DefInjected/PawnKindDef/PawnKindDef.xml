@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <MunoRace_AssaultGuard.description>Military personnel of the Muno Colony responsible for defending the settlement, carrying out raids, and escort missions. Systematically trained and well equipped, they are the backbone of Muno military power.</MunoRace_AssaultGuard.description>
+  <MunoRace_AssaultGuard.label>Muno assault guard</MunoRace_AssaultGuard.label>
+  <MunoRace_AssaultGuard.labelPlural>Muno assault guards</MunoRace_AssaultGuard.labelPlural>
+  <MunoRace_Colonist.description>Munos recruited by Rim colonists. Most come from the Muno Colony, though some may be converts who defected during a raid or were rescued. They share all the traits of the Muno race and are reliable companions and a source of productivity.</MunoRace_Colonist.description>
+  <MunoRace_Colonist.label>Muno</MunoRace_Colonist.label>
+  <MunoRace_Colonist.labelPlural>Munos</MunoRace_Colonist.labelPlural>
+  <MunoRace_Fugitive.description>Munos recruited by Rim colonists. Most come from the Muno Colony, though some may be converts who defected during a raid or were rescued. They share all the traits of the Muno race and are reliable companions and a source of productivity.</MunoRace_Fugitive.description>
+  <MunoRace_Fugitive.label>Muno fugitive</MunoRace_Fugitive.label>
+  <MunoRace_Fugitive.labelPlural>Munos</MunoRace_Fugitive.labelPlural>
+  <MunoRace_Guard.description>Military personnel of the Muno Colony responsible for defending the settlement, carrying out raids, and escort missions. Systematically trained and well equipped, they are the backbone of Muno military power.</MunoRace_Guard.description>
+  <MunoRace_Guard.label>Muno Colony guard</MunoRace_Guard.label>
+  <MunoRace_Guard.labelPlural>Muno Colony guards</MunoRace_Guard.labelPlural>
+  <MunoRace_HeavyGuard.description>Military personnel of the Muno Colony responsible for defending the settlement, carrying out raids, and escort missions. Systematically trained and well equipped, they are the backbone of Muno military power.</MunoRace_HeavyGuard.description>
+  <MunoRace_HeavyGuard.label>Muno heavy guard</MunoRace_HeavyGuard.label>
+  <MunoRace_HeavyGuard.labelPlural>Muno heavy guards</MunoRace_HeavyGuard.labelPlural>
+  <MunoRace_MaidRaider.description>Military personnel of the Muno Colony responsible for defending the settlement, carrying out raids, and escort missions. Systematically trained and well equipped, they are the backbone of Muno military power.</MunoRace_MaidRaider.description>
+  <MunoRace_MaidRaider.label>Muno raider</MunoRace_MaidRaider.label>
+  <MunoRace_MaidRaider.labelPlural>Muno raiders</MunoRace_MaidRaider.labelPlural>
+  <MunoRace_Manager.description>Administrative and military commanders of the Muno Colony, responsible for setting the settlement's direction of development, directing raids, and handling diplomatic affairs. They are usually experienced Munos.</MunoRace_Manager.description>
+  <MunoRace_Manager.label>Muno Colony manager</MunoRace_Manager.label>
+  <MunoRace_Manager.labelPlural>Muno Colony managers</MunoRace_Manager.labelPlural>
+  <MunoRace_MarriagePrincess.description>Diplomats sent by the Muno Colony to other races for marriage alliances. Trained in etiquette, well mannered, and socially skilled, they usually bring an exquisite dowry and accompanying supplies.</MunoRace_MarriagePrincess.description>
+  <MunoRace_MarriagePrincess.label>Muno marriage princess</MunoRace_MarriagePrincess.label>
+  <MunoRace_MarriagePrincess.labelPlural>Muno marriage princesses</MunoRace_MarriagePrincess.labelPlural>
+  <MunoRace_QuestRaider.description>Adult raiders who have received combat training and carry out Muno military operations.</MunoRace_QuestRaider.description>
+  <MunoRace_QuestRaider.label>Muno raider</MunoRace_QuestRaider.label>
+  <MunoRace_QuestRaider.labelPlural>Muno raiders</MunoRace_QuestRaider.labelPlural>
+  <MunoRace_StorySurvivor.description>Munos recruited by Rim colonists. Most come from the Muno Colony, though some may be converts who defected during a raid or were rescued. They share all the traits of the Muno race and are reliable companions and a source of productivity.</MunoRace_StorySurvivor.description>
+  <MunoRace_StorySurvivor.label>Muno survivor</MunoRace_StorySurvivor.label>
+  <MunoRace_StorySurvivor.labelPlural>Munos</MunoRace_StorySurvivor.labelPlural>
+  <MunoRace_Trader.description>Merchants who trade with other races on behalf of the Muno Colony. Skilled bargainers familiar with the market value of all kinds of goods, they travel between settlements to obtain resources and intelligence for the Munos.</MunoRace_Trader.description>
+  <MunoRace_Trader.label>Muno Colony trader</MunoRace_Trader.label>
+  <MunoRace_Trader.labelPlural>Muno Colony traders</MunoRace_Trader.labelPlural>
+  <MunoRace_Villager.description>The most common civilians of the Muno Colony, responsible for the settlement's farming and ranching. Poor at fighting but hardworking and resilient, they are the foundation of the settlement's prosperity.</MunoRace_Villager.description>
+  <MunoRace_Villager.label>Muno farmer</MunoRace_Villager.label>
+  <MunoRace_Villager.labelPlural>Muno farmers</MunoRace_Villager.labelPlural>
+  <Muno_Mech_Tentacles.label>tentacle creature</Muno_Mech_Tentacles.label>
+</LanguageData>

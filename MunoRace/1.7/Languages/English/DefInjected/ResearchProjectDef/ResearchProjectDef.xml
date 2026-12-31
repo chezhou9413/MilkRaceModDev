@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_Advancedfirearms.description>Various Muno firearms with relatively complex mechanisms, offering superior performance.</Muno_Advancedfirearms.description>
+  <Muno_Advancedfirearms.generalRules.rulesStrings.0>subject-&gt;advanced Muno firearms technology</Muno_Advancedfirearms.generalRules.rulesStrings.0>
+  <Muno_Advancedfirearms.generalRules.rulesStrings.1>subject_story-&gt;firearms using various technologies, with superior performance</Muno_Advancedfirearms.generalRules.rulesStrings.1>
+  <Muno_Advancedfirearms.label>Advanced Muno firearms</Muno_Advancedfirearms.label>
+  <Muno_ApparelBasic.description>Learn the craft of making Muno everyday clothing, including casual wear, formal dresses, work clothes, and more.</Muno_ApparelBasic.description>
+  <Muno_ApparelBasic.generalRules.rulesStrings.0>subject-&gt;Muno everyday clothing craftsmanship</Muno_ApparelBasic.generalRules.rulesStrings.0>
+  <Muno_ApparelBasic.generalRules.rulesStrings.1>subject-&gt;a variety of Muno clothing, from everyday wear to formal dresses</Muno_ApparelBasic.generalRules.rulesStrings.1>
+  <Muno_ApparelBasic.generalRules.rulesStrings.2>subject_story-&gt;The Munos are quite particular about their attire, even on the Rim</Muno_ApparelBasic.generalRules.rulesStrings.2>
+  <Muno_ApparelBasic.generalRules.rulesStrings.3>subject_gerund-&gt;making Muno everyday clothing</Muno_ApparelBasic.generalRules.rulesStrings.3>
+  <Muno_ApparelBasic.label>Muno apparel basics</Muno_ApparelBasic.label>
+  <Muno_BasicMelee.description>Basic melee weapons widely used by Muno civilians and the military. Their simple, sturdy construction makes them the basic equipment for Muno soldiers in close combat.</Muno_BasicMelee.description>
+  <Muno_BasicMelee.generalRules.rulesStrings.0>subject-&gt;various types of standard-issue Muno basic melee weapons</Muno_BasicMelee.generalRules.rulesStrings.0>
+  <Muno_BasicMelee.generalRules.rulesStrings.1>subject_story-&gt;simple, reliable Muno melee equipment built as standardized weapons of uniform specification</Muno_BasicMelee.generalRules.rulesStrings.1>
+  <Muno_BasicMelee.generalRules.rulesStrings.2>subject_gerund-&gt;making Muno melee weapons</Muno_BasicMelee.generalRules.rulesStrings.2>
+  <Muno_BasicMelee.label>Basic Muno melee weapons</Muno_BasicMelee.label>
+  <Muno_Basicfirearms.description>Basic firearms widely used among Muno civilians. Simple and reliable, they are suitable for shooting sports, hunting, personal defense, and similar uses.</Muno_Basicfirearms.description>
+  <Muno_Basicfirearms.generalRules.rulesStrings.0>subject-&gt;various basic firearms used among Munos, suitable for shooting sports, hunting, and similar activities</Muno_Basicfirearms.generalRules.rulesStrings.0>
+  <Muno_Basicfirearms.generalRules.rulesStrings.1>subject_story-&gt;basic firearms incorporating various weapon technologies</Muno_Basicfirearms.generalRules.rulesStrings.1>
+  <Muno_Basicfirearms.generalRules.rulesStrings.2>subject_story-&gt;basic armaments among the Munos, essentially weapons meant for novices</Muno_Basicfirearms.generalRules.rulesStrings.2>
+  <Muno_Basicfirearms.generalRules.rulesStrings.3>subject_gerund-&gt;making Muno basic firearms</Muno_Basicfirearms.generalRules.rulesStrings.3>
+  <Muno_Basicfirearms.label>Basic Muno firearms</Muno_Basicfirearms.label>
+  <Muno_Heavyfirepower.description>Heavy weapons used by Muno military organizations.</Muno_Heavyfirepower.description>
+  <Muno_Heavyfirepower.generalRules.rulesStrings.0>subject-&gt;Muno heavy weapons</Muno_Heavyfirepower.generalRules.rulesStrings.0>
+  <Muno_Heavyfirepower.generalRules.rulesStrings.1>subject_story-&gt;heavy firepower is always a necessity for an army, and these weapons are the core of Muno military firepower</Muno_Heavyfirepower.generalRules.rulesStrings.1>
+  <Muno_Heavyfirepower.label>Muno heavy weapons</Muno_Heavyfirepower.label>
+  <Muno_Laserweapon.description>Directed-energy weapons operating in multiple wavelength bands. Laser weapons are extremely accurate and have no ballistic delay, but their mechanisms are delicate and maintenance is costly.</Muno_Laserweapon.description>
+  <Muno_Laserweapon.generalRules.rulesStrings.0>subject-&gt;Muno laser weapons</Muno_Laserweapon.generalRules.rulesStrings.0>
+  <Muno_Laserweapon.generalRules.rulesStrings.1>subject-&gt;directed-energy weapon technology</Muno_Laserweapon.generalRules.rulesStrings.1>
+  <Muno_Laserweapon.generalRules.rulesStrings.2>subject_story-&gt;Compared with conventional live ammunition, which is full of randomness, a laser at least hits when aimed. Although laser weapons are somewhat delicate, the Munos have still widely fielded various laser weapons.</Muno_Laserweapon.generalRules.rulesStrings.2>
+  <Muno_Laserweapon.label>Muno laser weapons</Muno_Laserweapon.label>
+  <Muno_Machining.description>The Munos' basic machining craft. Mastering it is the foundation for all kinds of Muno products.</Muno_Machining.description>
+  <Muno_Machining.generalRules.rulesStrings.0>subject-&gt;standard Muno machining techniques</Muno_Machining.generalRules.rulesStrings.0>
+  <Muno_Machining.generalRules.rulesStrings.1>subject_story-&gt;a series of machining techniques standard within Muno society, forming the foundation of all kinds of Muno products</Muno_Machining.generalRules.rulesStrings.1>
+  <Muno_Machining.generalRules.rulesStrings.2>subject_gerund-&gt;mastering Muno machining</Muno_Machining.generalRules.rulesStrings.2>
+  <Muno_Machining.label>Muno machining</Muno_Machining.label>
+  <Muno_MaidTacticalArmor.description>Combining the elegance and beauty of a maid outfit with the protective performance of tactical armor to create unique maid combat equipment.</Muno_MaidTacticalArmor.description>
+  <Muno_MaidTacticalArmor.generalRules.rulesStrings.0>subject-&gt;Muno maid tactical armor</Muno_MaidTacticalArmor.generalRules.rulesStrings.0>
+  <Muno_MaidTacticalArmor.generalRules.rulesStrings.1>subject-&gt;maid-style combat equipment that combines beauty and protection</Muno_MaidTacticalArmor.generalRules.rulesStrings.1>
+  <Muno_MaidTacticalArmor.generalRules.rulesStrings.2>subject_story-&gt;To develop maid-style tactical armor that met a whole pile of bizarre specifications, the Munos burned through the brain cells of many clothing designers and engineers</Muno_MaidTacticalArmor.generalRules.rulesStrings.2>
+  <Muno_MaidTacticalArmor.generalRules.rulesStrings.3>subject_gerund-&gt;developing maid tactical armor</Muno_MaidTacticalArmor.generalRules.rulesStrings.3>
+  <Muno_MaidTacticalArmor.label>Muno maid tactical armor</Muno_MaidTacticalArmor.label>
+  <Muno_Militaryfirearms.description>Various military firearms used by Muno militarized organizations.</Muno_Militaryfirearms.description>
+  <Muno_Militaryfirearms.generalRules.rulesStrings.0>subject-&gt;standard-issue Muno military firearms</Muno_Militaryfirearms.generalRules.rulesStrings.0>
+  <Muno_Militaryfirearms.generalRules.rulesStrings.1>subject_story-&gt;various military firearms used by Muno militarized organizations; compared with other races, these firearms are somewhat bulky and have excessive firepower</Muno_Militaryfirearms.generalRules.rulesStrings.1>
+  <Muno_Militaryfirearms.label>Standard-issue Muno military firearms</Muno_Militaryfirearms.label>
+  <Muno_MilkApplication.description>Research the applications of Muno milk in various fields.</Muno_MilkApplication.description>
+  <Muno_MilkApplication.generalRules.rulesStrings.0>subject-&gt;Muno milk applications</Muno_MilkApplication.generalRules.rulesStrings.0>
+  <Muno_MilkApplication.generalRules.rulesStrings.1>subject-&gt;research into the applications of Muno milk in various fields</Muno_MilkApplication.generalRules.rulesStrings.1>
+  <Muno_MilkApplication.generalRules.rulesStrings.2>subject_story-&gt;The galactogen synthesized by the Munos has various unique properties and can be called liquid gold, provided one learns to use it properly</Muno_MilkApplication.generalRules.rulesStrings.2>
+  <Muno_MilkApplication.generalRules.rulesStrings.3>subject_gerund-&gt;researching Muno milk applications</Muno_MilkApplication.generalRules.rulesStrings.3>
+  <Muno_MilkApplication.label>Muno milk applications</Muno_MilkApplication.label>
+  <Muno_MilkCollectEquipment.description>Unlocks the crafting of Muno-specific milk production and collection equipment, making full use of Muno physiology.</Muno_MilkCollectEquipment.description>
+  <Muno_MilkCollectEquipment.generalRules.rulesStrings.0>subject-&gt;Muno milk collection equipment</Muno_MilkCollectEquipment.generalRules.rulesStrings.0>
+  <Muno_MilkCollectEquipment.generalRules.rulesStrings.1>subject-&gt;milk production and collection equipment developed from Muno physiology</Muno_MilkCollectEquipment.generalRules.rulesStrings.1>
+  <Muno_MilkCollectEquipment.generalRules.rulesStrings.2>subject_story-&gt;Once Munos reach a certain age, they continuously synthesize galactogen; how to collect and process this galactogen is a serious field of study</Muno_MilkCollectEquipment.generalRules.rulesStrings.2>
+  <Muno_MilkCollectEquipment.generalRules.rulesStrings.3>subject_gerund-&gt;researching milk production and collection equipment</Muno_MilkCollectEquipment.generalRules.rulesStrings.3>
+  <Muno_MilkCollectEquipment.label>Muno milk collection equipment</Muno_MilkCollectEquipment.label>
+  <Muno_MilkFood.description>Process Muno milk into ready-to-eat dairy products, making full use of its nutrition while preserving its flavor.</Muno_MilkFood.description>
+  <Muno_MilkFood.generalRules.rulesStrings.0>subject-&gt;Muno milk food preparation techniques</Muno_MilkFood.generalRules.rulesStrings.0>
+  <Muno_MilkFood.generalRules.rulesStrings.1>subject-&gt;various foods and desserts made from Muno milk</Muno_MilkFood.generalRules.rulesStrings.1>
+  <Muno_MilkFood.generalRules.rulesStrings.2>subject_story-&gt;The simplest use of Muno milk is as an ingredient for making various Muno dairy products</Muno_MilkFood.generalRules.rulesStrings.2>
+  <Muno_MilkFood.generalRules.rulesStrings.3>subject_gerund-&gt;making Muno milk foods</Muno_MilkFood.generalRules.rulesStrings.3>
+  <Muno_MilkFood.label>Muno milk foods</Muno_MilkFood.label>
+  <Muno_TacticalArmor.description>Unlocks the tactical armor used by the Munos. Incorporating Muno milk application technology, it provides equipment of greater tactical value.</Muno_TacticalArmor.description>
+  <Muno_TacticalArmor.generalRules.rulesStrings.0>subject-&gt;Muno tactical armor technology</Muno_TacticalArmor.generalRules.rulesStrings.0>
+  <Muno_TacticalArmor.generalRules.rulesStrings.1>subject-&gt;tactical equipment that provides reliable protection for Muno warriors</Muno_TacticalArmor.generalRules.rulesStrings.1>
+  <Muno_TacticalArmor.generalRules.rulesStrings.2>subject_story-&gt;After learning from numerous conflicts, Muno engineers developed this equipment, which combines Muno milk application technology and offers greater tactical value</Muno_TacticalArmor.generalRules.rulesStrings.2>
+  <Muno_TacticalArmor.generalRules.rulesStrings.3>subject_gerund-&gt;developing Muno tactical armor</Muno_TacticalArmor.generalRules.rulesStrings.3>
+  <Muno_TacticalArmor.label>Muno tactical armor technology</Muno_TacticalArmor.label>
+  <Muno_TentacleBiotech.description>Combines tentacle creature traits with advanced materials technology to produce biological armor with self-repair and adaptive capabilities.</Muno_TentacleBiotech.description>
+  <Muno_TentacleBiotech.generalRules.rulesStrings.0>subject-&gt;Muno tentacle bio-armor</Muno_TentacleBiotech.generalRules.rulesStrings.0>
+  <Muno_TentacleBiotech.generalRules.rulesStrings.1>subject-&gt;cutting-edge protection technology that integrates bioengineering and advanced materials</Muno_TentacleBiotech.generalRules.rulesStrings.1>
+  <Muno_TentacleBiotech.generalRules.rulesStrings.2>subject_story-&gt;Through in-depth study of tentacle creature tissue, Muno scientists successfully integrated biological regeneration into armor design</Muno_TentacleBiotech.generalRules.rulesStrings.2>
+  <Muno_TentacleBiotech.generalRules.rulesStrings.3>subject_gerund-&gt;developing tentacle bio-armor</Muno_TentacleBiotech.generalRules.rulesStrings.3>
+  <Muno_TentacleBiotech.label>Muno tentacle bio-armor</Muno_TentacleBiotech.label>
+</LanguageData>

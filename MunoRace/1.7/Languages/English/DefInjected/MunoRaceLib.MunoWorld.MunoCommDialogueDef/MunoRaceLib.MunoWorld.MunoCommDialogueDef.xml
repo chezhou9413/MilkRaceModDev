@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_CommDialogue.acceptReplies.0>We hope so as well.\n\nYour choice has been registered. The marriage princess will arrive with her dowry within one to three days. Please receive her properly.</Muno_CommDialogue.acceptReplies.0>
+  <Muno_CommDialogue.acceptReplies.1>Your choice has been recorded.\n\nMay she find stability in your colony, and may relations between our peoples grow firmer for it. The delivery shuttle will depart soon.</Muno_CommDialogue.acceptReplies.1>
+  <Muno_CommDialogue.acceptReplies.2>The Munos accept your decision.\n\nThe shuttle is being prepared, and the marriage princess will arrive together with a dowry.</Muno_CommDialogue.acceptReplies.2>
+  <Muno_CommDialogue.acceptReplyLines.0.text>We hope so as well.\n\nYour choice has been registered. The marriage princess will arrive with her dowry within one to three days. Please receive her properly.</Muno_CommDialogue.acceptReplyLines.0.text>
+  <Muno_CommDialogue.acceptReplyLines.1.text>Your choice has been recorded.\n\nMay she find stability in your colony, and may relations between our peoples grow firmer for it. The delivery shuttle will depart soon.</Muno_CommDialogue.acceptReplyLines.1.text>
+  <Muno_CommDialogue.acceptReplyLines.2.text>The Munos accept your decision.\n\nThe shuttle is being prepared, and the marriage princess will arrive together with a dowry.</Muno_CommDialogue.acceptReplyLines.2.text>
+  <Muno_CommDialogue.deliveryReplies.0>The Muno marriage-alliance shuttle has arrived.\n\nThe marriage princess {PAWN} and the accompanying dowry have been delivered. Please see that she is properly settled.</Muno_CommDialogue.deliveryReplies.0>
+  <Muno_CommDialogue.deliveryReplies.1>Delivery complete.\n\n{PAWN} has arrived at your colony, and the Munos have also delivered a dowry.</Muno_CommDialogue.deliveryReplies.1>
+  <Muno_CommDialogue.deliveryReplies.2>The Munos have sent a confirmation message.\n\n{PAWN} has been delivered. They hope she can find a secure place here.</Muno_CommDialogue.deliveryReplies.2>
+  <Muno_CommDialogue.expiredRejectReplies.0>The Muno marriage-alliance request has expired.\n\nBecause you did not reply through the comms console within the deadline, the Munos have recorded this arrangement as a refusal.</Muno_CommDialogue.expiredRejectReplies.0>
+  <Muno_CommDialogue.expiredRejectReplies.1>The reply period for the marriage-alliance request has ended.\n\nThe Munos have withdrawn this year's candidate list and will await the next suitable opportunity.</Muno_CommDialogue.expiredRejectReplies.1>
+  <Muno_CommDialogue.greetingLines.0.text>The Muno comms link is connected.\n\nThis is the Muno Colony Administration Terminal. Please select the matter for this communication.</Muno_CommDialogue.greetingLines.0.text>
+  <Muno_CommDialogue.greetingLines.1.text>The signal is stable, and the Munos are listening.\n\nIf you are willing to advance relations between us, please select the corresponding matter.</Muno_CommDialogue.greetingLines.1.text>
+  <Muno_CommDialogue.greetingLines.2.text>This is the Muno Colony comms node.\n\nWe are willing to discuss further cooperation with you and to hear your requests.</Muno_CommDialogue.greetingLines.2.text>
+  <Muno_CommDialogue.greetings.0>The Muno comms link is connected.\n\nThis is the Muno Colony Administration Terminal. Please select the matter for this communication.</Muno_CommDialogue.greetings.0>
+  <Muno_CommDialogue.greetings.1>The signal is stable, and the Munos are listening.\n\nIf you are willing to advance relations between us, please select the corresponding matter.</Muno_CommDialogue.greetings.1>
+  <Muno_CommDialogue.greetings.2>This is the Muno Colony comms node.\n\nWe are willing to discuss further cooperation with you and to hear your requests.</Muno_CommDialogue.greetings.2>
+  <Muno_CommDialogue.label>Muno comms text</Muno_CommDialogue.label>
+  <Muno_CommDialogue.managerPromptLines.0.text>The marriage-alliance matter has been registered.\n\nPlease choose a Muno princess willing to travel to your colony, and we will arrange a shuttle at once.</Muno_CommDialogue.managerPromptLines.0.text>
+  <Muno_CommDialogue.managerPromptLines.1.text>We have prepared three candidates.\n\nPlease choose carefully; she will join your colony as a marriage princess.</Muno_CommDialogue.managerPromptLines.1.text>
+  <Muno_CommDialogue.managerPromptLines.2.text>If you accept this marriage alliance, please choose among the candidates.\n\nIf now is not a good time, you may also decline this arrangement.</Muno_CommDialogue.managerPromptLines.2.text>
+  <Muno_CommDialogue.managerPrompts.0>The marriage-alliance matter has been registered.\n\nPlease choose a Muno princess willing to travel to your colony, and we will arrange a shuttle at once.</Muno_CommDialogue.managerPrompts.0>
+  <Muno_CommDialogue.managerPrompts.1>We have prepared three candidates.\n\nPlease choose carefully; she will join your colony as a marriage princess.</Muno_CommDialogue.managerPrompts.1>
+  <Muno_CommDialogue.managerPrompts.2>If you accept this marriage alliance, please choose among the candidates.\n\nIf now is not a good time, you may also decline this arrangement.</Muno_CommDialogue.managerPrompts.2>
+  <Muno_CommDialogue.noRequestReplies.0>There is no marriage-alliance request at present.\n\nPlease wait for the Munos to send a new marriage-alliance request.</Muno_CommDialogue.noRequestReplies.0>
+  <Muno_CommDialogue.noRequestReplies.1>The Marriage Alliance Manager has checked the records.\n\nThere are no new requests to process at present.</Muno_CommDialogue.noRequestReplies.1>
+  <Muno_CommDialogue.noRequestReplies.2>Sorry, there is no new marriage-alliance candidate list at present.\n\nIf the Munos wish to further relations, we will send formal notice first.</Muno_CommDialogue.noRequestReplies.2>
+  <Muno_CommDialogue.noRequestReplyLines.0.text>There is no marriage-alliance request at present.\n\nPlease wait for the Munos to send a new marriage-alliance request.</Muno_CommDialogue.noRequestReplyLines.0.text>
+  <Muno_CommDialogue.noRequestReplyLines.1.text>The Marriage Alliance Manager has checked the records.\n\nThere are no new requests to process at present.</Muno_CommDialogue.noRequestReplyLines.1.text>
+  <Muno_CommDialogue.noRequestReplyLines.2.text>Sorry, there is no new marriage-alliance candidate list at present.\n\nIf the Munos wish to further relations, we will send formal notice first.</Muno_CommDialogue.noRequestReplyLines.2.text>
+  <Muno_CommDialogue.rejectReplies.0>What a shame... We hope we can reach an agreement someday.</Muno_CommDialogue.rejectReplies.0>
+  <Muno_CommDialogue.rejectReplies.1>We respect your decision.\n\nThis year's marriage-alliance matter ends here.</Muno_CommDialogue.rejectReplies.1>
+  <Muno_CommDialogue.rejectReplies.2>The refusal has been recorded and archived.\n\nWe hope this will not hinder further communication between us.</Muno_CommDialogue.rejectReplies.2>
+  <Muno_CommDialogue.rejectReplyLines.0.text>What a shame... We hope we can reach an agreement someday.</Muno_CommDialogue.rejectReplyLines.0.text>
+  <Muno_CommDialogue.rejectReplyLines.1.text>We respect your decision.\n\nThis year's marriage-alliance matter ends here.</Muno_CommDialogue.rejectReplyLines.1.text>
+  <Muno_CommDialogue.rejectReplyLines.2.text>The refusal has been recorded and archived.\n\nWe hope this will not hinder further communication between us.</Muno_CommDialogue.rejectReplyLines.2.text>
+  <Muno_CommDialogue.requestLetters.0>The Munos have sent a formal marriage-alliance request.\n\nThey hope you will use the comms console to contact the Muno faction within {DAYS} days and confirm whether you accept a marriage princess. If you do not respond in time, this request will be treated as a refusal.</Muno_CommDialogue.requestLetters.0>
+  <Muno_CommDialogue.requestLetters.1>The Muno Colony has submitted a marriage-alliance proposal.\n\nPlease respond to the Marriage Alliance Manager through the comms console within {DAYS} days. Once the deadline passes, the Munos will record silence as a refusal.</Muno_CommDialogue.requestLetters.1>
+  <Muno_CommDialogue.requestLetters.2>The Munos believe relations between our peoples are stable enough and are willing to send a marriage princess to your colony.\n\nPlease contact the Munos within {DAYS} days and make your choice.</Muno_CommDialogue.requestLetters.2>
+</LanguageData>

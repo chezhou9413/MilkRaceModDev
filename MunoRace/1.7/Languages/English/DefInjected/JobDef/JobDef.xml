@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <JobDef_AutoExtractConcentratedMulacte.reportString>Automatically extracting concentrated galactogen.</JobDef_AutoExtractConcentratedMulacte.reportString>
+  <JobDef_AutoExtractMunoMilk.reportString>Automatically extracting Muno milk.</JobDef_AutoExtractMunoMilk.reportString>
+  <JobDef_GalactogenGelShot.reportString>Firing compound gel shot.</JobDef_GalactogenGelShot.reportString>
+  <JobDef_MunoLaserSweep.reportString>Performing laser-enhanced sweep.</JobDef_MunoLaserSweep.reportString>
+  <JobDef_MunoStrategicGrenadeShot.reportString>Firing strategic grenade.</JobDef_MunoStrategicGrenadeShot.reportString>
+  <JobDef_RefuelGalactogenArmor.reportString>Loading armor with concentrated galactogen.</JobDef_RefuelGalactogenArmor.reportString>
+  <JobDef_RefuelGalactogenWeapon.reportString>Loading weapon with concentrated galactogen.</JobDef_RefuelGalactogenWeapon.reportString>
+  <JobDef_ReloadStrategicGrenade.reportString>Loading strategic grenade.</JobDef_ReloadStrategicGrenade.reportString>
+  <JobDriver_SpawnConcentratedMulacte.reportString>Collecting concentrated galactogen.</JobDriver_SpawnConcentratedMulacte.reportString>
+  <JobDriver_SpawnMunoMilk.reportString>Collecting Muno milk.</JobDriver_SpawnMunoMilk.reportString>
+  <Muno_RecordColonist.reportString>Filming TargetA's daily survival routine.</Muno_RecordColonist.reportString>
+  <Muno_UploadRecording.reportString>Uploading survival recording.</Muno_UploadRecording.reportString>
+</LanguageData>

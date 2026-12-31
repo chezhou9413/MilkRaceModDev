@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LanguageData>
+  <Muno_Expedition.description>The Muno Colony intends to assimilate the Rim and has dispatched many expedition teams; you are one of them. Carry sufficient resources and equipment and set out to open up the Rim.</Muno_Expedition.description>
+  <Muno_Expedition.label>Muno expedition team</Muno_Expedition.label>
+  <Muno_Expedition.scenario.summary>Three adult Munos, ample supplies, allied with the colony.</Muno_Expedition.scenario.summary>
+  <Muno_Fugitives.description>In a Muno colony on some world, a Muno decided to flee the colony. She took a would-be convert from a conversion factory with her onto a stolen ship and set out for the Rim, but the Muno Colony already knows their trail, and the pursuit force is already on its way.</Muno_Fugitives.description>
+  <Muno_Fugitives.label>Muno defectors</Muno_Fugitives.label>
+  <Muno_Fugitives.scenario.summary>One adult Muno, one adult human; hostile colony, sustained pursuit begins after five days.</Muno_Fugitives.scenario.summary>
+  <Muno_SurvivalShow.description>A Muno and four human men wake from cryptosleep without even a full set of clothes, only to be told they must take part in a wilderness survival show. The production crew has provided only basic survival supplies and a camera and upload station that work without external power. The crew says: upload recording tapes to get supplies.</Muno_SurvivalShow.description>
+  <Muno_SurvivalShow.label>One cow, four men: survival challenge</Muno_SurvivalShow.label>
+  <Muno_SurvivalShow.scenario.summary>One adult Muno, four adult human men, a small amount of supplies and one camera.</Muno_SurvivalShow.scenario.summary>
+</LanguageData>
