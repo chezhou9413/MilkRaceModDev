@@ -972,7 +972,7 @@
     <AmmoUser>
       <magazineSize>8</magazineSize>
       <reloadTime>5.2</reloadTime>
-      <ammoSet>AmmoSet_50mmRocket</ammoSet>
+      <ammoSet>AmmoSet_57mmRocket_direct</ammoSet>
     </AmmoUser>
     <FireModes>
       <aiUseBurstMode>FALSE</aiUseBurstMode>
@@ -989,7 +989,7 @@
         <li Class="CombatExtended.VerbPropertiesCE">
           <verbClass>CombatExtended.Verb_ShootCE</verbClass>
           <hasStandardCommand>true</hasStandardCommand>
-          <defaultProjectile>Bullet_50mmRocket_HE</defaultProjectile>
+          <defaultProjectile>Bullet_57mmRocket_HE</defaultProjectile>
           <warmupTime>1.35</warmupTime>
           <range>65</range>
           <burstShotCount>3</burstShotCount>
@@ -1461,6 +1461,30 @@
           <armorPenetrationBlunt>2.0</armorPenetrationBlunt>
         </li>
       </tools>
+    </value>
+  </Operation>
+  <!-- 缪诺多功能发射器：保留自定义喷射 verb，仅转换近战 tools 并补 CE Bulk -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Gun_MunoMultilauncher"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>握柄</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>5</power>
+          <cooldownTime>2.0</cooldownTime>
+          <armorPenetrationSharp>0.5</armorPenetrationSharp>
+          <armorPenetrationBlunt>2.0</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Gun_MunoMultilauncher"]/statBases</xpath>
+    <value>
+      <Bulk>4</Bulk>
     </value>
   </Operation>
 </Patch>

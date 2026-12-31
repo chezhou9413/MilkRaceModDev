@@ -119,4 +119,42 @@
       </tools>
     </value>
   </Operation>
+  <!-- 缪诺能量剑 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MunoRace_MeleeEnergySword"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>handle</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>9</power>
+          <cooldownTime>1.3</cooldownTime>
+          <armorPenetrationSharp>0</armorPenetrationSharp>
+          <armorPenetrationBlunt>1.5</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>point</label>
+          <capacities>
+            <li>Stab</li>
+          </capacities>
+          <power>15</power>
+          <cooldownTime>0.75</cooldownTime>
+          <armorPenetrationSharp>22</armorPenetrationSharp>
+          <armorPenetrationBlunt>1.2</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>edge</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>33</power>
+          <cooldownTime>0.66</cooldownTime>
+          <armorPenetrationSharp>16</armorPenetrationSharp>
+          <armorPenetrationBlunt>2.5</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
 </Patch>

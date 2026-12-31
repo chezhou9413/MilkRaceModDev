@@ -67,4 +67,15 @@
       </li>
     </value>
   </Operation>
+  <!-- 让子级自己的 modExtensions 覆盖父级列表，避免继承来的 Guard 3~5 排在前面被 GetModExtension 先取到 -->
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/PawnKindDef[defName="MunoRace_AssaultGuard"]/modExtensions</xpath>
+    <attribute>Inherit</attribute>
+    <value>False</value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/PawnKindDef[defName="MunoRace_HeavyGuard"]/modExtensions</xpath>
+    <attribute>Inherit</attribute>
+    <value>False</value>
+  </Operation>
 </Patch>
