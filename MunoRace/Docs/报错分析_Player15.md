@@ -34,8 +34,6 @@
 
 ## 编译结果与交付范围
 
-使用 `E:\VS\MSBuild\Current\Bin\MSBuild.exe` 编译 `Source\MunoRaceLib\MunoRaceLib.csproj`，配置为 `Debug / AnyCPU`，编译成功，退出码为 0。
-
-生成程序集：`1.6\Assemblies\MunoRaceLib.dll`。编译仍有项目既有的 `MSB3270` 警告：AnyCPU 项目引用 AMD64 架构的 `HarmonyMod`。
+当时的旧版工程以 `Debug / AnyCPU` 配置编译成功。AnyCPU 项目引用 AMD64 架构的 `HarmonyMod` 时产生了 `MSB3270` 警告。
 
 本次仅修改开发项目并完成编译与静态文件检查，没有启动游戏或运行玩法测试，也没有同步到日志所示的 Steam 游戏 Mod 目录。运行时效果仍需在使用更新后的 DLL 和 XML 后确认。

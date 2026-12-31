@@ -2,26 +2,19 @@ using Verse;
 
 namespace MunoRaceLib.MunoWorld
 {
-    /// <summary>
-    /// 负责保存缪诺通讯界面的可配置 UI 参数。
-    /// </summary>
+    //配置通讯首页和和亲页的立绘。
     public class MunoCommUIConfigDef : Def
     {
         public MunoCommPortraitLayout homePortrait;
         public MunoCommPortraitLayout marriagePortrait;
     }
 
-    /// <summary>
-    /// 负责描述单个通讯立绘区域的贴图和图片绘制参数。
-    /// </summary>
+    //指定立绘贴图、偏移和缩放比例。
     public class MunoCommPortraitLayout
     {
         public string texPath;
-        public float frameInset;
-        public float imageInset;
         public float imageOffsetX;
         public float imageOffsetY;
         public float imageScale;
-        public bool cover;
     }
 }

@@ -24,9 +24,7 @@ namespace MunoRaceLib.MunoScenarios
             PawnKindDef munoKind = DefDatabase<PawnKindDef>.GetNamed(mode switch
             {
                 MunoStartMode.Expedition => "MunoRace_Colonist",
-#if RW_1_7
                 MunoStartMode.Fugitives => "MunoRace_Fugitive",
-#endif
                 _ => "MunoRace_StorySurvivor"
             });
             for (int i = 0; i < TotalPawnCount; i++)

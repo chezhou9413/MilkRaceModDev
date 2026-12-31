@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <MunoRaceLib.MunoWorld.MunoCommUIConfigDef>
+    <defName>Muno_CommUIConfig</defName>
+    <label>缪诺通讯 UI 配置</label>
+    <homePortrait>
+      <texPath>UI/MunoCommManagers</texPath>
+      <imageOffsetX>0</imageOffsetX>
+      <imageOffsetY>0</imageOffsetY>
+      <imageScale>1</imageScale>
+    </homePortrait>
+    <marriagePortrait>
+      <texPath>UI/MunoMarriagePortrait</texPath>
+      <imageOffsetX>0</imageOffsetX>
+      <imageOffsetY>0</imageOffsetY>
+      <imageScale>1</imageScale>
+    </marriagePortrait>
+  </MunoRaceLib.MunoWorld.MunoCommUIConfigDef>
+</Defs>

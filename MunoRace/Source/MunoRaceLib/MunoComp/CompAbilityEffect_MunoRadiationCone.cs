@@ -1,7 +1,6 @@
 using MunoRaceLib.MunoDefRef;
 using RimWorld;
 using System.Collections.Generic;
-using UnityEngine;
 using Verse;
 
 namespace MunoRaceLib.MunoComp
@@ -83,9 +82,6 @@ namespace MunoRaceLib.MunoComp
             affectedThings.Clear();
             MunoRadiationConeGeometry geometry;
             List<IntVec3> cells = CalculateAffectedCells(target, out geometry);
-#if !RW_1_7
-            SpawnGroundEffects(cells, props);
-#endif
             for (int i = 0; i < cells.Count; i++)
             {
                 List<Thing> things = cells[i].GetThingList(pawn.Map);
@@ -111,30 +107,6 @@ namespace MunoRaceLib.MunoComp
             }
         }
 
-#if !RW_1_7
-        //只在有效锥形格内散布贴地薄雾，以不同角度和停留时间自然消散。
-        private void SpawnGroundEffects(List<IntVec3> cells, VerbProperties_MunoRadiationCone props)
-        {
-            Map map = parent.pawn.Map;
-            if (props.coneFleckDef != null && props.coneFleckChancePerCell > 0f)
-            {
-                float chance = Mathf.Clamp01(props.coneFleckChancePerCell);
-                for (int i = 0; i < cells.Count; i++)
-                {
-                    IntVec3 cell = cells[i];
-                    if (Rand.Chance(chance) && cell.ShouldSpawnMotesAt(map))
-                    {
-                        Vector3 position = cell.ToVector3Shifted() + Gen.RandomHorizontalVector(0.32f);
-                        FleckCreationData data = FleckMaker.GetDataStatic(position, map, props.coneFleckDef, props.coneFleckScale.RandomInRange);
-                        data.rotation = Rand.Range(0f, 360f);
-                        data.solidTimeOverride = props.coneFleckDef.solidTime * Rand.Range(0.7f, 1.3f);
-                        map.flecks.CreateFleck(data);
-                    }
-                }
-            }
-        }
-
-#endif
         //根据共享锥形几何筛选格子，并使用原版射线判定阻止伤害穿墙。
         private List<IntVec3> CalculateAffectedCells(
             LocalTargetInfo target,

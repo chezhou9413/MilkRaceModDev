@@ -11,13 +11,8 @@ namespace MunoRaceLib.MunoWorld
     public static class MunoCommServiceMenu
     {
         //管理员菜单和对应的事务页面使用同一张立绘。
-#if RW_1_7
         internal const string MilitaryPortraitPath = "UI/IMG_7977";
         internal const string LogisticsPortraitPath = "UI/MunoCommPortrait";
-#else
-        internal const string MilitaryPortraitPath = "UI/MunoCommPortrait";
-        internal const string LogisticsPortraitPath = "UI/MunoMarriagePortrait";
-#endif
 
         private static readonly Func<Map, Faction, Pawn, DiaOption> TraderOption =
             AccessTools.MethodDelegate<Func<Map, Faction, Pawn, DiaOption>>(

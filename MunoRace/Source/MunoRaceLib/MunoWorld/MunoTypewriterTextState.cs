@@ -11,10 +11,8 @@ namespace MunoRaceLib.MunoWorld
         private float startTime;
         private bool completed;
 
-#if RW_1_7
         //用整段文本预留高度，避免选项随打字过程移动。
         internal string FullText => fullText;
-#endif
 
         //返回当前文本是否已经完整显示。
         public bool Completed => completed || VisibleCharacterCount() >= fullText.Length;

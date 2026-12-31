@@ -113,13 +113,11 @@ namespace MunoRaceLib.MunoComp
             bool refreshLimits = tick % 250 == 0;
             bool maintainFood = tick % 150 == 0;
             bool siphonWeapon = tick % 60 == 0;
-#if RW_1_7
             //每小时结算和自动汲取分别落在 250 和 60 Tick 的周期内。
             if (!refreshLimits && !maintainFood && !siphonWeapon)
             {
                 return;
             }
-#endif
             if (!GalactogenCapabilityUtility.HasGalactogen(SelfPawn))
             {
                 return;

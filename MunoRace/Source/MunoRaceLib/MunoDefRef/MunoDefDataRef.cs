@@ -77,9 +77,7 @@ namespace MunoRaceLib.MunoDefRef
         public static JobDef JobDef_ReloadStrategicGrenade;
 
         public static FactionDef MunoColony_Faction;
-#if RW_1_7
         public static TransportShipDef Muno_Ship_Shuttle;
         public static HediffDef Muno_CombatSatiety;
-#endif
     }
 }

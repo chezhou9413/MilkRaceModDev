@@ -27,25 +27,17 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
-#if RW_1_7
             if (!MunoShuttle.TryFindLandingCell(map, near, 18, out IntVec3 landingCell)
                 && !CellFinderLoose.TryFindRandomNotEdgeCellWith(12, cell => MunoShuttle.CanLandHere(cell, map), map, out landingCell))
-#else
-            if (!TryFindLandingCell(map, near, out IntVec3 landingCell))
-#endif
             {
                 failReason = "附近没有可供和亲穿梭机降落的安全区域。";
                 return false;
             }
 
             Faction munoFaction = Find.FactionManager.FirstFactionOfDef(MunoDefDataRef.MunoColony_Faction);
-#if RW_1_7
             shuttle = QuestGen_Shuttle.GenerateShuttle(owningFaction: munoFaction, requireColonistCount: 0,
                 stayAfterDroppedEverythingOnArrival: true, missionShuttleTarget: map.Parent, missionShuttleHome: map.Parent,
                 shuttleDef: MunoShuttle.Def, hideControls: true);
-#else
-            shuttle = QuestGen_Shuttle.GenerateShuttle(munoFaction, null, null, acceptColonists: false, onlyAcceptColonists: false, onlyAcceptHealthy: false, 0, dropEverythingIfUnsatisfied: false, leaveImmediatelyWhenSatisfied: false, dropEverythingOnArrival: false, stayAfterDroppedEverythingOnArrival: true, map.Parent, map.Parent, -1, ThingDefOf.Shuttle, permitShuttle: false, hideControls: true, allowSlaves: false, requireAllColonistsOnMap: false, acceptColonyPrisoners: false);
-#endif
             if (shuttle == null)
             {
                 failReason = "未能生成缪诺和亲穿梭机。";
@@ -95,42 +87,8 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
-#if RW_1_7
             MunoShuttle.ArriveAndWait(shuttle, map, landingCell);
-#else
-            TransportShip transportShip = TransportShipMaker.MakeTransportShip(TransportShipDefOf.Ship_Shuttle, null, shuttle);
-            shuttleComp.shipParent = transportShip;
-            transportShip.AddJobs(ShipJobDefOf.WaitForever, ShipJobDefOf.FlyAway);
-            transportShip.Start();
-
-            Thing skyfaller = SkyfallerMaker.MakeSkyfaller(ThingDefOf.ShuttleIncoming, shuttle);
-            if (!GenPlace.TryPlaceThing(skyfaller, landingCell, map, ThingPlaceMode.Near))
-            {
-                failReason = "未能把缪诺和亲穿梭机放入降落区域。";
-                shuttle.Destroy(DestroyMode.Vanish);
-                return false;
-            }
-
-#endif
             return true;
         }
-
-#if !RW_1_7
-        //优先使用着陆信标，再在目标附近与全图范围内寻找安全降落点。
-        private static bool TryFindLandingCell(Map map, IntVec3 near, out IntVec3 landingCell)
-        {
-            if (DropCellFinder.TryFindShipLandingArea(map, out landingCell, out _))
-            {
-                return true;
-            }
-
-            if (CellFinder.TryFindRandomCellNear(near, map, 18, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, out landingCell))
-            {
-                return true;
-            }
-
-            return CellFinderLoose.TryFindRandomNotEdgeCellWith(12, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, map, out landingCell);
-        }
-#endif
     }
 }

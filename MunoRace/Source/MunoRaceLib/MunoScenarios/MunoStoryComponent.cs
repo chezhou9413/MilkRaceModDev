@@ -1,10 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-#if RW_1_7
 using MunoRaceLib.MunoQuests;
-#else
-using MunoRaceLib.MunoRecording;
-#endif
 using MunoRaceLib.MunoEndings;
 using MunoRaceLib.MunoPursuit;
 using RimWorld;
@@ -17,22 +13,18 @@ namespace MunoRaceLib.MunoScenarios
     {
         public MunoStartMode mode;
         public int startTick = -1;
-#if RW_1_7
         private const int ProtectionDeadline = 8 * GenDate.TicksPerDay;
         private int protectionOfferTick;
-#endif
 
         //创建存档专属的剧情状态。
         public MunoStoryComponent(Game game) { }
 
-#if RW_1_7
         //剧本已在 PostGameStart 记录开局类型，普通剧本也会进入这里。
         public override void StartedNewGame()
         {
             if (mode != MunoStartMode.Fugitives)
                 protectionOfferTick = Rand.RangeInclusive(5 * GenDate.TicksPerDay, ProtectionDeadline);
         }
-#endif
 
         //初始化开局外交、逃亡者名单及玩法说明。
         public void Begin(MunoStartMode startMode, List<Pawn> starters)
@@ -60,7 +52,6 @@ namespace MunoRaceLib.MunoScenarios
         {
             int now = Find.TickManager.TicksGame;
             if (now % 250 != 0) return;
-#if RW_1_7
             //迁徙或飞行途中没有地面基地时，保留邀请到第八天截止。
             if (protectionOfferTick > 0 && now >= protectionOfferTick
                 && (now >= ProtectionDeadline || Find.Maps.Any(MunoQuestUtility.ValidHome)))
@@ -68,19 +59,6 @@ namespace MunoRaceLib.MunoScenarios
                 protectionOfferTick = 0;
                 QuestNode_MunoProtect.OfferAtStart();
             }
-#else
-            foreach (Map map in Find.Maps)
-            {
-                //自动拍摄会再次查询并重建原版复用的殖民者列表，快照用于保持本轮遍历稳定。
-                Pawn[] colonists = map.mapPawns.FreeColonistsSpawned.ToArray();
-                foreach (Pawn pawn in colonists)
-                {
-                    if (pawn.apparel == null) continue;
-                    foreach (Apparel apparel in pawn.apparel.WornApparel)
-                        apparel.GetComp<Comp_MunoCamera>()?.Sample(pawn);
-                }
-            }
-#endif
             Current.Game.GetComponent<MunoEndingComponent>().RefreshEligibility();
         }
 
@@ -89,9 +67,7 @@ namespace MunoRaceLib.MunoScenarios
         {
             Scribe_Values.Look(ref mode, "mode");
             Scribe_Values.Look(ref startTick, "startTick", -1);
-#if RW_1_7
             Scribe_Values.Look(ref protectionOfferTick, "protectionOfferTick");
-#endif
         }
     }
 }

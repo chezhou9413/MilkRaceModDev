@@ -64,11 +64,7 @@ namespace MunoRaceLib.MunoWorld
                 return false;
             }
 
-#if RW_1_7
             if (!MunoShuttle.TryFindLandingCell(negotiator.Map, negotiator.Position, LandingSearchRadius, out IntVec3 landingCell))
-#else
-            if (!TryFindLandingCell(negotiator.Map, negotiator.Position, out IntVec3 landingCell))
-#endif
             {
                 failReason = "附近没有可供缪诺穿梭机降落的安全区域。";
                 if (ownsGeneratedItems)
@@ -107,11 +103,7 @@ namespace MunoRaceLib.MunoWorld
                 missionShuttleTarget: negotiator.Map.Parent,
                 missionShuttleHome: negotiator.Map.Parent,
                 maxColonistCount: -1,
-#if RW_1_7
                 shuttleDef: MunoShuttle.Def,
-#else
-                shuttleDef: ThingDefOf.Shuttle,
-#endif
                 permitShuttle: false,
                 hideControls: true,
                 allowSlaves: false,
@@ -143,26 +135,7 @@ namespace MunoRaceLib.MunoWorld
 
             ConfigureShuttle(shuttleComp, targetPawns);
             ConfigureLoading(transporter, targetPawns);
-#if RW_1_7
             MunoShuttle.ArriveAndWait(shuttle, negotiator.Map, landingCell);
-#else
-            TransportShip transportShip = ConfigureTransportShip(shuttle, shuttleComp, targetPawns);
-
-            if (!TrySpawnIncomingShuttle(shuttle, negotiator.Map, landingCell, out failReason))
-            {
-                transportShip.EndCurrentJob();
-                if (!shuttle.Destroyed)
-                {
-                    shuttle.Destroy(DestroyMode.Vanish);
-                }
-                if (ownsGeneratedItems)
-                {
-                    MunoExchangeRewardService.DestroyItems(itemRewards);
-                }
-                return false;
-            }
-
-#endif
             session.StartSession(negotiator, sessionTargets, itemRewards, shuttle, negotiator.Map, endingTransfer);
             return true;
         }
@@ -263,56 +236,5 @@ namespace MunoRaceLib.MunoWorld
                 transporter.AddToTheToLoadList(transferable, 1);
             }
         }
-
-#if !RW_1_7
-        //创建等待全部目标完成装载的运输船任务。
-        private static TransportShip ConfigureTransportShip(Thing shuttle, CompShuttle shuttleComp, List<Pawn> targetPawns)
-        {
-            TransportShip transportShip = shuttleComp.shipParent ?? TransportShipMaker.MakeTransportShip(TransportShipDefOf.Ship_Shuttle, null, shuttle);
-            ShipJob_WaitForever waitJob = (ShipJob_WaitForever)ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitForever);
-            waitJob.leaveImmediatelyWhenSatisfied = false;
-            waitJob.showGizmos = false;
-            transportShip.ForceJob(waitJob);
-            transportShip.Start();
-            return transportShip;
-        }
-
-        //优先采用玩家着陆信标区域，没有可用信标时再在谈判者附近寻找安全位置。
-        private static bool TryFindLandingCell(Map map, IntVec3 near, out IntVec3 landingCell)
-        {
-            if (DropCellFinder.TryFindShipLandingArea(map, out landingCell, out _))
-            {
-                return true;
-            }
-
-            return CellFinder.TryFindRandomCellNear(near, map, (int)LandingSearchRadius, cell => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(cell, map).Accepted, out landingCell);
-        }
-
-        //以原版穿梭机入场天降物形式将接收穿梭机放入地图。
-        private static bool TrySpawnIncomingShuttle(Thing shuttle, Map map, IntVec3 landingCell, out string failReason)
-        {
-            failReason = null;
-            if (shuttle == null || map == null)
-            {
-                failReason = "穿梭机或地图无效，无法执行缪诺接收流程。";
-                return false;
-            }
-
-            Thing skyfaller = SkyfallerMaker.MakeSkyfaller(ThingDefOf.ShuttleIncoming, shuttle);
-            if (skyfaller == null)
-            {
-                failReason = "未能生成缪诺接收穿梭机的降落天降物。";
-                return false;
-            }
-
-            if (!GenPlace.TryPlaceThing(skyfaller, landingCell, map, ThingPlaceMode.Near))
-            {
-                failReason = "未能把缪诺接收穿梭机放入目标降落区域。";
-                return false;
-            }
-
-            return true;
-        }
-#endif
     }
 }

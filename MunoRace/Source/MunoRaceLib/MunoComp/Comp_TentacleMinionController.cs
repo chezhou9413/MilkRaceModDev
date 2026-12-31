@@ -86,12 +86,10 @@ namespace MunoRaceLib.MunoComp
         {
             if (pawn.Destroyed) return;
 
-#if RW_1_7
             if (expired && pawn.Spawned && !pawn.Dead)
             {
                 FilthGalactogenTool.SpawnFilthGalactogen(pawn);
             }
-#endif
             pawn.Destroy(DestroyMode.Vanish);
         }
 
@@ -103,12 +101,10 @@ namespace MunoRaceLib.MunoComp
                 return;
             }
 
-#if RW_1_7
             if (pawn.CurJob?.playerForced == true || pawn.stances.curStance is Stance_Warmup)
             {
                 return;
             }
-#endif
 
             Pawn enemy = FindNearestHostilePawn(pawn, out JobDef attackDef);
             if (enemy == null || (pawn.CurJobDef == attackDef && pawn.CurJob.targetA.Thing == enemy))
@@ -163,14 +159,12 @@ namespace MunoRaceLib.MunoComp
                 }
 
                 JobDef candidateAttack = JobDefOf.AttackMelee;
-#if RW_1_7
                 if (!pawn.Position.AdjacentTo8WayOrInside(candidate.Position)
                     && pawn.equipment?.PrimaryEq?.PrimaryVerb is { IsMeleeAttack: false } gun
                     && gun.Available() && gun.CanHitTarget(candidate))
                 {
                     candidateAttack = JobDefOf.AttackStatic;
                 }
-#endif
                 if (candidateAttack == JobDefOf.AttackMelee && !pawn.CanReach(candidate, PathEndMode.Touch, Danger.Deadly))
                 {
                     continue;

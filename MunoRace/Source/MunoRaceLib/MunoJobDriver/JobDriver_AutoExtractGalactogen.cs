@@ -121,20 +121,16 @@ namespace MunoRaceLib.MunoJobDriver
             }
 
             int remaining = count;
-#if RW_1_7
             Comp_GalactogenStorageArmor armor = pawn.apparel.WornApparel
                 .Find(item => item.def == MunoDefDataRef.MunoRace_Apparel_Tentaclefrenzyarmor)
                 ?.GetComp<Comp_GalactogenStorageArmor>();
             if (armor != null)
                 remaining -= armor.AddSlot(count);
-#endif
             int stored = remaining > 0 ? GalactogenStorageUtility.AddToSharedReserve(pawn, remaining) : 0;
             int overflow = remaining - stored;
             if (overflow > 0 && !TryAddStacksToInventory(MunoDefDataRef.MunoRace_ConcentratedMulacte, overflow))
             {
-#if RW_1_7
                 armor?.RemoveSlots(count - remaining);
-#endif
                 GalactogenStorageUtility.RemoveFromSharedReserve(pawn, stored);
                 Messages.Message(pawn.LabelShort + "的背包无法接收乳源质浓浆，自动汲取已取消。", pawn, MessageTypeDefOf.RejectInput);
                 return;
@@ -168,19 +164,13 @@ namespace MunoRaceLib.MunoJobDriver
                 if (!pawn.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
                 {
                     toDrop += thing.stackCount;
-#if RW_1_7
                     toDrop += remainingInventory - stackSize;
-#endif
                     thing.Destroy();
                     break;
                 }
 
-#if RW_1_7
                 //合堆会减少原物品的数量，按合堆前的整批数量结算。
                 remainingInventory -= stackSize;
-#else
-                remainingInventory -= thing.stackCount;
-#endif
             }
 
             if (toDrop > 0 && pawn.Map != null)
@@ -192,11 +182,7 @@ namespace MunoRaceLib.MunoJobDriver
                     int stackSize = Mathf.Min(remainingDrop, thingDef.stackLimit);
                     thing.stackCount = stackSize;
                     GenPlace.TryPlaceThing(thing, pawn.Position, pawn.Map, ThingPlaceMode.Near);
-#if RW_1_7
                     remainingDrop -= stackSize;
-#else
-                    remainingDrop -= thing.stackCount;
-#endif
                 }
             }
 

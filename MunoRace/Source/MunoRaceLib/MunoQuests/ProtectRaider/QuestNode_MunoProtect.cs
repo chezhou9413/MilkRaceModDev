@@ -1,8 +1,6 @@
-#if RW_1_7
 using RimWorld;
 using RimWorld.QuestGen;
 using Verse;
-#endif
 
 namespace MunoRaceLib.MunoQuests
 {
@@ -14,7 +12,6 @@ namespace MunoRaceLib.MunoQuests
         //标识保护任务定义。
         protected override string ScriptName => DefName;
 
-#if RW_1_7
         internal const string OpeningOfferKey = "munoOpeningProtection";
 
         //通过原版任务系统发出一次待接受的邀请，不改变玩家和缪诺的外交关系。
@@ -34,16 +31,13 @@ namespace MunoRaceLib.MunoQuests
             Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(DefDatabase<QuestScriptDef>.GetNamed(DefName), slate);
             if (quest != null) QuestUtility.SendLetterQuestAvailable(quest);
         }
-#endif
 
         //建立尚未启动的保护进度。
         protected override QuestPart_MunoMilitary CreateMission()
         {
             return new QuestPart_MunoProtect
             {
-#if RW_1_7
                 openingOffer = QuestGen.slate.Get<bool>(OpeningOfferKey)
-#endif
             };
         }
     }

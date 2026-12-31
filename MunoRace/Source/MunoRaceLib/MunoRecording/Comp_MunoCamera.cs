@@ -15,7 +15,6 @@ namespace MunoRaceLib.MunoRecording
         //返回摄像机是否已经冷却完成，可以发起下一段拍摄。
         public bool CanStart => Find.TickManager.TicksGame >= nextCaptureTick;
 
-#if RW_1_7
         //由穿戴中的摄像机每 250 Tick 检查一次拍摄，沿用自由殖民者的范围。
         public override void CompTickRare()
         {
@@ -23,7 +22,6 @@ namespace MunoRaceLib.MunoRecording
             if (wearer?.Spawned == true && wearer.IsFreeColonist)
                 Sample(wearer);
         }
-#endif
 
         //在摄像间隔到期后请求自动任务，不直接增加录像进度。
         public void Sample(Pawn wearer)

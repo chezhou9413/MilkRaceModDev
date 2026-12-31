@@ -53,9 +53,7 @@ namespace MunoRaceLib.MunoQuests
             else if (giver == null || giver.defeated) reason = "缪诺派系不存在或已覆灭。";
             else if (!Find.FactionManager.AllFactions.Any(EligibleEnemy)) reason = "没有同时敌对玩家和缪诺的可用人类战斗派系。";
             else if (Find.QuestManager.QuestsListForReading.Any(q => q.root == def && !q.Historical)) reason = "已有同类邀请或进行中的任务。";
-#if RW_1_7
             else if (defName == QuestNode_MunoProtect.DefName && slate.Get<bool>(QuestNode_MunoProtect.OpeningOfferKey)) return true;
-#endif
             else if (giver.HostileTo(Faction.OfPlayer)) reason = "缪诺派系与玩家敌对。";
             else if (!slate.Get<bool>("munoDebug"))
             {

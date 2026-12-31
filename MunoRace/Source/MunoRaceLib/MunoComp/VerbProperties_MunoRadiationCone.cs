@@ -2,7 +2,7 @@ using Verse;
 
 namespace MunoRaceLib.MunoComp
 {
-    //提供可由 AbilityDef XML 调整的激光炮锥角、伤害、穿透、浓浆消耗与视觉特效参数。
+    //配置激光炮的锥角、伤害、穿透和浓浆消耗。
     public class VerbProperties_MunoRadiationCone : VerbProperties
     {
         public float coneAngleDegrees = 22f;
@@ -10,8 +10,5 @@ namespace MunoRaceLib.MunoComp
         public float armorPenetration = 0.8f;
         public int storageCost = 1;
         public DamageDef damageDef;
-        public FleckDef coneFleckDef;
-        public float coneFleckChancePerCell = 0.55f;
-        public FloatRange coneFleckScale = new FloatRange(1.2f, 1.8f);
     }
 }

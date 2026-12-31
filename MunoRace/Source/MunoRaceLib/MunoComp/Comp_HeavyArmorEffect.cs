@@ -78,13 +78,9 @@ namespace MunoRaceLib.MunoComp
                 yield break;
             }
 
-#if RW_1_7
             HediffStage stage = Props.motionBoostHediff.stages[0];
             float moving = stage.capMods.Find(mod => mod.capacity == PawnCapacityDefOf.Moving).offset;
             string description = $"开启后持续消耗乳源质，移动能力 +{moving.ToStringPercent()}。";
-#else
-            string description = "开启后提升移动速度 +10% 与近战闪避率 +10%";
-#endif
             yield return new Command_Toggle
             {
                 defaultLabel = "激活运动增强系统",

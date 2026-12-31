@@ -19,13 +19,11 @@ namespace MunoRaceLib.MunoWorker
             get { return PathEndMode.ClosestTouch; }
         }
 
-#if RW_1_7
         //没有待装填的榴弹仓时跳过整次钢铁搜索。
         public override bool ShouldSkip(Pawn pawn, bool forced = false)
         {
             return !CanReload(pawn, forced);
         }
-#endif
 
         //判断目标钢铁是否能被当前小人用于装填战略步枪榴弹仓。
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)

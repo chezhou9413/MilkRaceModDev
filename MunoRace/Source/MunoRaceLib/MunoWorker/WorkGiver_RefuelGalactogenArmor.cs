@@ -19,13 +19,11 @@ namespace MunoRaceLib.MunoWorker
             get { return PathEndMode.ClosestTouch; }
         }
 
-#if RW_1_7
         //没有待装填的装甲时跳过整次浓浆搜索。
         public override bool ShouldSkip(Pawn pawn, bool forced = false)
         {
             return !CanRefuel(pawn, forced);
         }
-#endif
 
         //判断目标浓浆是否能被当前小人用于装填身上的装甲。
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
