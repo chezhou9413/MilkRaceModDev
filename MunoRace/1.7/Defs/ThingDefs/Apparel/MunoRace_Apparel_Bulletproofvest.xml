@@ -6,7 +6,7 @@
     <description>分层陶瓷插片与纤维织物叠压而成的防弹背心，胸部做了加厚处理，有效防护胸腔部位。</description>
     <possessionCount>1</possessionCount>
     <recipeMaker>
-      <researchPrerequisite>Muno_TacticalArmor</researchPrerequisite>
+      <researchPrerequisite>Muno_MaidTacticalArmor</researchPrerequisite>
       <displayPriority>212</displayPriority>
       <recipeUsers Inherit="False">
         <li>MunoRace_MachineTool</li>

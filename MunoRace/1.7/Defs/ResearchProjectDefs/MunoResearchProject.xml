@@ -199,11 +199,12 @@
     <defName>Muno_MaidTacticalArmor</defName>
     <label>缪诺女仆战术护甲</label>
     <description>将女仆装的优雅美观与战术护甲的防护性能相结合，打造独特的女仆战斗装备</description>
-    <baseCost>300</baseCost>
+    <baseCost>600</baseCost>
     <requiredResearchBuilding Inherit="False"/>
     <techLevel>Industrial</techLevel>
     <prerequisites>
       <li>Muno_ApparelBasic</li>
+      <li>FlakArmor</li>
     </prerequisites>
     <researchViewX>1.00</researchViewX>
     <researchViewY>4.50</researchViewY>
